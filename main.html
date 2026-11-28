@@ -183,6 +183,8 @@
         background-color: #cccccc;
       }
 
+      /* BOTON COMPRAR */
+
       .boton-comprar {
         background-color: #285637;
         color: white;
@@ -222,6 +224,8 @@
         max-width: 1100px;
         margin: auto;
       }
+
+      /* TARJETAS DE RECETAS */
 
       .tarjeta-receta {
         width: 450px;
@@ -270,7 +274,7 @@
         cursor: pointer;
       }
 
-      /* TAREA 1: BOTON VER MAS RECETAS */
+      /* BOTON VER MAS RECETAS */
 
       .boton-mas-recetas {
         display: block;
@@ -288,8 +292,19 @@
         cursor: pointer;
       }
 
+      /* NUEVA TAREA: RESPUESTA VISUAL HOVER */
+
+      .boton-receta,
+      .boton-mas-recetas {
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+
+      .boton-receta:hover,
       .boton-mas-recetas:hover {
         background-color: gray;
+        color: white;
       }
 
       /* DISEÑO RESPONSIVE */
@@ -490,7 +505,7 @@
         </div>
       </div>
 
-      <!-- TAREA 1: BOTON DEBAJO DE LAS RECETAS -->
+      <!-- BOTON VER MAS RECETAS -->
 
       <button type="button" class="boton-mas-recetas" id="botonMasRecetas">
         Ver más Recetas
@@ -558,7 +573,7 @@
         window.location.href = "receta-primavera.html";
       });
 
-      /* TAREA 2: NAVEGACION AL LISTADO GENERAL */
+      /* NAVEGACION AL LISTADO GENERAL */
 
       const botonMasRecetas = document.getElementById("botonMasRecetas");
 
