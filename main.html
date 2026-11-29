@@ -292,7 +292,7 @@
         cursor: pointer;
       }
 
-      /* NUEVA TAREA: RESPUESTA VISUAL HOVER */
+      /* EFECTO HOVER DE RECETAS */
 
       .boton-receta,
       .boton-mas-recetas {
@@ -305,6 +305,43 @@
       .boton-mas-recetas:hover {
         background-color: gray;
         color: white;
+      }
+
+      /* NUEVA TAREA R36: ORDENAR POR PRECIO */
+
+      .ordenar-productos {
+        width: 260px;
+        max-width: calc(100% - 80px);
+        margin: 40px;
+      }
+
+      .ordenar-productos h2 {
+        font-family: Georgia, serif;
+        font-size: 32px;
+        color: #4e7051;
+        margin-bottom: 30px;
+      }
+
+      .boton-ordenar {
+        display: block;
+        width: 100%;
+        height: 36px;
+        border: none;
+        border-radius: 13px;
+        color: #285637;
+        font-family: Georgia, serif;
+        font-size: 21px;
+        font-weight: bold;
+        margin-bottom: 28px;
+        cursor: pointer;
+      }
+
+      .boton-vendido {
+        background-color: #9fbb39;
+      }
+
+      .boton-precio {
+        background-color: #cbd47e;
       }
 
       /* DISEÑO RESPONSIVE */
@@ -509,6 +546,20 @@
 
       <button type="button" class="boton-mas-recetas" id="botonMasRecetas">
         Ver más Recetas
+      </button>
+    </section>
+
+    <!-- NUEVA TAREA R36: ORDENAR POR PRECIO -->
+
+    <section class="ordenar-productos">
+      <h2>Ordenar:</h2>
+
+      <button type="button" class="boton-ordenar boton-vendido">
+        Por más vendido
+      </button>
+
+      <button type="button" class="boton-ordenar boton-precio">
+        Por precio
       </button>
     </section>
 
