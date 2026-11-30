@@ -307,7 +307,7 @@
         color: white;
       }
 
-      /* NUEVA TAREA R36: ORDENAR POR PRECIO */
+      /* R36: ORDENAR POR PRECIO */
 
       .ordenar-productos {
         width: 260px;
@@ -408,6 +408,20 @@
     <section class="productos-populares">
       <h2>Productos Populares</h2>
 
+      <!-- R36: BOTONES PARA ORDENAR -->
+
+      <div class="ordenar-productos">
+        <h2>Ordenar:</h2>
+
+        <button type="button" class="boton-ordenar boton-vendido">
+          Por más vendido
+        </button>
+
+        <button type="button" class="boton-ordenar boton-precio">
+          Por precio
+        </button>
+      </div>
+
       <div class="lista-productos">
         <!-- MANZANA -->
 
@@ -421,7 +435,7 @@
 
           <div class="info-producto">
             <span>GRANJA RAMIREZ</span>
-            <span>4 Bs</span>
+            <span>8 Bs</span>
           </div>
 
           <div class="controles-compra">
@@ -447,7 +461,7 @@
 
           <div class="info-producto">
             <span>GRANJA RAMIREZ</span>
-            <span>4 Bs</span>
+            <span>3 Bs</span>
           </div>
 
           <div class="controles-compra">
@@ -473,7 +487,7 @@
 
           <div class="info-producto">
             <span>GRANJA RAMIREZ</span>
-            <span>4 Bs</span>
+            <span>6 Bs</span>
           </div>
 
           <div class="controles-compra">
@@ -499,7 +513,7 @@
 
           <div class="info-producto">
             <span>GRANJA RAMIREZ</span>
-            <span>4 Bs</span>
+            <span>2 Bs</span>
           </div>
 
           <div class="controles-compra">
@@ -546,20 +560,6 @@
 
       <button type="button" class="boton-mas-recetas" id="botonMasRecetas">
         Ver más Recetas
-      </button>
-    </section>
-
-    <!-- NUEVA TAREA R36: ORDENAR POR PRECIO -->
-
-    <section class="ordenar-productos">
-      <h2>Ordenar:</h2>
-
-      <button type="button" class="boton-ordenar boton-vendido">
-        Por más vendido
-      </button>
-
-      <button type="button" class="boton-ordenar boton-precio">
-        Por precio
       </button>
     </section>
 
@@ -630,6 +630,33 @@
 
       botonMasRecetas.addEventListener("click", function () {
         window.location.href = "recetas.html";
+      });
+
+      /* R36: ORDENAR PRODUCTOS DE MENOR A MAYOR PRECIO */
+
+      const botonPrecio = document.querySelector(".boton-precio");
+      const listaProductos = document.querySelector(".lista-productos");
+
+      botonPrecio.addEventListener("click", function () {
+        const productos = Array.from(
+          listaProductos.querySelectorAll(".tarjeta-producto"),
+        );
+
+        productos.sort(function (a, b) {
+          const precioA = parseFloat(
+            a.querySelector(".info-producto span:last-child").textContent,
+          );
+
+          const precioB = parseFloat(
+            b.querySelector(".info-producto span:last-child").textContent,
+          );
+
+          return precioA - precioB;
+        });
+
+        productos.forEach(function (producto) {
+          listaProductos.appendChild(producto);
+        });
       });
     </script>
   </body>
