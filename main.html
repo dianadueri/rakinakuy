@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,6 +17,7 @@
             min-height: 100%;
             background-color: #F3E8CC;
             font-family: Arial, sans-serif;
+            color: #2F5D3A;
         }
 
         body {
@@ -27,10 +29,50 @@
         /* ===== BARRA DE NAVEGACIÓN ===== */
         .header {
             width: 100%;
+            min-height: 76px;
             background-color: #2F5D3A;
-            padding: 12px 20px;
+            padding: 12px 4%;
             display: flex;
-            justify-content: flex-end;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .brand-icon {
+            font-size: 27px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #A8C66C;
+        }
+
+        .header-actions {
+            display: flex;
             align-items: center;
             gap: 10px;
         }
@@ -60,7 +102,6 @@
             height: 20px;
         }
 
-        /* Indicador del carrito */
         .cart-count {
             position: absolute;
             top: -4px;
@@ -90,7 +131,6 @@
             border: 2px solid #F3E8CC;
         }
 
-        /* Botón de idioma */
         .lang-btn {
             display: flex;
             align-items: center;
@@ -109,11 +149,9 @@
             transition: background-color 0.25s, color 0.25s;
         }
 
-        .lang-btn:hover,
-        .lang-btn:focus-visible {
+        .lang-btn:hover {
             background-color: #D9D9D9;
             color: #555;
-            outline: none;
         }
 
         .lang-btn svg {
@@ -121,15 +159,14 @@
             height: 18px;
         }
 
-        /* ===== CONTENIDO ===== */
+        /* ===== CONTENIDO GENERAL ===== */
         .main {
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            padding: 40px 20px;
-            gap: 32px;
+            padding: 35px 4%;
+            gap: 45px;
         }
 
         /* ===== FOTO DE PERFIL ===== */
@@ -149,7 +186,6 @@
             cursor: pointer;
             overflow: hidden;
             position: relative;
-            transition: border-color 0.3s;
         }
 
         .avatar-upload:hover {
@@ -226,7 +262,6 @@
             border: 1px solid #8A8A8A;
             border-radius: 4px;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .field input:focus {
@@ -245,31 +280,74 @@
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            transition: background-color 0.2s;
         }
 
         .btn-login:hover {
             background-color: #26492E;
         }
 
-        .btn-login:active {
-            background-color: #1D3A24;
-        }
-
-        /* ===== PRODUCTOS (R-6 / R-33) ===== */
+        /* ===== SECCIÓN DE PRODUCTOS ===== */
         .products-section {
             width: 100%;
-            max-width: 1000px;
+            max-width: 1450px;
         }
 
         .products-title {
-            margin: 0 0 18px;
-            font-size: 22px;
-            color: #2F5D3A;
-            text-align: center;
+            margin: 0 0 25px;
+            font-size: clamp(26px, 4vw, 42px);
+            color: #527A54;
+            text-align: left;
+            font-weight: bold;
         }
 
-        /* ===== NUEVA TAREA: TARJETAS UNIFORMES ===== */
+        /* Distribución del menú y las tarjetas */
+        .products-layout {
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* ===== MENÚ LATERAL ===== */
+        .filters {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .filters h3 {
+            margin: 0 0 2px;
+            font-size: 20px;
+            color: #527A54;
+        }
+
+        .filter-btn {
+            width: 100%;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 20px;
+            background-color: #CCD77A;
+            color: #2F5D3A;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .filter-btn:hover {
+            background-color: #A8C66C;
+        }
+
+        .filter-btn.active {
+            background-color: #91B900;
+        }
+
+        .filter-space {
+            margin-top: 5px;
+        }
+
+        /* ===== CUADRÍCULA DE PRODUCTOS ===== */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -281,63 +359,56 @@
         .product-card {
             position: relative;
             width: 100%;
-            height: 100%;
             min-width: 0;
-            min-height: 270px;
+            min-height: 245px;
             background-color: #FFFFFF;
-            border-radius: 10px;
-            padding: 12px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            border-radius: 25px;
+            padding: 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
         }
 
         .product-img {
             display: block;
             width: 100%;
-            height: 110px;
-            min-height: 110px;
+            height: 115px;
+            min-height: 115px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 10px;
             background-color: #F3E8CC;
         }
 
         .product-name {
-            min-height: 36px;
-            line-height: 18px;
-            margin: 10px 0 4px;
-            font-size: 15px;
+            min-height: 23px;
+            line-height: 23px;
+            margin: 7px 0;
+            font-size: 16px;
             font-weight: bold;
-            color: #222;
+            color: #2F5D3A;
         }
 
         .product-info {
-            min-height: 18px;
-            line-height: 18px;
             margin: 0;
-            font-size: 12px;
-            color: #666;
-        }
-
-        .product-price {
-            min-height: 18px;
-            margin: 6px 0 10px;
-            font-size: 15px;
+            padding: 7px 5px;
+            border-radius: 9px;
+            background-color: #527A54;
+            color: #FFFFFF;
+            font-size: 11px;
             font-weight: bold;
-            color: #2F5D3A;
+            text-align: center;
         }
 
         .product-actions {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            min-height: 32px;
+            gap: 7px;
+            min-height: 35px;
             margin-top: auto;
+            padding-top: 12px;
         }
 
-        /* Selector de cantidad */
         .qty {
             display: flex;
             align-items: center;
@@ -345,39 +416,38 @@
         }
 
         .qty button {
-            width: 24px;
-            height: 24px;
+            width: 27px;
+            height: 27px;
             border: none;
-            border-radius: 50%;
-            background-color: #A8C66C;
+            border-radius: 8px;
+            background-color: #FFC400;
             color: #2F5D3A;
-            font-size: 15px;
+            font-size: 17px;
             font-weight: bold;
             line-height: 1;
             cursor: pointer;
-            transition: background-color 0.2s;
         }
 
-                .qty button:hover {
-            background-color: #D9D9D9;
+        .qty button:hover {
+            background-color: #E6B000;
         }
 
         .qty span {
             min-width: 18px;
             text-align: center;
-            font-size: 14px;
+            font-size: 19px;
             font-weight: bold;
-            color: #222;
+            color: #111;
         }
 
         .btn-buy {
-            padding: 7px 14px;
+            padding: 7px 10px;
             border: none;
-            border-radius: 4px;
+            border-radius: 8px;
             background-color: #2F5D3A;
             color: #FFFFFF;
             font-family: inherit;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
             cursor: pointer;
             transition: background-color 0.2s;
@@ -387,17 +457,16 @@
             background-color: #26492E;
         }
 
-        /* Confirmación visual al agregar al carrito */
         .toast {
             position: absolute;
             left: 50%;
-            bottom: 46px;
+            bottom: 48px;
             transform: translate(-50%, 12px);
-            padding: 7px 12px;
+            padding: 7px 10px;
             border-radius: 6px;
             background-color: #2F5D3A;
             color: #FFFFFF;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
             white-space: nowrap;
             opacity: 0;
@@ -411,15 +480,23 @@
             transform: translate(-50%, 0);
         }
 
-        /* ===== GALERÍA DE RECETAS (R-29) ===== */
+        .empty-message {
+            grid-column: 1 / -1;
+            padding: 30px;
+            color: #527A54;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ===== GALERÍA DE RECETAS ===== */
         .gallery-section {
             width: 100%;
-            max-width: 1000px;
+            max-width: 1200px;
         }
 
         .gallery-title {
             margin: 0 0 18px;
-            font-size: 22px;
+            font-size: 26px;
             color: #2F5D3A;
             text-align: center;
         }
@@ -485,18 +562,11 @@
             font-size: 13px;
             font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.25s, color 0.25s;
         }
 
-        .btn-recipe:hover,
-        .btn-recipe:focus-visible {
+        .btn-recipe:hover {
             background-color: #D9D9D9;
             color: #555;
-            outline: none;
-        }
-
-        .btn-recipe:active {
-            background-color: #BFBFBF;
         }
 
         .gallery-more {
@@ -511,7 +581,6 @@
             font-size: 13px;
             font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.2s;
         }
 
         .gallery-more:hover {
@@ -519,24 +588,113 @@
         }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 900px) {
+        @media (max-width: 1100px) {
+            .products-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .products-layout {
+                grid-template-columns: 200px minmax(0, 1fr);
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .header {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .products-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .filters h3 {
+                grid-column: 1 / -1;
+            }
+
+            .filter-space {
+                margin-top: 0;
+            }
+
             .products-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 560px) {
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .header {
-                justify-content: center;
-                flex-wrap: wrap;
-            }
-
             .main {
-                padding: 28px 14px;
+                padding: 25px 14px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .product-card {
+                min-height: 220px;
+                padding: 9px;
+                border-radius: 17px;
+            }
+
+            .product-img {
+                height: 90px;
+                min-height: 90px;
+            }
+
+            .product-name {
+                font-size: 14px;
+            }
+
+            .product-info {
+                font-size: 9px;
+            }
+
+            .btn-buy {
+                padding: 7px 8px;
+                font-size: 10px;
+            }
+
+            .qty {
+                gap: 3px;
+            }
+
+            .qty button {
+                width: 23px;
+                height: 23px;
+            }
+
+            .qty span {
+                font-size: 15px;
             }
         }
     </style>
@@ -547,42 +705,50 @@
     <!-- ===== BARRA DE NAVEGACIÓN ===== -->
     <header class="header">
 
-        <button type="button" class="header-btn" id="cart-btn" aria-label="Carrito de compras">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="20" r="1.5"/>
-                <circle cx="18" cy="20" r="1.5"/>
-                <path d="M2 3h3l2.4 11.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/>
-            </svg>
-            <span class="cart-count" id="cart-count">0</span>
-        </button>
+        <div class="brand">
+            <span class="brand-icon">⌂</span>
+            <span>Rakinakuy</span>
+        </div>
 
-        <img class="avatar-small"
-             src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=80&h=80&fit=crop"
-             alt="Foto de perfil del usuario">
+        <nav class="nav-links">
+            <a href="#inicio">INICIO</a>
+            <a href="#compra">COMPRA</a>
+            <a href="#compra">MAPA</a>
+            <a href="#recetas">RECETAS</a>
+        </nav>
 
-        <button type="button" class="lang-btn" id="lang-btn" aria-label="Cambiar idioma">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="1.8"
-                 stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 5h9"/>
-                <path d="M8.5 3v2"/>
-                <path d="M11 5c0 4-3 7-7 8"/>
-                <path d="M6 9c1 2.5 3 4.5 5.5 5.5"/>
-                <path d="m13 21 4-10 4 10"/>
-                <path d="M14.5 17.5h5"/>
-            </svg>
-            <span id="lang-label">ESPAÑOL</span>
-        </button>
+        <div class="header-actions">
 
+            <button type="button" class="header-btn" id="cart-btn"
+                    aria-label="Carrito de compras">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="20" r="1.5"/>
+                    <circle cx="18" cy="20" r="1.5"/>
+                    <path d="M2 3h3l2.4 11.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/>
+                </svg>
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+
+            <img class="avatar-small"
+                 src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=80&h=80&fit=crop"
+                 alt="Foto de perfil del usuario">
+
+            <button type="button" class="lang-btn" id="lang-btn"
+                    aria-label="Cambiar idioma">
+                <span>文</span>
+                <span id="lang-label">ESPAÑOL</span>
+            </button>
+
+        </div>
     </header>
 
     <!-- ===== CONTENIDO ===== -->
     <main class="main">
 
-        <!-- Foto de perfil -->
-        <div class="avatar-container">
+        <!-- FOTO DE PERFIL -->
+        <div class="avatar-container" id="inicio">
             <label for="avatar-input" class="avatar-upload"
                    id="avatar-label"
                    aria-label="Seleccionar foto de perfil">
@@ -609,7 +775,7 @@
             <p class="avatar-text" id="avatar-text">Selecciona tu foto de perfil</p>
         </div>
 
-        <!-- Formulario de inicio de sesión -->
+        <!-- FORMULARIO DE INICIO DE SESIÓN -->
         <section class="login-card">
             <h1 class="login-title" id="login-title">Iniciar sesión</h1>
 
@@ -626,106 +792,286 @@
                            autocomplete="current-password" required>
                 </div>
 
-                <button type="submit" class="btn-login" id="btn-login">Iniciar sesión</button>
+                <button type="submit" class="btn-login" id="btn-login">
+                    Iniciar sesión
+                </button>
             </form>
         </section>
 
-        <!-- Productos (R-6 / R-33) -->
-        <section class="products-section">
-            <h2 class="products-title" id="products-title">Productos</h2>
+        <!-- ===== PRODUCTOS ===== -->
+        <section class="products-section" id="compra">
 
-            <div class="products-grid" id="products-grid">
+            <h2 class="products-title" id="products-title">
+                Encuentra tu producto natural
+            </h2>
 
-                <article class="product-card">
-                    <img class="product-img"
-                         src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300&h=200&fit=crop"
-                         alt="Manzana">
-                    <h3 class="product-name">Manzana</h3>
-                    <p class="product-info">Granja Ramírez · 4 Bs</p>
-                    <p class="product-price">4 Bs</p>
-                    <div class="product-actions">
-                        <div class="qty">
-                            <button type="button" class="qty-minus" aria-label="Quitar uno">−</button>
-                            <span class="qty-value">0</span>
-                            <button type="button" class="qty-plus" aria-label="Agregar uno">+</button>
+            <div class="products-layout">
+
+                <!-- MENÚ LATERAL -->
+                <aside class="filters">
+
+                    <h3 id="sort-title">Ordenar:</h3>
+
+                    <button type="button" class="filter-btn active sort-btn"
+                            data-sort="popular" id="sort-popular">
+                        Por más vendido
+                    </button>
+
+                    <button type="button" class="filter-btn sort-btn"
+                            data-sort="price" id="sort-price">
+                        Por precio
+                    </button>
+
+                    <h3 class="filter-space" id="filter-title">
+                        Filtrar por:
+                    </h3>
+
+                    <button type="button" class="filter-btn active category-btn"
+                            data-category="frutas" id="filter-fruits">
+                        Frutas
+                    </button>
+
+                    <button type="button" class="filter-btn category-btn"
+                            data-category="verduras" id="filter-vegetables">
+                        Verduras
+                    </button>
+
+                    <button type="button" class="filter-btn category-btn"
+                            data-category="otros" id="filter-other">
+                        Otros
+                    </button>
+
+                </aside>
+
+                <!-- TARJETAS DE PRODUCTOS -->
+                <div class="products-grid" id="products-grid">
+
+                    <article class="product-card" data-category="frutas"
+                             data-price="4" data-popularity="10">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300&h=200&fit=crop"
+                             alt="Manzana">
+                        <h3 class="product-name">Manzana</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 4 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus"
+                                        aria-label="Agregar uno">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
                         </div>
-                        <button type="button" class="btn-buy">Comprar</button>
-                    </div>
-                    <span class="toast" aria-live="polite"></span>
-                </article>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
 
-                <article class="product-card">
-                    <img class="product-img"
-                         src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=200&fit=crop"
-                         alt="Banana">
-                    <h3 class="product-name">Banana</h3>
-                    <p class="product-info">Granja Ramírez · 4 Bs</p>
-                    <p class="product-price">4 Bs</p>
-                    <div class="product-actions">
-                        <div class="qty">
-                            <button type="button" class="qty-minus" aria-label="Quitar uno">−</button>
-                            <span class="qty-value">0</span>
-                            <button type="button" class="qty-plus" aria-label="Agregar uno">+</button>
+                    <article class="product-card" data-category="frutas"
+                             data-price="5" data-popularity="9">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=200&fit=crop"
+                             alt="Banana">
+                        <h3 class="product-name">Banana</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 5 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
                         </div>
-                        <button type="button" class="btn-buy">Comprar</button>
-                    </div>
-                    <span class="toast" aria-live="polite"></span>
-                </article>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
 
-                <article class="product-card">
-                    <img class="product-img"
-                         src="https://images.unsplash.com/photo-1547514701-42782101795e?w=300&h=200&fit=crop"
-                         alt="Naranja">
-                    <h3 class="product-name">Naranja</h3>
-                    <p class="product-info">Granja Ramírez · 4 Bs</p>
-                    <p class="product-price">4 Bs</p>
-                    <div class="product-actions">
-                        <div class="qty">
-                            <button type="button" class="qty-minus" aria-label="Quitar uno">−</button>
-                            <span class="qty-value">0</span>
-                            <button type="button" class="qty-plus" aria-label="Agregar uno">+</button>
+                    <article class="product-card" data-category="frutas"
+                             data-price="3" data-popularity="8">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1547514701-42782101795e?w=300&h=200&fit=crop"
+                             alt="Naranja">
+                        <h3 class="product-name">Naranja</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 3 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
                         </div>
-                        <button type="button" class="btn-buy">Comprar</button>
-                    </div>
-                    <span class="toast" aria-live="polite"></span>
-                </article>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
 
-                <article class="product-card">
-                    <img class="product-img"
-                         src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=300&h=200&fit=crop"
-                         alt="Limón">
-                    <h3 class="product-name">Limón</h3>
-                    <p class="product-info">Granja Ramírez · 4 Bs</p>
-                    <p class="product-price">4 Bs</p>
-                    <div class="product-actions">
-                        <div class="qty">
-                            <button type="button" class="qty-minus" aria-label="Quitar uno">−</button>
-                            <span class="qty-value">0</span>
-                            <button type="button" class="qty-plus" aria-label="Agregar uno">+</button>
+                    <article class="product-card" data-category="frutas"
+                             data-price="2" data-popularity="7">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=300&h=200&fit=crop"
+                             alt="Limón">
+                        <h3 class="product-name">Limón</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 2 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
                         </div>
-                        <button type="button" class="btn-buy">Comprar</button>
-                    </div>
-                    <span class="toast" aria-live="polite"></span>
-                </article>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
 
+                    <article class="product-card" data-category="frutas"
+                             data-price="2" data-popularity="6">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300&h=200&fit=crop"
+                             alt="Fresa">
+                        <h3 class="product-name">Fresa</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 2 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
+                        </div>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
+
+                    <article class="product-card" data-category="frutas"
+                             data-price="10" data-popularity="5">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=300&h=200&fit=crop"
+                             alt="Uva">
+                        <h3 class="product-name">Uva</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 10 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
+                        </div>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
+
+                    <article class="product-card" data-category="frutas"
+                             data-price="8" data-popularity="4">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=300&h=200&fit=crop"
+                             alt="Piña">
+                        <h3 class="product-name">Piña</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 8 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
+                        </div>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
+
+                    <article class="product-card" data-category="frutas"
+                             data-price="7" data-popularity="3">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=300&h=200&fit=crop"
+                             alt="Mango">
+                        <h3 class="product-name">Mango</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 7 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
+                        </div>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
+
+                    <article class="product-card" data-category="frutas"
+                             data-price="30" data-popularity="2">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1563114773-84221bd62daa?w=300&h=200&fit=crop"
+                             alt="Sandía">
+                        <h3 class="product-name">Sandía</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 30 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
+                        </div>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
+
+                    <article class="product-card" data-category="frutas"
+                             data-price="15" data-popularity="1">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=300&h=200&fit=crop"
+                             alt="Papaya">
+                        <h3 class="product-name">Papaya</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 15 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
+                        </div>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
+
+                    <article class="product-card" data-category="frutas"
+                             data-price="5" data-popularity="1">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1629828874514-c1e5103e6c1a?w=300&h=200&fit=crop"
+                             alt="Durazno">
+                        <h3 class="product-name">Durazno</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 5 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
+                        </div>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
+
+                    <article class="product-card" data-category="frutas"
+                             data-price="4" data-popularity="1">
+                        <img class="product-img"
+                             src="https://images.unsplash.com/photo-1519996529931-28324d6a630e?w=300&h=200&fit=crop"
+                             alt="Pera">
+                        <h3 class="product-name">Pera</h3>
+                        <p class="product-info">GRANJA RAMIREZ · 4 Bs</p>
+                        <div class="product-actions">
+                            <div class="qty">
+                                <button type="button" class="qty-plus">+</button>
+                                <span class="qty-value">0</span>
+                            </div>
+                            <button type="button" class="btn-buy">Comprar</button>
+                        </div>
+                        <span class="toast" aria-live="polite"></span>
+                    </article>
+
+                </div>
             </div>
         </section>
 
-        <!-- Galería de recetas oficiales (R-29) -->
-        <section class="gallery-section">
-            <h2 class="gallery-title" id="gallery-title">Recetas por Rakinakuy</h2>
+        <!-- ===== GALERÍA DE RECETAS ===== -->
+        <section class="gallery-section" id="recetas">
+            <h2 class="gallery-title" id="gallery-title">
+                Recetas por Rakinakuy
+            </h2>
 
             <div class="gallery-grid" id="gallery-grid">
 
                 <article class="recipe-card">
-
-                                      <div class="recipe-figure">
+                    <div class="recipe-figure">
                         <img class="recipe-img"
                              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop"
                              alt="Ensalada de frutas">
                         <div class="recipe-overlay">Ensalada de frutas</div>
                     </div>
-                    <button type="button" class="btn-recipe" data-receta="Ensalada de frutas">Ver receta</button>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de frutas">Ver receta</button>
                 </article>
 
                 <article class="recipe-card">
@@ -735,7 +1081,8 @@
                              alt="Ensalada de arroz y pollo">
                         <div class="recipe-overlay">Ensalada de arroz y pollo</div>
                     </div>
-                    <button type="button" class="btn-recipe" data-receta="Ensalada de arroz y pollo">Ver receta</button>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de arroz y pollo">Ver receta</button>
                 </article>
 
                 <article class="recipe-card">
@@ -745,7 +1092,8 @@
                              alt="Ensalada de primavera">
                         <div class="recipe-overlay">Ensalada de primavera</div>
                     </div>
-                    <button type="button" class="btn-recipe" data-receta="Ensalada de primavera">Ver receta</button>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de primavera">Ver receta</button>
                 </article>
 
                 <article class="recipe-card">
@@ -755,7 +1103,8 @@
                              alt="Ensalada de pollo y verduras">
                         <div class="recipe-overlay">Ensalada de pollo y verduras</div>
                     </div>
-                    <button type="button" class="btn-recipe" data-receta="Ensalada de pollo y verduras">Ver receta</button>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de pollo y verduras">Ver receta</button>
                 </article>
 
                 <article class="recipe-card">
@@ -765,18 +1114,21 @@
                              alt="Ensalada de atún">
                         <div class="recipe-overlay">Ensalada de atún</div>
                     </div>
-                    <button type="button" class="btn-recipe" data-receta="Ensalada de atún">Ver receta</button>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de atún">Ver receta</button>
                 </article>
 
             </div>
 
-            <button type="button" class="gallery-more" id="gallery-more">Ver más recetas</button>
+            <button type="button" class="gallery-more" id="gallery-more">
+                Ver más recetas
+            </button>
         </section>
 
     </main>
 
     <script>
-        /* ---------- TEXTOS EN LOS TRES IDIOMAS ---------- */
+        /* ===== TEXTOS EN LOS TRES IDIOMAS ===== */
         const traducciones = {
             es: {
                 boton: "ESPAÑOL",
@@ -786,7 +1138,14 @@
                 botonLogin: "Iniciar sesión",
                 textoAvatar: "Selecciona tu foto de perfil",
                 etiquetaAvatar: "Seleccionar foto de perfil",
-                tituloProductos: "Productos",
+                tituloProductos: "Encuentra tu producto natural",
+                ordenar: "Ordenar:",
+                popular: "Por más vendido",
+                precio: "Por precio",
+                filtrar: "Filtrar por:",
+                frutas: "Frutas",
+                verduras: "Verduras",
+                otros: "Otros",
                 comprar: "Comprar",
                 tituloGaleria: "Recetas por Rakinakuy",
                 verReceta: "Ver receta",
@@ -800,8 +1159,10 @@
                 carritoTotal: "Total",
                 unidades: "unidades",
                 alertaReceta: "Receta oficial Rakinakuy:",
-                masRecetas: "Más recetas oficiales de Rakinakuy próximamente."
+                masRecetas: "Más recetas oficiales de Rakinakuy próximamente.",
+                sinProductos: "No hay productos disponibles en esta categoría."
             },
+
             qu: {
                 boton: "QUECHUA",
                 titulo: "Yaykuy",
@@ -811,6 +1172,13 @@
                 textoAvatar: "Akllay qhawachikuyniykita",
                 etiquetaAvatar: "Akllay qhawachikuyniykita",
                 tituloProductos: "Rurukuna",
+                ordenar: "Ordenay:",
+                popular: "Aswan rant'isqa",
+                precio: "Chaninman hina",
+                filtrar: "Akllay:",
+                frutas: "Misk'i rurukuna",
+                verduras: "Yurakuna",
+                otros: "Wakinkuna",
                 comprar: "Rantiy",
                 tituloGaleria: "Rakinakuy ruwaykuna",
                 verReceta: "Ruwayta qhaway",
@@ -824,8 +1192,10 @@
                 carritoTotal: "Llapan",
                 unidades: "unidadkuna",
                 alertaReceta: "Rakinakuy ruway:",
-                masRecetas: "Astawan Rakinakuy ruwaykuna hamunqa."
+                masRecetas: "Astawan Rakinakuy ruwaykuna hamunqa.",
+                sinProductos: "Kay t'aqapi mana rurukuna kanchu."
             },
+
             ay: {
                 boton: "AYMARA",
                 titulo: "Mantaña",
@@ -835,6 +1205,13 @@
                 textoAvatar: "Ajllita qhawachawi",
                 etiquetaAvatar: "Ajllita qhawachawi",
                 tituloProductos: "Achuñanaka",
+                ordenar: "Sichthapim:",
+                popular: "Juk'ampi alata",
+                precio: "Chaniparjama",
+                filtrar: "Ajllita:",
+                frutas: "Achunaka",
+                verduras: "Ch'uxña achunaka",
+                otros: "Yaqhanaka",
                 comprar: "Alaña",
                 tituloGaleria: "Rakinakuy phuqhañanaka",
                 verReceta: "Phuqhaña uñjaña",
@@ -848,7 +1225,8 @@
                 carritoTotal: "Taqpacha",
                 unidades: "unidadanaka",
                 alertaReceta: "Rakinakuy phuqhaña:",
-                masRecetas: "Juk'ampi Rakinakuy phuqhañanaka jutani."
+                masRecetas: "Juk'ampi Rakinakuy phuqhañanaka jutani.",
+                sinProductos: "Aka t'aqanxa janiw achunaka utjkiti."
             }
         };
 
@@ -859,33 +1237,59 @@
             return traducciones[ordenIdiomas[idiomaActual]];
         }
 
+        /* ===== ELEMENTOS DEL DOCUMENTO ===== */
         const langBtn = document.getElementById("lang-btn");
         const langLabel = document.getElementById("lang-label");
+
         const avatarText = document.getElementById("avatar-text");
         const avatarLabel = document.getElementById("avatar-label");
+
         const loginTitle = document.getElementById("login-title");
         const labelUsuario = document.getElementById("label-usuario");
         const labelContrasena = document.getElementById("label-contrasena");
         const btnLogin = document.getElementById("btn-login");
+
         const productsTitle = document.getElementById("products-title");
+        const sortTitle = document.getElementById("sort-title");
+        const filterTitle = document.getElementById("filter-title");
+
+        const sortPopular = document.getElementById("sort-popular");
+        const sortPrice = document.getElementById("sort-price");
+
+        const filterFruits = document.getElementById("filter-fruits");
+        const filterVegetables = document.getElementById("filter-vegetables");
+        const filterOther = document.getElementById("filter-other");
+
         const buyButtons = document.querySelectorAll(".btn-buy");
         const galleryTitle = document.getElementById("gallery-title");
         const recipeButtons = document.querySelectorAll(".btn-recipe");
         const galleryMore = document.getElementById("gallery-more");
 
-        /* ---------- CAMBIAR TEXTOS EN TIEMPO REAL ---------- */
+        /* ===== CAMBIAR IDIOMA ===== */
         function aplicarIdioma(codigo) {
             const t = traducciones[codigo];
 
             document.documentElement.lang = codigo;
+
             langLabel.textContent = t.boton;
             loginTitle.textContent = t.titulo;
             labelUsuario.textContent = t.etiquetaUsuario;
             labelContrasena.textContent = t.etiquetaContrasena;
             btnLogin.textContent = t.botonLogin;
+
             avatarText.textContent = t.textoAvatar;
             avatarLabel.setAttribute("aria-label", t.etiquetaAvatar);
+
             productsTitle.textContent = t.tituloProductos;
+            sortTitle.textContent = t.ordenar;
+            filterTitle.textContent = t.filtrar;
+
+            sortPopular.textContent = t.popular;
+            sortPrice.textContent = t.precio;
+
+            filterFruits.textContent = t.frutas;
+            filterVegetables.textContent = t.verduras;
+            filterOther.textContent = t.otros;
 
             buyButtons.forEach(function (b) {
                 b.textContent = t.comprar;
@@ -905,7 +1309,7 @@
             aplicarIdioma(ordenIdiomas[idiomaActual]);
         });
 
-        /* ---------- FOTO DE PERFIL ---------- */
+        /* ===== FOTO DE PERFIL ===== */
         const avatarInput = document.getElementById("avatar-input");
         const avatarPreview = document.getElementById("avatar-preview");
         const uploadIcon = document.getElementById("upload-icon");
@@ -921,12 +1325,13 @@
             }
 
             const imageURL = URL.createObjectURL(file);
+
             avatarPreview.src = imageURL;
             avatarPreview.style.display = "block";
             uploadIcon.style.display = "none";
         });
 
-        /* ---------- VALIDACIÓN DEL LOGIN ---------- */
+        /* ===== VALIDACIÓN DEL LOGIN ===== */
         const loginForm = document.getElementById("login-form");
 
         loginForm.addEventListener("submit", function (event) {
@@ -941,16 +1346,16 @@
             }
 
             console.log("Intento de inicio de sesión:", usuario);
+            alert("Datos completados correctamente.");
         });
 
-        /* ---------- CARRITO (R-6 / R-33) ---------- */
+        /* ===== CARRITO DE COMPRAS ===== */
         const cartCount = document.getElementById("cart-count");
         const cartBtn = document.getElementById("cart-btn");
 
         let carrito = [];
         let totalUnidades = 0;
 
-        /* Actualiza el indicador del carrito */
         function actualizarIndicador() {
             cartCount.textContent = totalUnidades;
             cartCount.style.display = totalUnidades === 0 ? "none" : "block";
@@ -962,7 +1367,6 @@
             }, 200);
         }
 
-        /* Muestra una confirmación dentro de la tarjeta */
         function mostrarConfirmacion(tarjeta, mensaje) {
             const toast = tarjeta.querySelector(".toast");
 
@@ -978,15 +1382,6 @@
             }, 1800);
         }
 
-        /* Lee el precio numérico de la tarjeta */
-        function leerPrecio(tarjeta) {
-            const texto = tarjeta.querySelector(".product-price").textContent;
-            const numero = parseFloat(texto.replace(/[^\d.,]/g, "").replace(",", "."));
-
-            return isNaN(numero) ? 0 : numero;
-        }
-
-        /* Agrega productos al carrito */
         function agregarAlCarrito(nombre, precio, cantidad) {
             const existente = carrito.find(function (item) {
                 return item.nombre === nombre;
@@ -1006,21 +1401,15 @@
             actualizarIndicador();
         }
 
-        /* Conecta los botones +, − y Comprar */
+        /* ===== BOTONES DE CANTIDAD Y COMPRA ===== */
         document.querySelectorAll(".product-card").forEach(function (tarjeta) {
+
             const valor = tarjeta.querySelector(".qty-value");
-            const btnMenos = tarjeta.querySelector(".qty-minus");
             const btnMas = tarjeta.querySelector(".qty-plus");
             const btnComprar = tarjeta.querySelector(".btn-buy");
+
             const nombre = tarjeta.querySelector(".product-name").textContent.trim();
-
-            btnMenos.addEventListener("click", function () {
-                let n = parseInt(valor.textContent, 10) || 0;
-
-                if (n > 0) {
-                    valor.textContent = n - 1;
-                }
-            });
+            const precio = Number(tarjeta.dataset.price);
 
             btnMas.addEventListener("click", function () {
                 let n = parseInt(valor.textContent, 10) || 0;
@@ -1035,13 +1424,15 @@
                     return;
                 }
 
-                agregarAlCarrito(nombre, leerPrecio(tarjeta), cantidad);
+                agregarAlCarrito(nombre, precio, cantidad);
+
                 mostrarConfirmacion(tarjeta, textos().confirmado);
+
                 valor.textContent = "0";
             });
         });
 
-        /* Muestra el resumen del carrito */
+        /* ===== MOSTRAR RESUMEN DEL CARRITO ===== */
         cartBtn.addEventListener("click", function () {
             const t = textos();
 
@@ -1054,21 +1445,102 @@
             let lineas = t.carritoResumen + "\n\n";
 
             carrito.forEach(function (item) {
-                total += item.precio * item.cantidad;
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
 
-                lineas += "• " + item.nombre + " — " + item.cantidad + " " +
-                          t.unidades + " — " +
-                          (item.precio * item.cantidad) + " Bs\n";
+                lineas += "• " + item.nombre + " — " +
+                    item.cantidad + " " + t.unidades +
+                    " — " + subtotal + " Bs\n";
             });
 
             lineas += "\n" + t.carritoTotal + ": " + total + " Bs";
+
             alert(lineas);
         });
 
-        /* ---------- RECETAS (R-29) ---------- */
+        /* ===== ORDENAR PRODUCTOS ===== */
+        const productsGrid = document.getElementById("products-grid");
+
+        const sortButtons = document.querySelectorAll(".sort-btn");
+        const categoryButtons = document.querySelectorAll(".category-btn");
+
+        let ordenActual = "popular";
+        let categoriaActual = "frutas";
+
+        function actualizarProductos() {
+            const tarjetas = Array.from(
+                productsGrid.querySelectorAll(".product-card")
+            );
+
+            let productosVisibles = tarjetas.filter(function (tarjeta) {
+                return tarjeta.dataset.category === categoriaActual;
+            });
+
+            productosVisibles.sort(function (a, b) {
+                if (ordenActual === "price") {
+                    return Number(a.dataset.price) - Number(b.dataset.price);
+                }
+
+                return Number(b.dataset.popularity) -
+                       Number(a.dataset.popularity);
+            });
+
+            tarjetas.forEach(function (tarjeta) {
+                tarjeta.style.display = "none";
+            });
+
+            const mensajeAnterior = productsGrid.querySelector(".empty-message");
+
+            if (mensajeAnterior) {
+                mensajeAnterior.remove();
+            }
+
+            productosVisibles.forEach(function (tarjeta) {
+                tarjeta.style.display = "flex";
+                productsGrid.appendChild(tarjeta);
+            });
+
+            if (productosVisibles.length === 0) {
+                const mensaje = document.createElement("p");
+                mensaje.className = "empty-message";
+                mensaje.textContent = textos().sinProductos;
+                productsGrid.appendChild(mensaje);
+            }
+        }
+
+        sortButtons.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                ordenActual = boton.dataset.sort;
+
+                sortButtons.forEach(function (b) {
+                    b.classList.remove("active");
+                });
+
+                boton.classList.add("active");
+
+                actualizarProductos();
+            });
+        });
+
+        categoryButtons.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                categoriaActual = boton.dataset.category;
+
+                categoryButtons.forEach(function (b) {
+                    b.classList.remove("active");
+                });
+
+                boton.classList.add("active");
+
+                actualizarProductos();
+            });
+        });
+
+        /* ===== RECETAS ===== */
         recipeButtons.forEach(function (boton) {
             boton.addEventListener("click", function () {
                 const t = textos();
+
                 alert(t.alertaReceta + " " + boton.dataset.receta);
             });
         });
@@ -1077,9 +1549,11 @@
             alert(textos().masRecetas);
         });
 
-        /* ---------- INICIO ---------- */
+        /* ===== INICIO ===== */
         aplicarIdioma(ordenIdiomas[idiomaActual]);
         actualizarIndicador();
+        actualizarProductos();
+
     </script>
 
 </body>
