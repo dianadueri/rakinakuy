@@ -313,6 +313,7 @@
         width: 260px;
         max-width: calc(100% - 80px);
         margin: 40px;
+        text-align: left;
       }
 
       .ordenar-productos h2 {
@@ -328,20 +329,35 @@
         height: 36px;
         border: none;
         border-radius: 13px;
+        background-color: #cbd47e;
         color: #285637;
         font-family: Georgia, serif;
         font-size: 21px;
         font-weight: bold;
         margin-bottom: 28px;
         cursor: pointer;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
       }
 
-      .boton-vendido {
+      /* NUEVA TAREA 1: ESTADO VISUAL SELECCIONADO */
+
+      .boton-ordenar.activo {
         background-color: #9fbb39;
+        color: #285637;
       }
 
-      .boton-precio {
-        background-color: #cbd47e;
+      /* NUEVA TAREA 2: EFECTO HOVER */
+
+      .boton-ordenar:hover {
+        background-color: #a6a6a6;
+        color: #285637;
+      }
+
+      .boton-ordenar:focus-visible {
+        outline: 2px solid #285637;
+        outline-offset: 3px;
       }
 
       /* DISEÑO RESPONSIVE */
@@ -413,11 +429,19 @@
       <div class="ordenar-productos">
         <h2>Ordenar:</h2>
 
-        <button type="button" class="boton-ordenar boton-vendido">
+        <button
+          type="button"
+          class="boton-ordenar boton-vendido activo"
+          aria-pressed="true"
+        >
           Por más vendido
         </button>
 
-        <button type="button" class="boton-ordenar boton-precio">
+        <button
+          type="button"
+          class="boton-ordenar boton-precio"
+          aria-pressed="false"
+        >
           Por precio
         </button>
       </div>
@@ -637,6 +661,10 @@
       const botonPrecio = document.querySelector(".boton-precio");
       const listaProductos = document.querySelector(".lista-productos");
 
+      const ordenOriginal = Array.from(
+        listaProductos.querySelectorAll(".tarjeta-producto"),
+      );
+
       botonPrecio.addEventListener("click", function () {
         const productos = Array.from(
           listaProductos.querySelectorAll(".tarjeta-producto"),
@@ -656,6 +684,32 @@
 
         productos.forEach(function (producto) {
           listaProductos.appendChild(producto);
+        });
+      });
+
+      /* RESTAURAR EL ORDEN ORIGINAL DE LOS PRODUCTOS */
+
+      const botonVendido = document.querySelector(".boton-vendido");
+
+      botonVendido.addEventListener("click", function () {
+        ordenOriginal.forEach(function (producto) {
+          listaProductos.appendChild(producto);
+        });
+      });
+
+      /* NUEVA TAREA: ESTADO VISUAL DEL BOTON SELECCIONADO */
+
+      const botonesOrdenar = document.querySelectorAll(".boton-ordenar");
+
+      botonesOrdenar.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          botonesOrdenar.forEach(function (otroBoton) {
+            otroBoton.classList.remove("activo");
+            otroBoton.setAttribute("aria-pressed", "false");
+          });
+
+          boton.classList.add("activo");
+          boton.setAttribute("aria-pressed", "true");
         });
       });
     </script>
