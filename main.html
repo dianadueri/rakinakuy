@@ -15,7 +15,7 @@
         font-family: Georgia, serif;
       }
 
-      /* FORMULARIO DE REGISTRO */
+      /* REGISTRO DE USUARIO */
 
       .contenedor {
         display: flex;
@@ -51,8 +51,6 @@
         font-family: Georgia, serif;
       }
 
-      /* MENSAJE DE ERROR */
-
       .mensaje-error {
         color: red;
         font-size: 14px;
@@ -70,7 +68,6 @@
         font-size: 18px;
         font-weight: bold;
         cursor: pointer;
-        transition: background-color 0.3s;
       }
 
       .boton-login:hover {
@@ -80,28 +77,84 @@
       /* PRODUCTOS POPULARES */
 
       .productos-populares {
-        background-color: #f3e8cc;
         padding: 50px 20px;
         text-align: center;
       }
 
       .productos-populares h2 {
-        font-family: Georgia, serif;
         font-size: 48px;
-        font-weight: bold;
         color: #4e7051;
-        margin: 0;
+        margin: 0 0 40px;
       }
 
-      .lista-productos {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
-        max-width: 932px;
-        margin: 50px auto 0;
+      .catalogo {
+        display: flex;
+        align-items: flex-start;
+        gap: 35px;
+        max-width: 1250px;
+        margin: auto;
+      }
+
+      /* ORDENAMIENTO Y CATEGORIAS */
+
+      .ordenar-productos {
+        width: 260px;
+        flex-shrink: 0;
+        text-align: left;
+      }
+
+      .ordenar-productos h3 {
+        font-size: 32px;
+        color: #4e7051;
+        margin: 0 0 25px;
+      }
+
+      .boton-ordenar,
+      .boton-categoria {
+        display: block;
+        width: 100%;
+        height: 36px;
+        border: none;
+        border-radius: 13px;
+        background-color: #cbd47e;
+        color: #285637;
+        font-family: Georgia, serif;
+        font-size: 21px;
+        font-weight: bold;
+        margin-bottom: 28px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      /* ESTADO SELECCIONADO */
+
+      .boton-ordenar.activo,
+      .boton-categoria.activo {
+        background-color: #9fbb39;
+      }
+
+      /* EFECTO HOVER */
+
+      .boton-ordenar:hover,
+      .boton-categoria:hover {
+        background-color: #a6a6a6;
+      }
+
+      .boton-ordenar:focus-visible,
+      .boton-categoria:focus-visible {
+        outline: 2px solid #285637;
+        outline-offset: 3px;
       }
 
       /* TARJETAS DE PRODUCTOS */
+
+      .lista-productos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        flex: 1;
+        min-width: 0;
+      }
 
       .tarjeta-producto {
         background-color: white;
@@ -111,17 +164,20 @@
         min-width: 0;
       }
 
+      .tarjeta-producto[hidden] {
+        display: none;
+      }
+
       .tarjeta-producto img {
         display: block;
         width: 100%;
-        height: 95px;
+        height: 120px;
         object-fit: cover;
         border-radius: 10px;
       }
 
       .tarjeta-producto h3 {
         color: #285637;
-        font-family: Georgia, serif;
         font-size: 19px;
         margin: 8px 0 5px;
       }
@@ -137,10 +193,6 @@
         gap: 5px;
         font-size: 12px;
         font-weight: bold;
-      }
-
-      .info-producto span {
-        white-space: nowrap;
       }
 
       /* CONTROLES DE CANTIDAD */
@@ -183,8 +235,6 @@
         background-color: #cccccc;
       }
 
-      /* BOTON COMPRAR */
-
       .boton-comprar {
         background-color: #285637;
         color: white;
@@ -195,7 +245,6 @@
         font-size: 14px;
         font-weight: bold;
         cursor: pointer;
-        transition: background-color 0.3s;
       }
 
       .boton-comprar:hover {
@@ -207,7 +256,6 @@
       .seccion-recetas {
         padding: 50px 20px;
         text-align: center;
-        background-color: #f3e8cc;
       }
 
       .seccion-recetas h2 {
@@ -224,8 +272,6 @@
         max-width: 1100px;
         margin: auto;
       }
-
-      /* TARJETAS DE RECETAS */
 
       .tarjeta-receta {
         width: 450px;
@@ -260,8 +306,6 @@
         margin: 0 0 25px;
       }
 
-      /* BOTON VER RECETA */
-
       .boton-receta {
         background-color: white;
         color: #285637;
@@ -273,8 +317,6 @@
         font-weight: bold;
         cursor: pointer;
       }
-
-      /* BOTON VER MAS RECETAS */
 
       .boton-mas-recetas {
         display: block;
@@ -292,13 +334,9 @@
         cursor: pointer;
       }
 
-      /* EFECTO HOVER DE RECETAS */
-
       .boton-receta,
       .boton-mas-recetas {
-        transition:
-          background-color 0.3s,
-          color 0.3s;
+        transition: background-color 0.3s;
       }
 
       .boton-receta:hover,
@@ -307,71 +345,36 @@
         color: white;
       }
 
-      /* R36: ORDENAR POR PRECIO */
-
-      .ordenar-productos {
-        width: 260px;
-        max-width: calc(100% - 80px);
-        margin: 40px;
-        text-align: left;
-      }
-
-      .ordenar-productos h2 {
-        font-family: Georgia, serif;
-        font-size: 32px;
-        color: #4e7051;
-        margin-bottom: 30px;
-      }
-
-      .boton-ordenar {
-        display: block;
-        width: 100%;
-        height: 36px;
-        border: none;
-        border-radius: 13px;
-        background-color: #cbd47e;
-        color: #285637;
-        font-family: Georgia, serif;
-        font-size: 21px;
-        font-weight: bold;
-        margin-bottom: 28px;
-        cursor: pointer;
-        transition:
-          background-color 0.3s,
-          color 0.3s;
-      }
-
-      /* NUEVA TAREA 1: ESTADO VISUAL SELECCIONADO */
-
-      .boton-ordenar.activo {
-        background-color: #9fbb39;
-        color: #285637;
-      }
-
-      /* NUEVA TAREA 2: EFECTO HOVER */
-
-      .boton-ordenar:hover {
-        background-color: #a6a6a6;
-        color: #285637;
-      }
-
-      .boton-ordenar:focus-visible {
-        outline: 2px solid #285637;
-        outline-offset: 3px;
-      }
-
       /* DISEÑO RESPONSIVE */
 
-      @media (max-width: 800px) {
+      @media (max-width: 1000px) {
         .lista-productos {
           grid-template-columns: repeat(2, 1fr);
         }
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 750px) {
+        .catalogo {
+          flex-direction: column;
+        }
+
+        .ordenar-productos {
+          width: 100%;
+        }
+
+        .lista-productos {
+          width: 100%;
+        }
+
         .productos-populares h2,
         .seccion-recetas h2 {
           font-size: 32px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .lista-productos {
+          grid-template-columns: 1fr;
         }
 
         .tarjeta-receta {
@@ -383,17 +386,11 @@
           font-size: 30px;
         }
       }
-
-      @media (max-width: 480px) {
-        .lista-productos {
-          grid-template-columns: 1fr;
-        }
-      }
     </style>
   </head>
 
   <body>
-    <!-- REGISTRO DE USUARIO -->
+    <!-- REGISTRO -->
 
     <div class="contenedor">
       <form class="formulario" id="formRegistro">
@@ -424,132 +421,72 @@
     <section class="productos-populares">
       <h2>Productos Populares</h2>
 
-      <!-- R36: BOTONES PARA ORDENAR -->
+      <div class="catalogo">
+        <!-- ORDENAMIENTO -->
 
-      <div class="ordenar-productos">
-        <h2>Ordenar:</h2>
+        <aside class="ordenar-productos">
+          <h3>Ordenar:</h3>
 
-        <button
-          type="button"
-          class="boton-ordenar boton-vendido activo"
-          aria-pressed="true"
-        >
-          Por más vendido
-        </button>
+          <button
+            type="button"
+            class="boton-ordenar boton-vendido activo"
+            aria-pressed="true"
+          >
+            Por más vendido
+          </button>
 
-        <button
-          type="button"
-          class="boton-ordenar boton-precio"
-          aria-pressed="false"
-        >
-          Por precio
-        </button>
-      </div>
+          <button
+            type="button"
+            class="boton-ordenar boton-precio"
+            aria-pressed="false"
+          >
+            Por precio
+          </button>
 
-      <div class="lista-productos">
-        <!-- MANZANA -->
+          <!-- FILTROS POR CATEGORIA -->
 
-        <div class="tarjeta-producto">
-          <img
-            src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400"
-            alt="Manzana"
-          />
+          <h3>Filtrar por:</h3>
 
-          <h3>Manzana</h3>
+          <button
+            type="button"
+            class="boton-categoria activo"
+            data-categoria="todos"
+            aria-pressed="true"
+          >
+            Todos
+          </button>
 
-          <div class="info-producto">
-            <span>GRANJA RAMIREZ</span>
-            <span>8 Bs</span>
-          </div>
+          <button
+            type="button"
+            class="boton-categoria"
+            data-categoria="frutas"
+            aria-pressed="false"
+          >
+            Frutas
+          </button>
 
-          <div class="controles-compra">
-            <div class="cantidad">
-              <button type="button" class="boton-cantidad sumar">+</button>
-              <span class="numero-cantidad">0</span>
-              <button type="button" class="boton-cantidad restar">−</button>
-            </div>
+          <button
+            type="button"
+            class="boton-categoria"
+            data-categoria="verduras"
+            aria-pressed="false"
+          >
+            Verduras
+          </button>
 
-            <button type="button" class="boton-comprar">Comprar</button>
-          </div>
-        </div>
+          <button
+            type="button"
+            class="boton-categoria"
+            data-categoria="otros"
+            aria-pressed="false"
+          >
+            Otros
+          </button>
+        </aside>
 
-        <!-- BANANA -->
+        <!-- LISTADO DE PRODUCTOS -->
 
-        <div class="tarjeta-producto">
-          <img
-            src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400"
-            alt="Banana"
-          />
-
-          <h3>Banana</h3>
-
-          <div class="info-producto">
-            <span>GRANJA RAMIREZ</span>
-            <span>3 Bs</span>
-          </div>
-
-          <div class="controles-compra">
-            <div class="cantidad">
-              <button type="button" class="boton-cantidad sumar">+</button>
-              <span class="numero-cantidad">0</span>
-              <button type="button" class="boton-cantidad restar">−</button>
-            </div>
-
-            <button type="button" class="boton-comprar">Comprar</button>
-          </div>
-        </div>
-
-        <!-- NARANJA -->
-
-        <div class="tarjeta-producto">
-          <img
-            src="https://images.unsplash.com/photo-1547514701-42782101795e?w=400"
-            alt="Naranja"
-          />
-
-          <h3>Naranja</h3>
-
-          <div class="info-producto">
-            <span>GRANJA RAMIREZ</span>
-            <span>6 Bs</span>
-          </div>
-
-          <div class="controles-compra">
-            <div class="cantidad">
-              <button type="button" class="boton-cantidad sumar">+</button>
-              <span class="numero-cantidad">0</span>
-              <button type="button" class="boton-cantidad restar">−</button>
-            </div>
-
-            <button type="button" class="boton-comprar">Comprar</button>
-          </div>
-        </div>
-
-        <!-- LIMON -->
-
-        <div class="tarjeta-producto">
-          <img
-            src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=400"
-            alt="Limón"
-          />
-
-          <h3>Limón</h3>
-
-          <div class="info-producto">
-            <span>GRANJA RAMIREZ</span>
-            <span>2 Bs</span>
-          </div>
-
-          <div class="controles-compra">
-            <div class="cantidad">
-              <button type="button" class="boton-cantidad sumar">+</button>
-              <span class="numero-cantidad">0</span>
-              <button type="button" class="boton-cantidad restar">−</button>
-            </div>
-
-            <button type="button" class="boton-comprar">Comprar</button>
-          </div>
-        </div>
+        <div class="lista-productos" id="listaProductos"></div>
       </div>
     </section>
 
@@ -559,8 +496,6 @@
       <h2>Encuentra Recetas</h2>
 
       <div class="lista-recetas">
-        <!-- ENSALADA DE HUERTO -->
-
         <div class="tarjeta-receta receta-huerto">
           <h3>Ensalada<br />de huerto</h3>
 
@@ -568,8 +503,6 @@
             Ver receta
           </button>
         </div>
-
-        <!-- ENSALADA PRIMAVERA -->
 
         <div class="tarjeta-receta receta-primavera">
           <h3>Ensalada<br />Primavera</h3>
@@ -580,17 +513,13 @@
         </div>
       </div>
 
-      <!-- BOTON VER MAS RECETAS -->
-
       <button type="button" class="boton-mas-recetas" id="botonMasRecetas">
         Ver más Recetas
       </button>
     </section>
 
-    <!-- JAVASCRIPT -->
-
     <script>
-      /* MANEJO DE ERRORES */
+      /* MANEJO DE ERRORES DE REGISTRO */
 
       const usuariosExistentes = ["admin", "tatiana", "juan"];
 
@@ -611,6 +540,114 @@
         }
       });
 
+      /* DATOS DE PRODUCTOS */
+
+      const productos = [
+        {
+          nombre: "Manzana",
+          precio: 8,
+          categoria: "frutas",
+          imagen:
+            "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400",
+        },
+        {
+          nombre: "Banana",
+          precio: 3,
+          categoria: "frutas",
+          imagen:
+            "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400",
+        },
+        {
+          nombre: "Naranja",
+          precio: 6,
+          categoria: "frutas",
+          imagen:
+            "https://images.unsplash.com/photo-1547514701-42782101795e?w=400",
+        },
+        {
+          nombre: "Limón",
+          precio: 2,
+          categoria: "frutas",
+          imagen:
+            "https://images.unsplash.com/photo-1590502593747-42a996133562?w=400",
+        },
+        {
+          nombre: "Zanahoria",
+          precio: 5,
+          categoria: "verduras",
+          imagen:
+            "https://images.unsplash.com/photo-1447175008436-054170c2e979?w=400",
+        },
+        {
+          nombre: "Tomate",
+          precio: 4,
+          categoria: "verduras",
+          imagen:
+            "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400",
+        },
+        {
+          nombre: "Lechuga",
+          precio: 7,
+          categoria: "verduras",
+          imagen:
+            "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400",
+        },
+        {
+          nombre: "Miel",
+          precio: 20,
+          categoria: "otros",
+          imagen:
+            "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400",
+        },
+        {
+          nombre: "Huevos",
+          precio: 12,
+          categoria: "otros",
+          imagen:
+            "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400",
+        },
+      ];
+
+      const listaProductos = document.getElementById("listaProductos");
+
+      /* CREAR TARJETAS */
+
+      productos.forEach(function (producto) {
+        const tarjeta = document.createElement("div");
+
+        tarjeta.className = "tarjeta-producto";
+
+        tarjeta.dataset.precio = producto.precio;
+        tarjeta.dataset.categoria = producto.categoria;
+
+        tarjeta.innerHTML = `
+        <img src="${producto.imagen}" alt="${producto.nombre}">
+
+        <h3>${producto.nombre}</h3>
+
+        <div class="info-producto">
+          <span>GRANJA RAMIREZ</span>
+          <span>${producto.precio} Bs</span>
+        </div>
+
+        <div class="controles-compra">
+
+          <div class="cantidad">
+            <button type="button" class="boton-cantidad sumar">+</button>
+            <span class="numero-cantidad">0</span>
+            <button type="button" class="boton-cantidad restar">−</button>
+          </div>
+
+          <button type="button" class="boton-comprar">
+            Comprar
+          </button>
+
+        </div>
+      `;
+
+        listaProductos.appendChild(tarjeta);
+      });
+
       /* CONTROLES DE CANTIDAD */
 
       const tarjetas = document.querySelectorAll(".tarjeta-producto");
@@ -623,95 +660,117 @@
         let cantidad = 0;
 
         botonSumar.addEventListener("click", function () {
-          cantidad = cantidad + 1;
+          cantidad++;
           numeroCantidad.textContent = cantidad;
         });
 
         botonRestar.addEventListener("click", function () {
           if (cantidad > 0) {
-            cantidad = cantidad - 1;
+            cantidad--;
             numeroCantidad.textContent = cantidad;
           }
         });
       });
 
-      /* NAVEGACION A LAS RECETAS INDIVIDUALES */
-
-      const botonHuerto = document.getElementById("botonHuerto");
-      const botonPrimavera = document.getElementById("botonPrimavera");
-
-      botonHuerto.addEventListener("click", function () {
-        window.location.href = "receta-huerto.html";
-      });
-
-      botonPrimavera.addEventListener("click", function () {
-        window.location.href = "receta-primavera.html";
-      });
-
-      /* NAVEGACION AL LISTADO GENERAL */
-
-      const botonMasRecetas = document.getElementById("botonMasRecetas");
-
-      botonMasRecetas.addEventListener("click", function () {
-        window.location.href = "recetas.html";
-      });
-
-      /* R36: ORDENAR PRODUCTOS DE MENOR A MAYOR PRECIO */
-
-      const botonPrecio = document.querySelector(".boton-precio");
-      const listaProductos = document.querySelector(".lista-productos");
-
-      const ordenOriginal = Array.from(
-        listaProductos.querySelectorAll(".tarjeta-producto"),
-      );
-
-      botonPrecio.addEventListener("click", function () {
-        const productos = Array.from(
-          listaProductos.querySelectorAll(".tarjeta-producto"),
-        );
-
-        productos.sort(function (a, b) {
-          const precioA = parseFloat(
-            a.querySelector(".info-producto span:last-child").textContent,
-          );
-
-          const precioB = parseFloat(
-            b.querySelector(".info-producto span:last-child").textContent,
-          );
-
-          return precioA - precioB;
-        });
-
-        productos.forEach(function (producto) {
-          listaProductos.appendChild(producto);
-        });
-      });
-
-      /* RESTAURAR EL ORDEN ORIGINAL DE LOS PRODUCTOS */
-
-      const botonVendido = document.querySelector(".boton-vendido");
-
-      botonVendido.addEventListener("click", function () {
-        ordenOriginal.forEach(function (producto) {
-          listaProductos.appendChild(producto);
-        });
-      });
-
-      /* NUEVA TAREA: ESTADO VISUAL DEL BOTON SELECCIONADO */
+      /* R36: ORDENAMIENTO Y FILTROS */
 
       const botonesOrdenar = document.querySelectorAll(".boton-ordenar");
+
+      const botonesCategoria = document.querySelectorAll(".boton-categoria");
+
+      const ordenOriginal = Array.from(tarjetas);
+
+      let categoriaSeleccionada = "todos";
+      let ordenSeleccionado = "vendido";
+
+      /* APLICAR ORDENAMIENTO Y CATEGORIA */
+
+      function actualizarProductos() {
+        const productosOrdenados = [...ordenOriginal];
+
+        if (ordenSeleccionado === "precio") {
+          productosOrdenados.sort(function (a, b) {
+            const precioA = Number(a.dataset.precio);
+            const precioB = Number(b.dataset.precio);
+
+            return precioA - precioB;
+          });
+        }
+
+        productosOrdenados.forEach(function (producto) {
+          const perteneceCategoria =
+            categoriaSeleccionada === "todos" ||
+            producto.dataset.categoria === categoriaSeleccionada;
+
+          producto.hidden = !perteneceCategoria;
+
+          listaProductos.appendChild(producto);
+        });
+      }
+
+      /* TAREA 1: SOLO UNA OPCION DE ORDENAMIENTO */
 
       botonesOrdenar.forEach(function (boton) {
         boton.addEventListener("click", function () {
           botonesOrdenar.forEach(function (otroBoton) {
             otroBoton.classList.remove("activo");
+
             otroBoton.setAttribute("aria-pressed", "false");
           });
 
           boton.classList.add("activo");
+
           boton.setAttribute("aria-pressed", "true");
+
+          if (boton.classList.contains("boton-precio")) {
+            ordenSeleccionado = "precio";
+          } else {
+            ordenSeleccionado = "vendido";
+          }
+
+          actualizarProductos();
         });
       });
+
+      /* TAREA 2: RESPETAR LA CATEGORIA SELECCIONADA */
+
+      botonesCategoria.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          botonesCategoria.forEach(function (otroBoton) {
+            otroBoton.classList.remove("activo");
+
+            otroBoton.setAttribute("aria-pressed", "false");
+          });
+
+          boton.classList.add("activo");
+
+          boton.setAttribute("aria-pressed", "true");
+
+          categoriaSeleccionada = boton.dataset.categoria;
+
+          actualizarProductos();
+        });
+      });
+
+      /* NAVEGACION A RECETAS */
+
+      document
+        .getElementById("botonHuerto")
+        .addEventListener("click", function () {
+          window.location.href = "receta-huerto.html";
+        });
+
+      document
+        .getElementById("botonPrimavera")
+        .addEventListener("click", function () {
+          window.location.href = "receta-primavera.html";
+        });
+
+      document
+        .getElementById("botonMasRecetas")
+        .addEventListener("click", function () {
+          window.location.href = "recetas.html";
+        });
     </script>
   </body>
 </html>
