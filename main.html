@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rakinakuy — Mapa y Compra</title>
+  <title>Rakinakuy — Encuentra tu producto natural</title>
   <style>
     :root {
       --cream: #f3e9cd;
@@ -265,7 +265,7 @@
       background-color: #1b4427;
     }
 
-    /* --- SECCIÓN COMPRA (PASO 1: TARJETAS BÁSICAS) --- */
+    /* --- SECCIÓN COMPRA (SIN FILTROS NI BOTONES DE COMPRA) --- */
     .shop-page[hidden] {
       display: none;
     }
@@ -306,7 +306,10 @@
       aspect-ratio: 4 / 3;
       border-radius: 12px;
       overflow: hidden;
-      background-color: #faf7ef;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .product-img-box img {
@@ -329,19 +332,11 @@
       color: #ffffff;
       border-radius: 6px;
       padding: 6px 8px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       text-align: center;
       line-height: 1.25;
-    }
-
-    .product-producer {
-      margin: 0;
-      color: #477653;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-align: left;
     }
 
     @media (max-width: 1024px) {
@@ -375,8 +370,10 @@
   <header class="top-nav" id="topNav" hidden>
     <h2 class="brand-logo">Rakinakuy</h2>
     <nav class="nav-links" aria-label="Navegación principal">
-      <button type="button" class="nav-btn" id="navMapBtn">Mapa</button>
-      <button type="button" class="nav-btn active" id="navShopBtn">Compra</button>
+      <button type="button" class="nav-btn" data-nav="inicio">Inicio</button>
+      <button type="button" class="nav-btn active" data-nav="compra">Compra</button>
+      <button type="button" class="nav-btn" data-nav="mapa">Mapa</button>
+      <button type="button" class="nav-btn" data-nav="recetas">Recetas</button>
     </nav>
   </header>
 
@@ -465,15 +462,14 @@
     <h1 class="shop-heading" id="shopTitle">Encuentra tu producto natural</h1>
     <div class="products-grid" id="productsGrid"></div>
   </section>
-<script>
+
+  <script>
     const form = document.getElementById("userForm");
     const loginContainer = document.getElementById("loginContainer");
     const topNav = document.getElementById("topNav");
     const mapSection = document.getElementById("mapSection");
     const shopSection = document.getElementById("shopSection");
     const openMapButton = document.getElementById("openMapButton");
-    const navMapBtn = document.getElementById("navMapBtn");
-    const navShopBtn = document.getElementById("navShopBtn");
     const productsGrid = document.getElementById("productsGrid");
 
     const passwordInput = document.getElementById("password");
@@ -485,84 +481,84 @@
       {
         id: 1,
         name: "Manzana",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 4,
         image: "https://images.pexels.com/photos/102104/pexels-photo-102104.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 2,
         name: "Banana",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 5,
         image: "https://images.pexels.com/photos/2872755/pexels-photo-2872755.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 3,
         name: "Naranja",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 3,
         image: "https://images.pexels.com/photos/327098/pexels-photo-327098.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 4,
-        name: "Limón",
-        producer: "Granja Ramírez",
+        name: "Limon",
+        producer: "GRANJA RAMIREZ",
         priceBs: 2,
         image: "https://images.pexels.com/photos/1414110/pexels-photo-1414110.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 5,
         name: "Fresa",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 2,
         image: "https://images.pexels.com/photos/46174/strawberries-berries-fruit-freshness-46174.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 6,
         name: "Uva",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 10,
         image: "https://images.pexels.com/photos/708777/pexels-photo-708777.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 7,
         name: "Piña",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 8,
         image: "https://images.pexels.com/photos/947879/pexels-photo-947879.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 8,
         name: "Mango",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 7,
         image: "https://images.pexels.com/photos/2294471/pexels-photo-2294471.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 9,
         name: "Sandía",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 30,
         image: "https://images.pexels.com/photos/1313267/pexels-photo-1313267.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 10,
         name: "Papaya",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 15,
         image: "https://images.pexels.com/photos/4113866/pexels-photo-4113866.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 11,
         name: "Durazno",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 5,
         image: "https://images.pexels.com/photos/1268101/pexels-photo-1268101.jpeg?auto=compress&cs=tinysrgb&w=600"
       },
       {
         id: 12,
         name: "Pera",
-        producer: "Granja Ramírez",
+        producer: "GRANJA RAMIREZ",
         priceBs: 4,
         image: "https://images.pexels.com/photos/568471/pexels-photo-568471.jpeg?auto=compress&cs=tinysrgb&w=600"
       }
@@ -575,20 +571,29 @@
             <img src="${item.image}" alt="${item.name}" loading="lazy">
           </div>
           <h3 class="product-name">${item.name}</h3>
-          <div class="product-meta-pill">${item.producer.toUpperCase()} ${item.priceBs} Bs</div>
+          <div class="product-meta-pill">${item.producer} ${item.priceBs} Bs</div>
         </article>
       `).join("");
     }
 
     function showSection(target) {
-      mapSection.hidden = target !== "map";
-      shopSection.hidden = target !== "shop";
-      navMapBtn.classList.toggle("active", target === "map");
-      navShopBtn.classList.toggle("active", target === "shop");
+      mapSection.hidden = target !== "mapa";
+      shopSection.hidden = target !== "compra";
+
+      document.querySelectorAll(".nav-btn[data-nav]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === target);
+      });
+
+      if (target === "inicio") {
+        alert("Sección Inicio de Rakinakuy.");
+      } else if (target === "recetas") {
+        alert("Sección Recetas naturales de Cochabamba.");
+      }
     }
 
-    navMapBtn.addEventListener("click", () => showSection("map"));
-    navShopBtn.addEventListener("click", () => showSection("shop"));
+    document.querySelectorAll(".nav-btn[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => showSection(btn.dataset.nav));
+    });
 
     // Campos del formulario
     const fields = [
@@ -703,7 +708,7 @@
       setTimeout(() => {
         loginContainer.hidden = true;
         topNav.hidden = false;
-        showSection("shop");
+        showSection("compra");
       }, 1200);
     });
 
