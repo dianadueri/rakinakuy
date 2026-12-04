@@ -10,6 +10,9 @@
       --green: #477653;
       --green-dark: #14552f;
       --pill-green: #336947;
+      --pill-green-hover: #214a30;
+      --lime-badge: #9ab969;
+      --lime-badge-hover: #b1ce82;
       --yellow-btn: #f3c623;
       --yellow-btn-hover: #e0b212;
       --field: #fff;
@@ -183,23 +186,32 @@
       background-color: rgba(255, 255, 255, 0.18);
     }
 
+    /* Indicador del carrito en el encabezado */
     .cart-indicator {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background-color: #9ab969;
+      background-color: var(--lime-badge);
       color: #1f2d24;
-      border: none;
+      border: 2px solid transparent;
       border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .cart-indicator:hover {
-      background-color: #b1ce82;
+      background-color: var(--lime-badge-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .cart-indicator.updated {
+      transform: scale(1.08);
+      background-color: #cbe39c;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
     }
 
     /* --- SECCIÓN MAPA --- */
@@ -286,7 +298,7 @@
       background-color: #1b4427;
     }
 
-    /* --- SECCIÓN COMPRA (CON SELECTOR + Y BOTÓN COMPRAR) --- */
+    /* --- SECCIÓN COMPRA --- */
     .shop-page[hidden] {
       display: none;
     }
@@ -410,6 +422,7 @@
       line-height: 1;
     }
 
+    /* Botón Comprar: estilos Figma + hover visual */
     .buy-btn {
       background-color: var(--pill-green);
       color: #ffffff;
@@ -418,16 +431,53 @@
       padding: 7px 14px;
       font-size: 0.88rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 5px rgba(20, 85, 47, 0.16);
+      transition:
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
     }
 
     .buy-btn:hover {
-      background-color: var(--green-dark);
+      background-color: var(--pill-green-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(20, 85, 47, 0.28);
     }
 
     .buy-btn:active {
-      transform: scale(0.97);
+      transform: translateY(0) scale(0.97);
+    }
+
+    .buy-btn.added {
+      background-color: #24733c;
+    }
+
+    /* Confirmación visual flotante (Toast) */
+    .cart-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 999;
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-left: 5px solid var(--yellow-btn);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .cart-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @media (max-width: 1024px) {
@@ -557,6 +607,9 @@
     <div class="products-grid" id="productsGrid"></div>
   </section>
 
+  <!-- Confirmación visual flotante -->
+  <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
+
   <script>
     const form = document.getElementById("userForm");
     const loginContainer = document.getElementById("loginContainer");
@@ -566,6 +619,7 @@
     const openMapButton = document.getElementById("openMapButton");
     const productsGrid = document.getElementById("productsGrid");
     const cartButton = document.getElementById("cartButton");
+    const cartToast = document.getElementById("cartToast");
 
     const passwordInput = document.getElementById("password");
     const passwordMessage = document.getElementById("passwordMessage");
@@ -665,13 +719,35 @@
     // Carrito de compras (sin duplicar productos)
     const cart = [];
 
-    function updateCartIndicator() {
+    let toastTimeoutId = null;
+
+    function showConfirmationToast(message) {
+      cartToast.textContent = message;
+      cartToast.classList.add("visible");
+
+      if (toastTimeoutId) {
+        clearTimeout(toastTimeoutId);
+      }
+
+      toastTimeoutId = setTimeout(() => {
+        cartToast.classList.remove("visible");
+      }, 2400);
+    }
+
+    function updateCartIndicator(animate = false) {
       const totalUnits = cart.reduce((acc, item) => acc + item.quantity, 0);
       const totalBs = cart.reduce((acc, item) => acc + item.quantity * item.priceBs, 0);
       cartButton.textContent = `🛒 Carrito: ${totalUnits} (${totalBs} Bs)`;
+
+      if (animate) {
+        cartButton.classList.add("updated");
+        setTimeout(() => {
+          cartButton.classList.remove("updated");
+        }, 320);
+      }
     }
 
-    function addToCart(productId) {
+    function addToCart(productId, triggerButton) {
       const quantityToAdd = selectedQuantities[productId] || 0;
 
       // No se permite agregar productos con cantidad igual a cero
@@ -704,7 +780,18 @@
         qtyDisplay.textContent = "0";
       }
 
-      updateCartIndicator();
+      // Actualizar indicador del carrito en el encabezado y mostrar confirmación visual
+      updateCartIndicator(true);
+      showConfirmationToast(`✓ Agregado: ${quantityToAdd} × ${product.name} al carrito`);
+
+      if (triggerButton) {
+        triggerButton.textContent = "¡Agregado!";
+        triggerButton.classList.add("added");
+        setTimeout(() => {
+          triggerButton.textContent = "Comprar";
+          triggerButton.classList.remove("added");
+        }, 900);
+      }
     }
 
     function renderProducts() {
@@ -755,7 +842,7 @@
           qtyDisplay.textContent = selectedQuantities[productId];
         }
       } else if (action === "buy") {
-        addToCart(productId);
+        addToCart(productId, btn);
       }
     });
 
