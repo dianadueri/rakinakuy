@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensalada de Huerto</title>
+
+    <style>
+
+        /* CONTENEDOR PRINCIPAL */
+        .recipe-header {
+            width: 100%;
+            padding: 20px 32px 15px;
+            box-sizing: border-box;
+            background-color: #F5EBCD;
+        }
+
+        /* BREADCRUMBS */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #285B35;
+        }
+
+        .breadcrumbs a {
+            color: #285B35;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumbs a:hover {
+            color: #8A9B42;
+            text-decoration: underline;
+        }
+
+        .breadcrumbs .separator {
+            color: #285B35;
+            font-weight: bold;
+        }
+
+        .breadcrumbs .current-page {
+            color: #285B35;
+            font-weight: 700;
+        }
+
+        /* BANNER */
+        .recipe-banner {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 7px;
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            box-shadow: 0 7px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        .recipe-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* INFORMACIÓN DE LA RECETA */
+        .recipe-details {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 12px 20px 30px;
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+        }
+
+        /* TÍTULO */
+        .recipe-title {
+            margin: 0 0 20px;
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: #285B35;
+        }
+
+        /* ENCABEZADO INGREDIENTES */
+        .ingredients-title {
+            margin: 0 0 12px;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #285B35;
+        }
+
+        /* DISTRIBUCIÓN DE INGREDIENTES */
+        .ingredients-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            align-items: start;
+        }
+
+        /* TARJETAS */
+        .ingredient-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+        }
+
+        /* IMAGEN Y CANTIDAD */
+        .ingredient-visual { width: 100%; }
+
+        /* CANTIDADES */
+        .ingredient-quantity {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: #17602F;
+            line-height: 1;
+        }
+
+        /* FOTOGRAFÍAS */
+        .ingredient-visual img { width: 100%; height: auto; display: block; }
+
+        /* NOMBRES */
+        .ingredient-name {
+            width: 100%;
+            padding: 5px 3px;
+            box-sizing: border-box;
+            background-color: #17602F;
+            color: #FFFFFF;
+            border-radius: 5px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* TABLET */
+        @media screen and (max-width: 768px) {
+
+            .recipe-header {
+                padding: 18px 24px 15px;
+            }
+
+            .recipe-banner {
+                max-width: 100%;
+            }
+
+            .recipe-details {
+                padding: 12px 16px 25px;
+            }
+
+            .ingredients-container {
+                gap: 8px;
+            }
+        }
+
+        /* CELULAR */
+        @media screen and (max-width: 480px) {
+
+            .recipe-header {
+                padding: 15px 16px 12px;
+            }
+
+            .breadcrumbs {
+                font-size: 10px;
+                gap: 4px;
+                margin-bottom: 10px;
+            }
+
+            .recipe-banner {
+                padding: 5px;
+                border-radius: 12px;
+            }
+
+            .recipe-banner img {
+                border-radius: 8px;
+            }
+
+            .recipe-details {
+                padding: 12px 12px 20px;
+            }
+
+            .recipe-title {
+                font-size: 20px;
+                margin-bottom: 18px;
+            }
+
+            .ingredients-title {
+                font-size: 12px;
+            }
+
+            .ingredients-container {
+                gap: 6px;
+            }
+
+            .ingredient-visual { width: 100%; }
+
+            .ingredient-quantity {
+                font-size: 28px;
+            }
+
+            .ingredient-visual img { width: 100%; height: auto; display: block; }
+
+            .ingredient-name {
+                font-size: 9px;
+                padding: 5px 2px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO Y BANNER -->
+    <section class="recipe-header">
+
+        <!-- BREADCRUMBS -->
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+
+            <a href="recetas.html">Recetas</a>
+
+            <span class="separator">&gt;</span>
+
+            <a href="recetas-comunidad.html">
+                Recetas por la comunidad
+            </a>
+
+            <span class="separator">&gt;</span>
+
+            <span class="current-page">Ensalada de Huerto</span>
+
+        </nav>
+
+        <!-- BANNER -->
+        <div class="recipe-banner">
+            <img src="images/banner2.png" alt="Ensalada de Huerto">
+        </div>
+
+    </section>
+
+    <!-- INFORMACIÓN DE LA RECETA -->
+    <section class="recipe-details">
+
+        <!-- TÍTULO -->
+        <h1 class="recipe-title">
+            Ensalada de Huerto
+        </h1>
+
+        <!-- INGREDIENTES -->
+        <h2 class="ingredients-title">
+            Ingredientes:
+        </h2>
+
+        <div class="ingredients-container">
+
+            <!-- PEPINO -->
+            <article class="ingredient-item">
+
+                <div class="ingredient-visual">
+                    <img src="images/pepino.png" alt="Pepino">
+                </div>
+
+            </article>
+
+            <!-- TOMATES -->
+            <article class="ingredient-item">
+
+                <div class="ingredient-visual">
+                    <img src="images/tomate.png" alt="Tomates">
+                </div>
+
+            </article>
+
+            <!-- LECHUGA -->
+            <article class="ingredient-item">
+
+                <div class="ingredient-visual">
+                    <img src="images/lechuga.png" alt="Lechuga">
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
