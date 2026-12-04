@@ -10,6 +10,8 @@
       --green: #477653;
       --green-dark: #14552f;
       --pill-green: #336947;
+      --yellow-btn: #f3c623;
+      --yellow-btn-hover: #e0b212;
       --field: #fff;
       --text: #284b35;
       --focus: #8aaa79;
@@ -181,6 +183,25 @@
       background-color: rgba(255, 255, 255, 0.18);
     }
 
+    .cart-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #9ab969;
+      color: #1f2d24;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .cart-indicator:hover {
+      background-color: #b1ce82;
+    }
+
     /* --- SECCIÓN MAPA --- */
     .map-page[hidden] {
       display: none;
@@ -265,7 +286,7 @@
       background-color: #1b4427;
     }
 
-    /* --- SECCIÓN COMPRA (SIN FILTROS NI BOTONES DE COMPRA) --- */
+    /* --- SECCIÓN COMPRA (CON SELECTOR + Y BOTÓN COMPRAR) --- */
     .shop-page[hidden] {
       display: none;
     }
@@ -297,6 +318,7 @@
       box-shadow: 0 6px 16px rgba(20, 85, 47, 0.08);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 10px;
       font-family: Arial, Helvetica, sans-serif;
     }
@@ -339,6 +361,75 @@
       line-height: 1.25;
     }
 
+    /* Fila inferior: selector de cantidad a la izquierda y botón Comprar a la derecha */
+    .product-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .qty-selector {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-plus-btn {
+      width: 24px;
+      height: 30px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--yellow-btn);
+      color: #1f2d24;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .qty-plus-btn:hover {
+      background-color: var(--yellow-btn-hover);
+    }
+
+    .qty-plus-btn:active {
+      transform: scale(0.95);
+    }
+
+    .qty-value {
+      min-width: 18px;
+      color: #111813;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .buy-btn {
+      background-color: var(--pill-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .buy-btn:hover {
+      background-color: var(--green-dark);
+    }
+
+    .buy-btn:active {
+      transform: scale(0.97);
+    }
+
     @media (max-width: 1024px) {
       .products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -375,6 +466,9 @@
       <button type="button" class="nav-btn" data-nav="mapa">Mapa</button>
       <button type="button" class="nav-btn" data-nav="recetas">Recetas</button>
     </nav>
+    <button type="button" class="cart-indicator" id="cartButton" aria-label="Ver productos en el carrito">
+      🛒 Carrito: 0 (0 Bs)
+    </button>
   </header>
 
   <main class="profile-form" id="loginContainer">
@@ -471,6 +565,7 @@
     const shopSection = document.getElementById("shopSection");
     const openMapButton = document.getElementById("openMapButton");
     const productsGrid = document.getElementById("productsGrid");
+    const cartButton = document.getElementById("cartButton");
 
     const passwordInput = document.getElementById("password");
     const passwordMessage = document.getElementById("passwordMessage");
@@ -564,17 +659,120 @@
       }
     ];
 
-    function renderProducts() {
-      productsGrid.innerHTML = products.map((item) => `
-        <article class="product-card" data-product-id="${item.id}">
-          <div class="product-img-box">
-            <img src="${item.image}" alt="${item.name}" loading="lazy">
-          </div>
-          <h3 class="product-name">${item.name}</h3>
-          <div class="product-meta-pill">${item.producer} ${item.priceBs} Bs</div>
-        </article>
-      `).join("");
+    // Cantidad seleccionada en cada tarjeta (inicia en 0)
+    const selectedQuantities = {};
+
+    // Carrito de compras (sin duplicar productos)
+    const cart = [];
+
+    function updateCartIndicator() {
+      const totalUnits = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const totalBs = cart.reduce((acc, item) => acc + item.quantity * item.priceBs, 0);
+      cartButton.textContent = `🛒 Carrito: ${totalUnits} (${totalBs} Bs)`;
     }
+
+    function addToCart(productId) {
+      const quantityToAdd = selectedQuantities[productId] || 0;
+
+      // No se permite agregar productos con cantidad igual a cero
+      if (quantityToAdd <= 0) {
+        alert("Selecciona una cantidad mayor a 0 con el botón '+' antes de comprar.");
+        return;
+      }
+
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      // Si el producto ya existe en el carrito, actualiza su cantidad sin duplicarlo
+      const existingItem = cart.find((item) => item.id === productId);
+      if (existingItem) {
+        existingItem.quantity += quantityToAdd;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          producer: product.producer,
+          priceBs: product.priceBs,
+          quantity: quantityToAdd
+        });
+      }
+
+      // Reiniciar el selector de la tarjeta a 0 tras agregar al carrito
+      selectedQuantities[productId] = 0;
+      const qtyDisplay = document.getElementById(`qty-${productId}`);
+      if (qtyDisplay) {
+        qtyDisplay.textContent = "0";
+      }
+
+      updateCartIndicator();
+    }
+
+    function renderProducts() {
+      productsGrid.innerHTML = products.map((item) => {
+        const currentQty = selectedQuantities[item.id] || 0;
+        return `
+          <article class="product-card" data-product-id="${item.id}">
+            <div class="product-img-box">
+              <img src="${item.image}" alt="${item.name}" loading="lazy">
+            </div>
+            <h3 class="product-name">${item.name}</h3>
+            <div class="product-meta-pill">${item.producer} ${item.priceBs} Bs</div>
+            <div class="product-actions">
+              <div class="qty-selector">
+                <button
+                  type="button"
+                  class="qty-plus-btn"
+                  data-action="increment"
+                  data-id="${item.id}"
+                  aria-label="Aumentar cantidad de ${item.name}"
+                >+</button>
+                <span class="qty-value" id="qty-${item.id}">${currentQty}</span>
+              </div>
+              <button
+                type="button"
+                class="buy-btn"
+                data-action="buy"
+                data-id="${item.id}"
+              >Comprar</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Eventos en las tarjetas: incrementar cantidad (+) y Comprar
+    productsGrid.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-action]");
+      if (!btn) return;
+
+      const productId = Number(btn.dataset.id);
+      const action = btn.dataset.action;
+
+      if (action === "increment") {
+        selectedQuantities[productId] = (selectedQuantities[productId] || 0) + 1;
+        const qtyDisplay = document.getElementById(`qty-${productId}`);
+        if (qtyDisplay) {
+          qtyDisplay.textContent = selectedQuantities[productId];
+        }
+      } else if (action === "buy") {
+        addToCart(productId);
+      }
+    });
+
+    // Mostrar detalle del carrito al hacer clic en el botón superior
+    cartButton.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+      }
+
+      const summaryLines = cart.map(
+        (item) => `• ${item.name} (${item.producer}): ${item.quantity} u. × ${item.priceBs} Bs = ${item.quantity * item.priceBs} Bs`
+      );
+      const totalBs = cart.reduce((acc, item) => acc + item.quantity * item.priceBs, 0);
+
+      alert(`Productos en tu carrito:\n\n${summaryLines.join("\n")}\n\nTotal: ${totalBs} Bs`);
+    });
 
     function showSection(target) {
       mapSection.hidden = target !== "mapa";
@@ -717,6 +915,7 @@
     });
 
     renderProducts();
+    updateCartIndicator();
   </script>
 </body>
 </html>
