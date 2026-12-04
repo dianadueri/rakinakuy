@@ -1,489 +1,407 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa — Cochabamba</title>
-  <style>
-    :root {
-      --cream: #f3e9cd;
-      --green: #477653;
-      --green-dark: #14552f;
-      --field: #fff;
-      --text: #284b35;
-      --focus: #8aaa79;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakinakuy – Alimentos saludables hasta casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-dark:#2a5230;
+    --green-btn:#1f4d2b;
+    --green-lime:#b7d63f;
+    --cream:#f3ead0;
+    --ink:#1e1e1e;
+    --font-title:'Fraunces',Georgia,serif;
+    --font-body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);background:var(--cream);color:var(--ink);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .btn{display:inline-block;border:0;cursor:pointer;font-family:var(--font-body);font-weight:600;
+       background:var(--green-btn);color:#fff;border-radius:6px;padding:.6rem 1.2rem;font-size:.95rem;
+       transition:background .2s, transform .2s, color .2s}
+  .btn:hover{background:#163a20;transform:translateY(-1px)}
+  .btn-white{background:#fff;color:var(--green-btn);padding:.3rem .9rem;font-size:.8rem;border-radius:5px}
+  .btn-white:hover{background:var(--green-btn);color:#fff}
+  .section-title{font-family:var(--font-title);font-weight:900;color:var(--green-dark);
+                 text-align:center;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1.5rem}
+  section.block{padding:3rem 1.25rem}
+  .center{text-align:center}
 
-    * { box-sizing: border-box; }
+  /* ===== Navegación global (R-11 Login – Persistencia de sesión) ===== */
+  header.nav{background:var(--green-dark);position:sticky;top:0;z-index:50}
+  .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;padding:.7rem 1.25rem}
+  .logo{font-family:var(--font-title);font-weight:900;color:#fff;font-size:1.4rem;display:flex;align-items:center;gap:.4rem}
+  .nav-links{display:flex;gap:1.5rem;margin-left:auto;list-style:none}
+  .nav-links a{color:#fff;font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+  .nav-links a:hover{color:var(--green-lime)}
+  .nav-tools{display:flex;align-items:center;gap:.6rem}
+  .icon-btn{width:38px;height:38px;border-radius:9px;border:0;background:var(--green-lime);color:var(--green-dark);
+            display:grid;place-items:center;cursor:pointer}
+  .avatar-nav{width:38px;height:38px;border-radius:50%;border:2px solid var(--green-lime);background:#fff;
+              overflow:hidden;display:grid;place-items:center;cursor:pointer;padding:0}
+  .avatar-nav img{width:100%;height:100%;object-fit:cover}
+  .lang-btn{background:var(--green-lime);color:var(--green-dark);border:0;border-radius:9px;
+            padding:.45rem .8rem;font-weight:700;font-size:.85rem;cursor:pointer}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      background: var(--cream);
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-    }
+  /* ===== R-3 Banner principal ===== */
+  .banner{position:relative;min-height:440px;display:flex;align-items:center;
+          background:url('images/banner.png') center/cover no-repeat, var(--cream)}
+  .banner::before{content:"";position:absolute;inset:0;
+          background:linear-gradient(90deg,rgba(243,234,208,.92) 0%,rgba(243,234,208,.7) 38%,rgba(243,234,208,0) 70%)}
+  .banner-content{position:relative;max-width:1200px;margin:0 auto;padding:2rem 1.25rem;width:100%}
+  .banner h1{font-family:var(--font-title);font-weight:900;color:var(--green-dark);
+             font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;max-width:420px;margin-bottom:1.2rem}
+  .banner p{font-weight:600;font-size:1.05rem;color:#1b1b1b;margin-bottom:1rem}
 
-    body:has(.profile-form:not([hidden])) {
-      padding: clamp(24px, 6vw, 64px) 20px;
-    }
+  /* ===== R-8 Recetas destacadas ===== */
+  .featured-grid{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+  .blob{position:relative;width:min(420px,90vw);aspect-ratio:1/.95;overflow:hidden;
+        border-radius:58% 42% 55% 45% / 48% 55% 45% 52%;box-shadow:0 8px 20px rgba(0,0,0,.18);
+        transition:transform .25s}
+  .blob:nth-child(2){border-radius:45% 55% 40% 60% / 55% 45% 55% 45%}
+  .blob:hover{transform:scale(1.03)}
+  .blob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .blob::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 60%)}
+  .blob .caption{position:absolute;z-index:2;left:2.6rem;right:2rem;bottom:2.8rem;color:#fff}
+  .blob h3{font-family:var(--font-title);font-weight:900;font-size:2rem;line-height:1.1;margin-bottom:.8rem;
+           text-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .blob .btn-white{font-size:.95rem;padding:.5rem 1.3rem}
 
-    .profile-form {
-      width: min(100%, 560px);
-    }
+  /* ===== R-30 Galería – Recetas de la comunidad ===== */
+  .community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:560px;margin:0 auto 2rem}
+  .rc{position:relative;aspect-ratio:1/1.05;overflow:hidden;border-radius:8px;background:#fff;
+      border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .25s, box-shadow .25s}
+  .rc:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.25)}
+  .rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .rc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.4),rgba(0,0,0,0) 55%)}
+  .rc .caption{position:absolute;z-index:2;left:.6rem;right:.6rem;top:.6rem;color:#fff}
+  .rc h3{font-family:var(--font-title);font-weight:900;font-size:1rem;line-height:1.05;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+  .rc .btn-white{position:absolute;z-index:2;left:.6rem;bottom:.6rem;font-size:.7rem;padding:.2rem .7rem}
+  .more-msg{margin-top:1rem;font-size:.9rem;color:var(--green-dark);min-height:1.3rem}
+  @media(max-width:560px){.community-grid{grid-template-columns:repeat(2,1fr)}}
 
-    .field-group {
-      margin-bottom: 22px;
-    }
+  /* ===== R-02 Registro – Carga de avatar ===== */
+  .avatar-up{position:relative;width:150px;height:150px;margin:0 auto}
+  .avatar-up .circle{width:100%;height:100%;border-radius:50%;border:3px solid #111;background:#fff;
+                     overflow:hidden;display:grid;place-items:center}
+  .avatar-up .circle img{width:100%;height:100%;object-fit:cover}
+  .avatar-up label{position:absolute;right:4px;bottom:4px;width:40px;height:40px;border-radius:10px;
+                   background:var(--green-btn);color:#fff;display:grid;place-items:center;cursor:pointer;
+                   transition:background .2s}
+  .avatar-up label:hover{background:#163a20}
+  .avatar-up input{display:none}
 
-    label {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--green);
-      font-size: clamp(1.35rem, 4vw, 1.75rem);
-      font-weight: 700;
-      line-height: 1.2;
-    }
+  /* ===== R-38 Compra – Selector de cantidad ===== */
+  .shop-card{width:240px;margin:0 auto;background:#fff;border-radius:14px;padding:.8rem;
+             box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  .shop-card img{width:100%;height:160px;object-fit:contain;background:#f6f6f6;border-radius:8px}
+  .shop-card h3{font-family:var(--font-title);font-weight:900;font-size:1.1rem;color:var(--green-dark);margin:.6rem 0 .5rem}
+  .shop-tag{display:flex;justify-content:center;gap:.5rem;background:#5a7a60;color:#fff;border-radius:6px;
+            padding:.4rem;font-size:.75rem;font-weight:700;text-transform:uppercase}
+  .shop-actions{display:flex;align-items:center;justify-content:space-between;margin-top:.8rem}
+  .qty{display:flex;align-items:center;gap:.4rem}
+  .qty button{width:28px;height:28px;border:0;border-radius:8px;background:#f5c842;color:#222;
+              font-size:1rem;font-weight:800;cursor:pointer;transition:background .2s}
+  .qty button:hover{background:#e6b52a}
+  .qty output{min-width:1.6rem;text-align:center;font-weight:700;font-size:1.3rem}
+  .buy-msg{margin-top:1rem;font-size:.9rem;color:var(--green-dark);min-height:1.3rem;text-align:center}
+  .cart-btn{position:relative}
+  .cart-badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;
+              background:#e0412f;color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center}
+  .cart-badge[hidden]{display:none}
 
-    input {
-      display: block;
-      width: 100%;
-      min-height: 47px;
-      padding: 9px 16px;
-      border: 2px solid var(--green-dark);
-      border-radius: 11px;
-      outline: none;
-      background: var(--field);
-      color: var(--green);
-      font: 700 1.2rem/1.25 Arial, Helvetica, sans-serif;
-      text-align: center;
-      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-    }
+  /* ===== R-11 Inicio – Pie de página ===== */
+  footer{background:var(--green-dark);color:#fff;padding:2.5rem 1.25rem}
+  .footer-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1.3fr .8fr;gap:2rem;align-items:start}
+  footer .logo{font-size:1.7rem}
+  footer .tag{font-size:.85rem;opacity:.9;margin-top:.4rem;max-width:180px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:.35rem}
+  footer a{font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+  footer a:hover{color:var(--green-lime)}
+  .redes h4{font-size:.8rem;text-transform:uppercase;margin-bottom:.6rem}
+  .social{display:flex;gap:.8rem}
+  .social a{display:grid;place-items:center}
+  .social svg{width:24px;height:24px;fill:#fff;transition:fill .2s}
+  .social a:hover svg{fill:var(--green-lime)}
+  @media(max-width:760px){
+    .footer-inner{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .nav-tools{margin-left:auto}
+  }
 
-    input:hover {
-      border-color: var(--green);
-    }
-
-    input:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 4px rgb(71 118 83 / 17%);
-    }
-
-    input[aria-invalid="true"] {
-      border-color: #b64a3d;
-      background: #fffafa;
-    }
-
-    .message {
-      min-height: 1.2em;
-      margin: 6px 2px 0;
-      color: #a33c32;
-      font: 500 .85rem/1.3 Arial, Helvetica, sans-serif;
-    }
-
-    .status {
-      margin-top: 4px;
-      color: var(--green-dark);
-      font: 500 .9rem/1.4 Arial, Helvetica, sans-serif;
-    }
-
-    /* Campo de contraseña */
-    input[type="password"] {
-      letter-spacing: 3px;
-    }
-
-    /* Mensaje de contraseña válido */
-    .message.success {
-      color: #24733c;
-    }
-
-    /* Mensaje de contraseña incorrecto */
-    .message.error {
-      color: #b42318;
-    }
-
-    /* Botón de iniciar sesión */
-    .login-button {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      margin-top: 15px;
-      background-color: #477653;
-      color: white;
-      border: 2px solid #14552f;
-      border-radius: 11px;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    /* Cambiar de verde a gris al pasar el cursor */
-    .login-button:hover {
-      background-color: #858585;
-      border-color: #858585;
-    }
-
-    /* Estado de carga */
-    .login-button:disabled {
-      opacity: 0.7;
-      cursor: wait;
-    }
-
-    /* --- SECCIÓN MAPA ESTILO CAPTURA --- */
-    .map-page[hidden] {
-      display: none;
-    }
-
-    .map-page:not([hidden]) {
-      display: block;
-      width: 100%;
-      padding-bottom: 40px;
-    }
-
-    .map-section-title {
-      margin: 0;
-      padding: 14px 16px 12px;
-      color: var(--green);
-      font-size: clamp(1.8rem, 4.2vw, 2.5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      text-align: center;
-      background: var(--cream);
-    }
-
-    .map-banner {
-      position: relative;
-      width: 100%;
-      min-height: clamp(230px, 34vw, 340px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
-      padding: clamp(18px, 3.5vw, 32px) clamp(20px, 6vw, 80px);
-      background-color: #d8c7a3;
-      background-image:
-        linear-gradient(
-          to top,
-          rgba(243, 233, 205, 0.72) 0%,
-          rgba(243, 233, 205, 0.12) 48%,
-          rgba(0, 0, 0, 0) 100%
-        ),
-        url(/rakinakuy/imagen-mercado.png);
-      background-size: cover;
-      background-position: center;
-      overflow: hidden;
-    }
-
-    .map-banner-text {
-      position: relative;
-      z-index: 1;
-      max-width: 640px;
-      margin: 0;
-      color: #2f6b3b;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.25rem, 3.1vw, 2.05rem);
-      font-weight: 700;
-      line-height: 1.18;
-      text-align: left;
-      text-shadow:
-        -1px -1px 0 #ffffff,
-         1px -1px 0 #ffffff,
-        -1px  1px 0 #ffffff,
-         1px  1px 0 #ffffff,
-         0 2px 6px rgba(255, 255, 255, 0.9);
-    }
-
-    .map-action-button {
-      display: block;
-      width: min(86%, 340px);
-      margin: 28px auto 0;
-      padding: 12px 24px;
-      background-color: #265c36;
-      color: #ffffff;
-      border: 1px solid #1b4427;
-      border-radius: 6px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .map-action-button:hover {
-      background-color: #1b4427;
-    }
-
-    @media (max-width: 480px) {
-      .profile-form { padding: 28px 18px; }
-      .field-group { margin-bottom: 19px; }
-      input {
-        min-height: 46px;
-        font-size: 1.05rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  /* Modal receta */
+  dialog{border:0;border-radius:14px;padding:1.5rem;max-width:480px;width:92vw;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  dialog::backdrop{background:rgba(0,0,0,.55)}
+  dialog h3{font-family:var(--font-title);color:var(--green-dark);font-size:1.6rem;margin-bottom:.8rem}
+  dialog img{width:100%;height:200px;object-fit:cover;border-radius:10px;margin-bottom:1rem}
+  dialog ol{padding-left:1.2rem;margin-bottom:1rem}
+  dialog .note{font-size:.75rem;color:#777;margin-bottom:1rem}
+</style>
 </head>
 <body>
-  <main class="profile-form" id="loginContainer">
-    <form id="userForm" autocomplete="on" novalidate>
-      <div class="field-group">
-        <label for="username">Nombre de usuario:</label>
-        <input
-          type="text"
-          id="username"
-          name="username"
-          value="GreenDrew"
-          placeholder="Escribe tu nombre de usuario"
-          autocomplete="username"
-          minlength="3"
-          maxlength="20"
-          required
-          aria-describedby="usernameMessage"
-        >
-        <p class="message" id="usernameMessage" aria-live="polite"></p>
-      </div>
 
-      <div class="field-group">
-        <label for="fullName">Nombre y Apellidos</label>
-        <input
-          type="text"
-          id="fullName"
-          name="fullName"
-          value="Andrew Valdivia"
-          placeholder="Escribe tu nombre y apellidos"
-          autocomplete="name"
-          maxlength="60"
-          required
-          aria-describedby="fullNameMessage"
-        >
-        <p class="message" id="fullNameMessage" aria-live="polite"></p>
-      </div>
-
-      <!-- Campo de contraseña -->
-      <div class="field-group">
-        <label for="password">Contraseña:</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          placeholder="Escribe tu contraseña"
-          autocomplete="current-password"
-          required
-          aria-describedby="passwordMessage"
-        >
-        <p class="message" id="passwordMessage" aria-live="polite">
-          La contraseña debe tener al menos 8 caracteres, un número y un carácter especial.
-        </p>
-      </div>
-
-      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
-
-      <!-- Botón de inicio de sesión -->
-      <button
-        type="submit"
-        class="login-button"
-        id="loginButton"
-      >
-        Iniciar sesión
+<!-- ===================== NAVEGACIÓN GLOBAL ===================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/><path d="M12 17c-2-2-2-4 0-6 2 2 2 4 0 6z"/></svg>
+      Rakinakuy
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="compra.html">Compra</a></li>
+      <li><a href="mapa.html">Mapa</a></li>
+      <li><a href="#recetas">Recetas</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Carrito" title="Carrito">
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 7H6"/></svg>
       </button>
-    </form>
-  </main>
-
-  <!-- Sección visible tras iniciar sesión exitosamente -->
-  <section class="map-page" id="mapSection" aria-labelledby="mapTitle" hidden>
-    <h1 class="map-section-title" id="mapTitle">Mapa</h1>
-
-    <div class="map-banner" role="img" aria-label="Mercado o feria de alimentos en Cochabamba">
-      <p class="map-banner-text">
-        Encuentra ferias y negocios en la ciudad de Cochabamba
-      </p>
+      <!-- El ícono de perfil se mantiene en la navegación mientras haya sesión -->
+      <a href="#autenticacion" class="avatar-nav" id="navAvatar" aria-label="Perfil" title="Perfil">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2a5230" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+      </a>
+      <button class="lang-btn" type="button">🌐 ESPAÑOL</button>
     </div>
+  </div>
+</header>
 
-    <button type="button" class="map-action-button" id="openMapButton">
-      Revisar Mapa
-    </button>
-  </section>
+<main id="inicio">
 
-  <script>
-    const form = document.getElementById("userForm");
-    const loginContainer = document.getElementById("loginContainer");
-    const mapSection = document.getElementById("mapSection");
-    const openMapButton = document.getElementById("openMapButton");
+<!-- ===================== R-3. INICIO – BANNER PRINCIPAL ===================== -->
+<section class="banner" aria-label="Banner principal">
+  <div class="banner-content">
+    <h1>Descubre tu nueva vida saludable</h1>
+    <p>Encuentra productos a precios justos</p>
+    <a class="btn" href="#autenticacion">Iniciar sesión/Registrarse</a>
+  </div>
+</section>
 
-    const passwordInput = document.getElementById("password");
-    const passwordMessage = document.getElementById("passwordMessage");
-    const loginButton = document.getElementById("loginButton");
-    const formStatus = document.getElementById("formStatus");
+<!-- ===================== R-8. INICIO – RECETAS DESTACADAS ===================== -->
+<section class="block" id="recetas">
+  <h2 class="section-title">Encuentra Recetas</h2>
+  <div class="featured-grid">
+    <article class="blob">
+      <img src="images/ensalada1.png" alt="Ensalada de huerto">
+      <div class="caption">
+        <h3>Ensalada<br>de huerto</h3>
+        <button class="btn btn-white" data-recipe="huerto">Ver receta</button>
+      </div>
+    </article>
+    <article class="blob">
+      <img src="images/ensalada2.png" alt="Ensalada Primavera">
+      <div class="caption">
+        <h3>Ensalada<br>Primavera</h3>
+        <button class="btn btn-white" data-recipe="primavera">Ver receta</button>
+      </div>
+    </article>
+  </div>
+  <div class="center"><a class="btn" href="#galeria">Ver más Recetas</a></div>
+</section>
 
-    // Campos del formulario
-    const fields = [
-      {
-        input: document.getElementById("username"),
-        message: document.getElementById("usernameMessage"),
+<!-- ===================== R-02. REGISTRO – CARGA DE AVATAR ===================== -->
+<section class="block" id="autenticacion">
+  <div class="avatar-up">
+    <div class="circle" id="avatarCircle">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+    </div>
+    <label for="avatarInput" title="Subir avatar" aria-label="Subir avatar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>
+    </label>
+    <input type="file" id="avatarInput" accept="image/*">
+  </div>
+</section>
 
-        validate(value) {
-          if (!value.trim()) {
-            return "El nombre de usuario es obligatorio.";
-          }
+<!-- ===================== R-30. GALERÍA – RECETAS DE LA COMUNIDAD ===================== -->
+<section class="block" id="galeria">
+  <h2 class="section-title">Recetas por la comunidad</h2>
+  <div class="community-grid" id="communityGrid"></div>
+  <div class="center">
+    <button class="btn" id="moreBtn" type="button">Ver más Recetas</button>
+    <p class="more-msg" id="moreMsg" role="status"></p>
+  </div>
+</section>
 
-          if (value.trim().length < 3) {
-            return "Debe tener al menos 3 caracteres.";
-          }
+<!-- ===================== R-38. COMPRA – SELECTOR DE CANTIDAD ===================== -->
+<section class="block" id="compra">
+  <article class="shop-card">
+    <img src="images/MANZANA.png" alt="Manzana">
+    <h3>Manzana</h3>
+    <div class="shop-tag"><span>Granja Ramirez</span><span>4 Bs</span></div>
+    <div class="shop-actions">
+      <div class="qty">
+        <button type="button" id="qtyMinus" aria-label="Quitar una unidad">−</button>
+        <output id="qtyValue" aria-live="polite">0</output>
+        <button type="button" id="qtyPlus" aria-label="Agregar una unidad">+</button>
+      </div>
+      <button class="btn" type="button" id="buyBtn">Comprar</button>
+    </div>
+  </article>
+  <p class="buy-msg" id="buyMsg" role="status"></p>
+</section>
 
-          if (!/^[a-zA-Z0-9_.-]+$/.test(value.trim())) {
-            return "Usa solo letras, números, puntos y guiones.";
-          }
+</main>
 
-          return "";
-        }
-      },
+<!-- ===================== R-11. INICIO – PIE DE PÁGINA ===================== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#inicio" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/><path d="M12 17c-2-2-2-4 0-6 2 2 2 4 0 6z"/></svg>
+        Rakinakuy
+      </a>
+      <p class="tag">Alimentos saludables hasta casa</p>
+    </div>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="compra.html">Compra</a></li>
+      <li><a href="mapa.html">Mapa</a></li>
+      <li><a href="#recetas">Recetas</a></li>
+    </ul>
+    <ul>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="soy-productor.html">Soy productor</a></li>
+      <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+    </ul>
+    <div class="redes">
+      <h4>Redes</h4>
+      <div class="social">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.3 6z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M16.5 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.1 6.1 0 1 0 5.2 6V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8a4.3 4.3 0 0 1-4.3-4.8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-      {
-        input: document.getElementById("fullName"),
-        message: document.getElementById("fullNameMessage"),
+<!-- Modal de preparación -->
+<dialog id="recipeModal">
+  <h3 id="rmTitle"></h3>
+  <img id="rmImg" alt="">
+  <p class="note">Contenido de ejemplo: reemplaza con la preparación real de cada receta.</p>
+  <ol id="rmSteps"></ol>
+  <button class="btn" type="button" id="rmClose">Cerrar</button>
+</dialog>
 
-        validate(value) {
-          if (!value.trim()) {
-            return "El nombre y los apellidos son obligatorios.";
-          }
+<script>
+/* ============ Recetas ============ */
+const stepsBase = [
+  'Lava y prepara todos los ingredientes frescos.',
+  'Corta y mezcla según el gusto.',
+  'Sirve de inmediato y disfruta.'
+];
+const featured = {
+  huerto:    {title:'Ensalada de huerto', img:'images/ensalada1.png'},
+  primavera: {title:'Ensalada Primavera', img:'images/ensalada2.png'}
+};
+const community = [
+  {title:'Ensalada con Frutos Rojos', img:'images/frambuesa.png'},
+  {title:'Banana Split',              img:'images/platano.png'},
+  {title:'Jugo de naranja',           img:'images/naranja.png'},
+  {title:'Green Juice',               img:'images/jugo.png'},
+  {title:'Helado de Maracuyá',        img:'images/mango.png'},
+  {title:'Ensalada Piamontesa',       img:'images/verde.png'}
+];
 
-          if (value.trim().length < 5) {
-            return "Introduce un nombre más completo.";
-          }
+const grid = document.getElementById('communityGrid');
+community.forEach((r,i)=>{
+  const el = document.createElement('article');
+  el.className = 'rc';
+  el.innerHTML = `<img src="${r.img}" alt="${r.title}">
+    <div class="caption"><h3>${r.title}</h3></div>
+    <button class="btn btn-white" data-community="${i}">Ver receta</button>`;
+  grid.appendChild(el);
+});
 
-          return "";
-        }
-      }
-    ];
+const modal = document.getElementById('recipeModal');
+function openRecipe(r){
+  document.getElementById('rmTitle').textContent = r.title;
+  const img = document.getElementById('rmImg'); img.src = r.img; img.alt = r.title;
+  document.getElementById('rmSteps').innerHTML = stepsBase.map(s=>`<li>${s}</li>`).join('');
+  modal.showModal();
+}
+document.addEventListener('click', e=>{
+  const f = e.target.closest('[data-recipe]');
+  if(f) openRecipe(featured[f.dataset.recipe]);
+  const c = e.target.closest('[data-community]');
+  if(c) openRecipe(community[+c.dataset.community]);
+});
+document.getElementById('rmClose').onclick = ()=>modal.close();
+modal.addEventListener('click', e=>{ if(e.target===modal) modal.close(); });
 
-    // Validar nombre de usuario y nombre completo
-    function validateField(field) {
-      const error = field.validate(field.input.value);
+document.getElementById('moreBtn').onclick = ()=>{
+  // Punto de conexión: aquí se cargarían más recetas de la comunidad (API o página aparte).
+  document.getElementById('moreMsg').textContent = 'Pronto verás más recetas de la comunidad.';
+};
 
-      field.message.textContent = error;
+/* ============ Compra – selector de cantidad (R-38) ============ */
+const PRICE = 4;                         // Bs por unidad
+const qtyValue = document.getElementById('qtyValue');
+const buyMsg   = document.getElementById('buyMsg');
+const cartBadge = document.getElementById('cartBadge');
+let qty = 0, cartUnits = 0;
 
-      field.input.setAttribute(
-        "aria-invalid",
-        String(Boolean(error))
-      );
+document.getElementById('qtyPlus').onclick = ()=>{
+  if(qty < 99){ qty++; qtyValue.textContent = qty; buyMsg.textContent = ''; }
+};
+document.getElementById('qtyMinus').onclick = ()=>{
+  if(qty > 0){ qty--; qtyValue.textContent = qty; buyMsg.textContent = ''; }
+};
+document.getElementById('buyBtn').onclick = ()=>{
+  if(qty === 0){ buyMsg.textContent = 'Selecciona al menos 1 unidad.'; return; }
+  cartUnits += qty;
+  cartBadge.textContent = cartUnits;
+  cartBadge.hidden = false;
+  buyMsg.textContent = `Agregaste ${qty} ${qty===1?'unidad':'unidades'} de Manzana (${qty*PRICE} Bs).`;
+  qty = 0; qtyValue.textContent = 0;
+};
 
-      return !error;
-    }
+/* ============ Avatar (R-02) + sesión persistente (R-11 Login) ============ */
+const KEY = 'rakinakuy_session';
+const avatarInput  = document.getElementById('avatarInput');
+const avatarCircle = document.getElementById('avatarCircle');
+const navAvatar = document.getElementById('navAvatar');
+const defaultNavIcon = navAvatar.innerHTML;
 
-    // VALIDACIÓN DE CONTRASEÑA
-    function validatePassword() {
-      const password = passwordInput.value;
-
-      // Comprobar los requisitos
-      const hasLength = password.length >= 8;
-      const hasNumber = /\d/.test(password);
-      const hasSpecial = /[^A-Za-z0-9]/.test(password);
-
-      const isValid = hasLength && hasNumber && hasSpecial;
-
-      if (isValid) {
-        passwordMessage.textContent =
-          "¡Contraseña válida! Cumple todos los requisitos.";
-
-        passwordMessage.classList.remove("error");
-        passwordMessage.classList.add("success");
-
-        passwordInput.setAttribute("aria-invalid", "false");
-      } else {
-        const errors = [];
-
-        if (!hasLength) {
-          errors.push("mínimo 8 caracteres");
-        }
-
-        if (!hasNumber) {
-          errors.push("un número");
-        }
-
-        if (!hasSpecial) {
-          errors.push("un carácter especial");
-        }
-
-        passwordMessage.textContent =
-          "Contraseña incorrecta: falta " + errors.join(", ") + ".";
-
-        passwordMessage.classList.remove("success");
-        passwordMessage.classList.add("error");
-
-        passwordInput.setAttribute("aria-invalid", "true");
-      }
-
-      return isValid;
-    }
-
-    // Validación automática de los campos
-    fields.forEach((field) => {
-      field.input.addEventListener("input", () => {
-        validateField(field);
-        formStatus.textContent = "";
-      });
-
-      field.input.addEventListener("blur", () => {
-        validateField(field);
-      });
-    });
-
-    // Validar contraseña mientras se escribe
-    passwordInput.addEventListener("input", () => {
-      validatePassword();
-      formStatus.textContent = "";
-    });
-
-    passwordInput.addEventListener("blur", validatePassword);
-
-    // INICIO DE SESIÓN
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      // Comprobar todos los campos
-      const fieldsValid = fields
-        .map(validateField)
-        .every(Boolean);
-
-      const passwordValid = validatePassword();
-
-      // Si algún campo es incorrecto
-      if (!fieldsValid || !passwordValid) {
-        alert("Credenciales inválidas. Revisa tus datos.");
-
-        formStatus.textContent =
-          "No se pudo iniciar sesión. Comprueba tus datos.";
-
-        return;
-      }
-
-      // Mostrar estado de carga
-      loginButton.disabled = true;
-      loginButton.textContent = "Iniciando sesión...";
-      formStatus.textContent = "Comprobando credenciales...";
-
-      // Simular inicio de sesión exitoso y mostrar la sección Mapa
-      setTimeout(() => {
-        loginContainer.hidden = true;
-        mapSection.hidden = false;
-      }, 1200);
-    });
-
-    // Acción del botón "Revisar Mapa"
-    openMapButton.addEventListener("click", () => {
-      alert("Abriendo mapa de ferias y negocios en Cochabamba...");
-    });
-  </script>
+function secureToken(){
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);                       // aleatorio criptográficamente seguro
+  return Array.from(bytes, b=>b.toString(16).padStart(2,'0')).join('');
+}
+function renderSession(){
+  let s = null;
+  try{ s = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+  if(s && s.token && s.avatar){
+    navAvatar.innerHTML = `<img src="${s.avatar}" alt="Perfil">`;
+    avatarCircle.innerHTML = `<img src="${s.avatar}" alt="Avatar">`;
+  }
+}
+avatarInput.addEventListener('change', ()=>{
+  const file = avatarInput.files[0];
+  if(!file || !file.type.startsWith('image/')) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const session = {token:secureToken(), avatar:reader.result};
+    try{ localStorage.setItem(KEY, JSON.stringify(session)); }catch(e){}
+    avatarCircle.innerHTML = `<img src="${reader.result}" alt="Avatar seleccionado">`;
+    navAvatar.innerHTML = `<img src="${reader.result}" alt="Perfil">`;
+  };
+  reader.readAsDataURL(file);
+});
+renderSession();
+</script>
 </body>
 </html>
