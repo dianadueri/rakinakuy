@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa — Cochabamba</title>
+  <title>Rakinakuy — Encuentra tu producto natural</title>
   <style>
     :root {
       --cream: #f3e9cd;
       --green: #477653;
       --green-dark: #14552f;
+      --pill-green: #336947;
+      --pill-green-hover: #214a30;
+      --lime-badge: #9ab969;
+      --lime-badge-hover: #b1ce82;
+      --yellow-btn: #f3c623;
+      --yellow-btn-hover: #e0b212;
       --field: #fff;
       --text: #284b35;
       --focus: #8aaa79;
@@ -20,14 +26,15 @@
       margin: 0;
       min-height: 100vh;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: center;
       background: var(--cream);
       color: var(--text);
       font-family: Georgia, "Times New Roman", serif;
     }
 
     body:has(.profile-form:not([hidden])) {
+      justify-content: flex-start;
       padding: clamp(24px, 6vw, 64px) 20px;
     }
 
@@ -90,22 +97,18 @@
       font: 500 .9rem/1.4 Arial, Helvetica, sans-serif;
     }
 
-    /* Campo de contraseña */
     input[type="password"] {
       letter-spacing: 3px;
     }
 
-    /* Mensaje de contraseña válido */
     .message.success {
       color: #24733c;
     }
 
-    /* Mensaje de contraseña incorrecto */
     .message.error {
       color: #b42318;
     }
 
-    /* Botón de iniciar sesión */
     .login-button {
       display: block;
       width: 100%;
@@ -121,19 +124,97 @@
       transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
-    /* Cambiar de verde a gris al pasar el cursor */
     .login-button:hover {
       background-color: #858585;
       border-color: #858585;
     }
 
-    /* Estado de carga */
     .login-button:disabled {
       opacity: 0.7;
       cursor: wait;
     }
 
-    /* --- SECCIÓN MAPA ESTILO CAPTURA --- */
+    /* --- BARRA SUPERIOR --- */
+    .top-nav[hidden] {
+      display: none;
+    }
+
+    .top-nav {
+      width: 100%;
+      background-color: var(--pill-green);
+      color: #ffffff;
+      padding: 10px clamp(16px, 4vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .brand-logo {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.5vw, 28px);
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Indicador del carrito en el encabezado */
+    .cart-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--lime-badge);
+      color: #1f2d24;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cart-indicator:hover {
+      background-color: var(--lime-badge-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .cart-indicator.updated {
+      transform: scale(1.08);
+      background-color: #cbe39c;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+    }
+
+    /* --- SECCIÓN MAPA --- */
     .map-page[hidden] {
       display: none;
     }
@@ -171,7 +252,7 @@
           rgba(243, 233, 205, 0.12) 48%,
           rgba(0, 0, 0, 0) 100%
         ),
-        url(/rakinakuy/imagen-mercado.png);
+        url("./imagen-mercado.png");
       background-size: cover;
       background-position: center;
       overflow: hidden;
@@ -217,12 +298,203 @@
       background-color: #1b4427;
     }
 
+    /* --- SECCIÓN COMPRA --- */
+    .shop-page[hidden] {
+      display: none;
+    }
+
+    .shop-page:not([hidden]) {
+      display: block;
+      width: min(100%, 1240px);
+      padding: 24px clamp(16px, 4vw, 36px) 56px;
+    }
+
+    .shop-heading {
+      margin: 0 0 24px;
+      color: #2f6b3b;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      box-shadow: 0 6px 16px rgba(20, 85, 47, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .product-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-name {
+      margin: 2px 0 0;
+      color: #1f2d24;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .product-meta-pill {
+      background-color: var(--pill-green);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* Fila inferior: selector de cantidad a la izquierda y botón Comprar a la derecha */
+    .product-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .qty-selector {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-plus-btn {
+      width: 24px;
+      height: 30px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--yellow-btn);
+      color: #1f2d24;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .qty-plus-btn:hover {
+      background-color: var(--yellow-btn-hover);
+    }
+
+    .qty-plus-btn:active {
+      transform: scale(0.95);
+    }
+
+    .qty-value {
+      min-width: 18px;
+      color: #111813;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1;
+    }
+
+    /* Botón Comprar: estilos Figma + hover visual */
+    .buy-btn {
+      background-color: var(--pill-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(20, 85, 47, 0.16);
+      transition:
+        background-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      background-color: var(--pill-green-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(20, 85, 47, 0.28);
+    }
+
+    .buy-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .buy-btn.added {
+      background-color: #24733c;
+    }
+
+    /* Confirmación visual flotante (Toast) */
+    .cart-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 999;
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-left: 5px solid var(--yellow-btn);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .cart-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 480px) {
       .profile-form { padding: 28px 18px; }
       .field-group { margin-bottom: 19px; }
       input {
         min-height: 46px;
         font-size: 1.05rem;
+      }
+      .products-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -235,6 +507,20 @@
   </style>
 </head>
 <body>
+  <!-- Barra superior visible tras iniciar sesión -->
+  <header class="top-nav" id="topNav" hidden>
+    <h2 class="brand-logo">Rakinakuy</h2>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <button type="button" class="nav-btn" data-nav="inicio">Inicio</button>
+      <button type="button" class="nav-btn active" data-nav="compra">Compra</button>
+      <button type="button" class="nav-btn" data-nav="mapa">Mapa</button>
+      <button type="button" class="nav-btn" data-nav="recetas">Recetas</button>
+    </nav>
+    <button type="button" class="cart-indicator" id="cartButton" aria-label="Ver productos en el carrito">
+      🛒 Carrito: 0 (0 Bs)
+    </button>
+  </header>
+
   <main class="profile-form" id="loginContainer">
     <form id="userForm" autocomplete="on" novalidate>
       <div class="field-group">
@@ -315,16 +601,284 @@
     </button>
   </section>
 
+  <!-- Sección Compra -->
+  <section class="shop-page" id="shopSection" aria-labelledby="shopTitle" hidden>
+    <h1 class="shop-heading" id="shopTitle">Encuentra tu producto natural</h1>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- Confirmación visual flotante -->
+  <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
+
   <script>
     const form = document.getElementById("userForm");
     const loginContainer = document.getElementById("loginContainer");
+    const topNav = document.getElementById("topNav");
     const mapSection = document.getElementById("mapSection");
+    const shopSection = document.getElementById("shopSection");
     const openMapButton = document.getElementById("openMapButton");
+    const productsGrid = document.getElementById("productsGrid");
+    const cartButton = document.getElementById("cartButton");
+    const cartToast = document.getElementById("cartToast");
 
     const passwordInput = document.getElementById("password");
     const passwordMessage = document.getElementById("passwordMessage");
     const loginButton = document.getElementById("loginButton");
     const formStatus = document.getElementById("formStatus");
+
+    const products = [
+      {
+        id: 1,
+        name: "Manzana",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 4,
+        image: "https://images.pexels.com/photos/102104/pexels-photo-102104.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 2,
+        name: "Banana",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 5,
+        image: "https://images.pexels.com/photos/2872755/pexels-photo-2872755.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 3,
+        name: "Naranja",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 3,
+        image: "https://images.pexels.com/photos/327098/pexels-photo-327098.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 4,
+        name: "Limon",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 2,
+        image: "https://images.pexels.com/photos/1414110/pexels-photo-1414110.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 5,
+        name: "Fresa",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 2,
+        image: "https://images.pexels.com/photos/46174/strawberries-berries-fruit-freshness-46174.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 6,
+        name: "Uva",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 10,
+        image: "https://images.pexels.com/photos/708777/pexels-photo-708777.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 7,
+        name: "Piña",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 8,
+        image: "https://images.pexels.com/photos/947879/pexels-photo-947879.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 8,
+        name: "Mango",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 7,
+        image: "https://images.pexels.com/photos/2294471/pexels-photo-2294471.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 9,
+        name: "Sandía",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 30,
+        image: "https://images.pexels.com/photos/1313267/pexels-photo-1313267.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 10,
+        name: "Papaya",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 15,
+        image: "https://images.pexels.com/photos/4113866/pexels-photo-4113866.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 11,
+        name: "Durazno",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 5,
+        image: "https://images.pexels.com/photos/1268101/pexels-photo-1268101.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: 12,
+        name: "Pera",
+        producer: "GRANJA RAMIREZ",
+        priceBs: 4,
+        image: "https://images.pexels.com/photos/568471/pexels-photo-568471.jpeg?auto=compress&cs=tinysrgb&w=600"
+      }
+    ];
+
+    // Cantidad seleccionada en cada tarjeta (inicia en 0)
+    const selectedQuantities = {};
+
+    // Carrito de compras (sin duplicar productos)
+    const cart = [];
+
+    let toastTimeoutId = null;
+
+    function showConfirmationToast(message) {
+      cartToast.textContent = message;
+      cartToast.classList.add("visible");
+
+      if (toastTimeoutId) {
+        clearTimeout(toastTimeoutId);
+      }
+
+      toastTimeoutId = setTimeout(() => {
+        cartToast.classList.remove("visible");
+      }, 2400);
+    }
+
+    function updateCartIndicator(animate = false) {
+      const totalUnits = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const totalBs = cart.reduce((acc, item) => acc + item.quantity * item.priceBs, 0);
+      cartButton.textContent = `🛒 Carrito: ${totalUnits} (${totalBs} Bs)`;
+
+      if (animate) {
+        cartButton.classList.add("updated");
+        setTimeout(() => {
+          cartButton.classList.remove("updated");
+        }, 320);
+      }
+    }
+
+    function addToCart(productId, triggerButton) {
+      const quantityToAdd = selectedQuantities[productId] || 0;
+
+      // No se permite agregar productos con cantidad igual a cero
+      if (quantityToAdd <= 0) {
+        alert("Selecciona una cantidad mayor a 0 con el botón '+' antes de comprar.");
+        return;
+      }
+
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      // Si el producto ya existe en el carrito, actualiza su cantidad sin duplicarlo
+      const existingItem = cart.find((item) => item.id === productId);
+      if (existingItem) {
+        existingItem.quantity += quantityToAdd;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          producer: product.producer,
+          priceBs: product.priceBs,
+          quantity: quantityToAdd
+        });
+      }
+
+      // Reiniciar el selector de la tarjeta a 0 tras agregar al carrito
+      selectedQuantities[productId] = 0;
+      const qtyDisplay = document.getElementById(`qty-${productId}`);
+      if (qtyDisplay) {
+        qtyDisplay.textContent = "0";
+      }
+
+      // Actualizar indicador del carrito en el encabezado y mostrar confirmación visual
+      updateCartIndicator(true);
+      showConfirmationToast(`✓ Agregado: ${quantityToAdd} × ${product.name} al carrito`);
+
+      if (triggerButton) {
+        triggerButton.textContent = "¡Agregado!";
+        triggerButton.classList.add("added");
+        setTimeout(() => {
+          triggerButton.textContent = "Comprar";
+          triggerButton.classList.remove("added");
+        }, 900);
+      }
+    }
+
+    function renderProducts() {
+      productsGrid.innerHTML = products.map((item) => {
+        const currentQty = selectedQuantities[item.id] || 0;
+        return `
+          <article class="product-card" data-product-id="${item.id}">
+            <div class="product-img-box">
+              <img src="${item.image}" alt="${item.name}" loading="lazy">
+            </div>
+            <h3 class="product-name">${item.name}</h3>
+            <div class="product-meta-pill">${item.producer} ${item.priceBs} Bs</div>
+            <div class="product-actions">
+              <div class="qty-selector">
+                <button
+                  type="button"
+                  class="qty-plus-btn"
+                  data-action="increment"
+                  data-id="${item.id}"
+                  aria-label="Aumentar cantidad de ${item.name}"
+                >+</button>
+                <span class="qty-value" id="qty-${item.id}">${currentQty}</span>
+              </div>
+              <button
+                type="button"
+                class="buy-btn"
+                data-action="buy"
+                data-id="${item.id}"
+              >Comprar</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Eventos en las tarjetas: incrementar cantidad (+) y Comprar
+    productsGrid.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-action]");
+      if (!btn) return;
+
+      const productId = Number(btn.dataset.id);
+      const action = btn.dataset.action;
+
+      if (action === "increment") {
+        selectedQuantities[productId] = (selectedQuantities[productId] || 0) + 1;
+        const qtyDisplay = document.getElementById(`qty-${productId}`);
+        if (qtyDisplay) {
+          qtyDisplay.textContent = selectedQuantities[productId];
+        }
+      } else if (action === "buy") {
+        addToCart(productId, btn);
+      }
+    });
+
+    // Mostrar detalle del carrito al hacer clic en el botón superior
+    cartButton.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+      }
+
+      const summaryLines = cart.map(
+        (item) => `• ${item.name} (${item.producer}): ${item.quantity} u. × ${item.priceBs} Bs = ${item.quantity * item.priceBs} Bs`
+      );
+      const totalBs = cart.reduce((acc, item) => acc + item.quantity * item.priceBs, 0);
+
+      alert(`Productos en tu carrito:\n\n${summaryLines.join("\n")}\n\nTotal: ${totalBs} Bs`);
+    });
+
+    function showSection(target) {
+      mapSection.hidden = target !== "mapa";
+      shopSection.hidden = target !== "compra";
+
+      document.querySelectorAll(".nav-btn[data-nav]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === target);
+      });
+
+      if (target === "inicio") {
+        alert("Sección Inicio de Rakinakuy.");
+      } else if (target === "recetas") {
+        alert("Sección Recetas naturales de Cochabamba.");
+      }
+    }
+
+    document.querySelectorAll(".nav-btn[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => showSection(btn.dataset.nav));
+    });
 
     // Campos del formulario
     const fields = [
@@ -367,67 +921,40 @@
       }
     ];
 
-    // Validar nombre de usuario y nombre completo
     function validateField(field) {
       const error = field.validate(field.input.value);
-
       field.message.textContent = error;
-
-      field.input.setAttribute(
-        "aria-invalid",
-        String(Boolean(error))
-      );
-
+      field.input.setAttribute("aria-invalid", String(Boolean(error)));
       return !error;
     }
 
-    // VALIDACIÓN DE CONTRASEÑA
     function validatePassword() {
       const password = passwordInput.value;
-
-      // Comprobar los requisitos
       const hasLength = password.length >= 8;
       const hasNumber = /\d/.test(password);
       const hasSpecial = /[^A-Za-z0-9]/.test(password);
-
       const isValid = hasLength && hasNumber && hasSpecial;
 
       if (isValid) {
-        passwordMessage.textContent =
-          "¡Contraseña válida! Cumple todos los requisitos.";
-
+        passwordMessage.textContent = "¡Contraseña válida! Cumple todos los requisitos.";
         passwordMessage.classList.remove("error");
         passwordMessage.classList.add("success");
-
         passwordInput.setAttribute("aria-invalid", "false");
       } else {
         const errors = [];
+        if (!hasLength) errors.push("mínimo 8 caracteres");
+        if (!hasNumber) errors.push("un número");
+        if (!hasSpecial) errors.push("un carácter especial");
 
-        if (!hasLength) {
-          errors.push("mínimo 8 caracteres");
-        }
-
-        if (!hasNumber) {
-          errors.push("un número");
-        }
-
-        if (!hasSpecial) {
-          errors.push("un carácter especial");
-        }
-
-        passwordMessage.textContent =
-          "Contraseña incorrecta: falta " + errors.join(", ") + ".";
-
+        passwordMessage.textContent = "Contraseña incorrecta: falta " + errors.join(", ") + ".";
         passwordMessage.classList.remove("success");
         passwordMessage.classList.add("error");
-
         passwordInput.setAttribute("aria-invalid", "true");
       }
 
       return isValid;
     }
 
-    // Validación automática de los campos
     fields.forEach((field) => {
       field.input.addEventListener("input", () => {
         validateField(field);
@@ -439,7 +966,6 @@
       });
     });
 
-    // Validar contraseña mientras se escribe
     passwordInput.addEventListener("input", () => {
       validatePassword();
       formStatus.textContent = "";
@@ -451,39 +977,32 @@
     form.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      // Comprobar todos los campos
-      const fieldsValid = fields
-        .map(validateField)
-        .every(Boolean);
-
+      const fieldsValid = fields.map(validateField).every(Boolean);
       const passwordValid = validatePassword();
 
-      // Si algún campo es incorrecto
       if (!fieldsValid || !passwordValid) {
         alert("Credenciales inválidas. Revisa tus datos.");
-
-        formStatus.textContent =
-          "No se pudo iniciar sesión. Comprueba tus datos.";
-
+        formStatus.textContent = "No se pudo iniciar sesión. Comprueba tus datos.";
         return;
       }
 
-      // Mostrar estado de carga
       loginButton.disabled = true;
       loginButton.textContent = "Iniciando sesión...";
       formStatus.textContent = "Comprobando credenciales...";
 
-      // Simular inicio de sesión exitoso y mostrar la sección Mapa
       setTimeout(() => {
         loginContainer.hidden = true;
-        mapSection.hidden = false;
+        topNav.hidden = false;
+        showSection("compra");
       }, 1200);
     });
 
-    // Acción del botón "Revisar Mapa"
     openMapButton.addEventListener("click", () => {
       alert("Abriendo mapa de ferias y negocios en Cochabamba...");
     });
+
+    renderProducts();
+    updateCartIndicator();
   </script>
 </body>
 </html>
