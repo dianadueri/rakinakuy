@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -83,7 +84,7 @@
             object-fit: cover;
         }
 
-        /* Foco visible para navegación con teclado */
+        /* FOCO VISIBLE PARA NAVEGACIÓN CON TECLADO */
         .navbar a:focus-visible,
         .language-selector select:focus-visible {
             outline: 2px solid #9dc627;
@@ -179,6 +180,67 @@
             padding: 0 40px 45px;
         }
 
+        /* R-43. RECETAS - BANNER DE LA RECETA */
+        #recetas {
+            width: 100%;
+            padding: 40px 5% 70px;
+            background-color: #f4eed7;
+            scroll-margin-top: 20px;
+        }
+
+        .recipe-breadcrumb {
+            max-width: 1364px;
+            margin: 0 auto 25px;
+            color: #18552e;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .recipe-container {
+            max-width: 1364px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 28px 28px 0 0;
+            overflow: visible;
+        }
+
+        .recipe-banner-frame {
+            width: 100%;
+            height: 356px;
+            padding: 16px;
+            background-color: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 18px 25px rgba(0, 0, 0, 0.13);
+            position: relative;
+            z-index: 1;
+        }
+
+        .recipe-banner {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 19px;
+        }
+
+        .recipe-title-container {
+            width: 100%;
+            padding: 42px 25px 35px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        .recipe-title {
+            font-family: 'Fraunces', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #18552e;
+            line-height: 1.2;
+        }
+
         /* DISEÑO RESPONSIVE */
         @media (max-width: 768px) {
             .navbar {
@@ -217,6 +279,52 @@
             .catalog-content {
                 padding: 0 20px 30px;
             }
+
+            /* R-43 RESPONSIVE */
+            #recetas {
+                padding: 35px 20px 50px;
+            }
+
+            .recipe-breadcrumb {
+                font-size: 0.85rem;
+                margin-bottom: 20px;
+            }
+
+            .recipe-container {
+                border-radius: 20px 20px 0 0;
+            }
+
+            .recipe-banner-frame {
+                height: 230px;
+                padding: 10px;
+                border-radius: 22px;
+            }
+
+            .recipe-banner {
+                border-radius: 14px;
+            }
+
+            .recipe-title-container {
+                padding: 30px 15px;
+            }
+
+            .recipe-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .recipe-banner-frame {
+                height: 190px;
+            }
+
+            .recipe-title {
+                font-size: 1.8rem;
+            }
+
+            .recipe-breadcrumb {
+                font-size: 0.75rem;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -241,7 +349,7 @@
                 <li><a href="#" data-es="INICIO" data-en="HOME">INICIO</a></li>
                 <li><a href="#compra" data-es="COMPRA" data-en="SHOP">COMPRA</a></li>
                 <li><a href="#" data-es="MAPA" data-en="MAP">MAPA</a></li>
-                <li><a href="#" data-es="RECETAS" data-en="RECIPES">RECETAS</a></li>
+                <li><a href="#recetas" data-es="RECETAS" data-en="RECIPES">RECETAS</a></li>
             </ul>
         </nav>
 
@@ -307,6 +415,42 @@
 
     </section>
 
+    <!-- R-43. RECETAS - BANNER Y TÍTULO -->
+    <section id="recetas" aria-labelledby="recipe-title">
+
+        <!-- RUTA DE NAVEGACIÓN DE LA RECETA -->
+        <div class="recipe-breadcrumb"
+             data-es="Recetas > Recetas por la comunidad > Jugo de Naranja"
+             data-en="Recipes > Community recipes > Orange Juice">
+            Recetas > Recetas por la comunidad > Jugo de Naranja
+        </div>
+
+        <div class="recipe-container">
+
+            <!-- BANNER CON LA FOTOGRAFÍA DE LA RECETA -->
+            <div class="recipe-banner-frame">
+                <img
+                    src="assets/images/jugo-naranja.jpg"
+                    alt="Fotografía de jugo de naranja natural con naranjas frescas"
+                    class="recipe-banner"
+                    data-alt-es="Fotografía de jugo de naranja natural con naranjas frescas"
+                    data-alt-en="Photo of natural orange juice with fresh oranges">
+            </div>
+
+            <!-- TÍTULO DE LA RECETA -->
+            <div class="recipe-title-container">
+                <h2 class="recipe-title"
+                    id="recipe-title"
+                    data-es="Jugo de naranja"
+                    data-en="Orange juice">
+                    Jugo de naranja
+                </h2>
+            </div>
+
+        </div>
+
+    </section>
+
     <!-- CAMBIO DE IDIOMA -->
     <script>
         const languageSelector = document.getElementById('language');
@@ -326,7 +470,9 @@
                 element.alt = element.getAttribute('data-alt-' + language);
             });
 
-            document.title = language === 'en' ? 'Rakinakuy - Home' : 'Rakinakuy - Inicio';
+            document.title = language === 'en'
+                ? 'Rakinakuy - Home'
+                : 'Rakinakuy - Inicio';
         }
 
         languageSelector.addEventListener('change', function () {
