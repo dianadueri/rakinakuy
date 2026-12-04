@@ -4,9 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rakinakuy - Compra</title>
+    <title>Rakinakuy - Filtros</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             padding: 40px;
@@ -15,23 +19,10 @@
             font-family: Arial, sans-serif;
         }
 
-        .titulo-compra {
-            font-family: Georgia, serif;
-            font-size: 48px;
-            margin: 0 0 30px;
-        }
-
-        .compra-contenedor {
-            display: flex;
-            align-items: flex-start;
-            gap: 40px;
-        }
-
         /* Panel lateral */
 
         .panel-filtros {
             width: 250px;
-            flex-shrink: 0;
         }
 
         .panel-filtros h2 {
@@ -47,6 +38,8 @@
             gap: 24px;
         }
 
+        /* Botones */
+
         .boton-filtro {
             width: 100%;
             padding: 10px 15px;
@@ -60,18 +53,28 @@
             transition: background-color 0.2s ease;
         }
 
+        /* Estado hover */
+
         .boton-filtro:hover {
             background-color: #B1CA32;
         }
 
+        /* Estado seleccionado */
+
         .boton-filtro.activo {
             background-color: #9BC000;
+        }
+
+        .boton-filtro.activo:hover {
+            background-color: #8AAA00;
         }
 
         .boton-filtro:focus-visible {
             outline: 2px solid #426B4F;
             outline-offset: 4px;
         }
+
+        /* Filtros por categoría */
 
         .seccion-filtros {
             margin-top: 26px;
@@ -81,62 +84,14 @@
             margin-top: 70px;
         }
 
-        /* Catálogo de productos */
-
-        .catalogo {
-            flex: 1;
-            min-width: 0;
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(200px, 1fr));
-            gap: 24px;
-        }
-
-        .producto {
-            background-color: #FFFFFF;
-            padding: 20px;
-            border-radius: 24px;
-        }
-
-        .producto[hidden] {
-            display: none;
-        }
-
-        .producto-imagen {
-            width: 100%;
-            height: 180px;
-            object-fit: contain;
-            background-color: #F5F5F5;
-            border-radius: 16px;
-        }
-
-        .producto h3 {
-            font-size: 23px;
-            margin: 15px 0;
-        }
-
-        .precio {
-            font-weight: bold;
-            font-size: 20px;
-        }
-
-        /* Diseño adaptable */
+        /* Diseño responsive */
 
         @media (max-width: 768px) {
             body {
                 padding: 20px;
             }
 
-            .titulo-compra {
-                font-size: 32px;
-            }
-
-            .compra-contenedor {
-                flex-direction: column;
-            }
-
-            .panel-filtros,
-            .catalogo {
+            .panel-filtros {
                 width: 100%;
             }
 
@@ -149,157 +104,94 @@
 
 <body>
 
-    <h1 class="titulo-compra">
-        Encuentra tu producto
-    </h1>
+    <aside class="panel-filtros">
 
-    <main class="compra-contenedor">
+        <!-- Ordenamiento -->
 
-        <!-- Panel lateral de ordenamiento -->
+        <h2>Ordenar:</h2>
 
-        <aside class="panel-filtros">
+        <div class="grupo-botones">
 
-            <h2>Ordenar:</h2>
+            <button
+                type="button"
+                class="boton-filtro activo"
+                data-orden="ventas"
+                aria-pressed="true">
+                Por más vendido
+            </button>
+
+            <button
+                type="button"
+                class="boton-filtro"
+                data-orden="precio"
+                aria-pressed="false">
+                Por precio
+            </button>
+
+        </div>
+
+        <!-- Filtros por categoría -->
+
+        <section class="seccion-filtros">
+
+            <h2>Filtrar por:</h2>
 
             <div class="grupo-botones">
 
                 <button
                     type="button"
-                    class="boton-filtro activo"
-                    data-orden="ventas"
-                    aria-pressed="true">
-                    Por más vendido
+                    class="boton-filtro"
+                    data-filtro="frutas"
+                    aria-pressed="false">
+                    Frutas
                 </button>
 
                 <button
                     type="button"
                     class="boton-filtro"
-                    data-orden="precio"
+                    data-filtro="verduras"
                     aria-pressed="false">
-                    Por precio
+                    Verduras
+                </button>
+
+                <button
+                    type="button"
+                    class="boton-filtro"
+                    data-filtro="otros"
+                    aria-pressed="false">
+                    Otros
                 </button>
 
             </div>
 
-            <!-- Filtros por categoría -->
-
-            <section class="seccion-filtros">
-
-                <h2>Filtrar por:</h2>
-
-                <div class="grupo-botones">
-
-                    <button
-                        type="button"
-                        class="boton-filtro"
-                        data-filtro="frutas"
-                        aria-pressed="false">
-                        Frutas
-                    </button>
-
-                    <button
-                        type="button"
-                        class="boton-filtro"
-                        data-filtro="verduras"
-                        aria-pressed="false">
-                        Verduras
-                    </button>
-
-                    <button
-                        type="button"
-                        class="boton-filtro"
-                        data-filtro="otros"
-                        aria-pressed="false">
-                        Otros
-                    </button>
-
-                </div>
-
-            </section>
-
-        </aside>
-
-        <!-- Productos de ejemplo -->
-
-        <section class="catalogo" id="catalogo">
-
-            <article class="producto"
-                data-ventas="150"
-                data-precio="8"
-                data-categoria="frutas">
-
-                <img class="producto-imagen"
-                    src="img/manzana.jpg"
-                    alt="Manzana">
-
-                <h3>Manzana</h3>
-                <p class="precio">Bs. 8</p>
-
-            </article>
-
-            <article class="producto"
-                data-ventas="210"
-                data-precio="12"
-                data-categoria="frutas">
-
-                <img class="producto-imagen"
-                    src="img/frutilla.jpg"
-                    alt="Frutilla">
-
-                <h3>Frutilla</h3>
-                <p class="precio">Bs. 12</p>
-
-            </article>
-
-            <article class="producto"
-                data-ventas="80"
-                data-precio="5"
-                data-categoria="verduras">
-
-                <img class="producto-imagen"
-                    src="img/zanahoria.jpg"
-                    alt="Zanahoria">
-
-                <h3>Zanahoria</h3>
-                <p class="precio">Bs. 5</p>
-
-            </article>
-
-            <article class="producto"
-                data-ventas="120"
-                data-precio="6"
-                data-categoria="verduras">
-
-                <img class="producto-imagen"
-                    src="img/tomate.jpg"
-                    alt="Tomate">
-
-                <h3>Tomate</h3>
-                <p class="precio">Bs. 6</p>
-
-            </article>
-
         </section>
 
-    </main>
+    </aside>
 
     <script>
-        const catalogo = document.getElementById("catalogo");
-
         const botonesOrden =
             document.querySelectorAll("[data-orden]");
 
         const botonesFiltro =
             document.querySelectorAll("[data-filtro]");
 
+        let criterioSeleccionado = "ventas";
+        let categoriaSeleccionada = null;
+
+        // Actualizar estado visual
+
         function cambiarEstado(boton, activo) {
             boton.classList.toggle("activo", activo);
             boton.setAttribute("aria-pressed", String(activo));
         }
 
-        // Ordenar productos
+        // Ordenar y filtrar el catálogo cuando esté integrado
 
-        function ordenarProductos(criterio) {
+        function actualizarCatalogo() {
+
+            const catalogo = document.getElementById("catalogo");
+
+            if (!catalogo) return;
 
             const productos = Array.from(
                 catalogo.querySelectorAll(".producto")
@@ -307,12 +199,12 @@
 
             productos.sort((a, b) => {
 
-                if (criterio === "ventas") {
+                if (criterioSeleccionado === "ventas") {
                     return Number(b.dataset.ventas)
                          - Number(a.dataset.ventas);
                 }
 
-                if (criterio === "precio") {
+                if (criterioSeleccionado === "precio") {
                     return Number(a.dataset.precio)
                          - Number(b.dataset.precio);
                 }
@@ -321,9 +213,16 @@
             });
 
             productos.forEach(producto => {
+
+                producto.hidden =
+                    categoriaSeleccionada !== null &&
+                    producto.dataset.categoria !== categoriaSeleccionada;
+
                 catalogo.appendChild(producto);
             });
         }
+
+        // Botones de ordenamiento
 
         botonesOrden.forEach(boton => {
 
@@ -335,11 +234,13 @@
 
                 cambiarEstado(boton, true);
 
-                ordenarProductos(boton.dataset.orden);
+                criterioSeleccionado = boton.dataset.orden;
+
+                actualizarCatalogo();
             });
         });
 
-        // Filtrar productos por categoría
+        // Botones de categoría
 
         botonesFiltro.forEach(boton => {
 
@@ -352,23 +253,18 @@
                     cambiarEstado(elemento, false);
                 });
 
+                categoriaSeleccionada = estabaActivo
+                    ? null
+                    : boton.dataset.filtro;
+
                 cambiarEstado(boton, !estabaActivo);
 
-                const categoria = boton.dataset.filtro;
-
-                catalogo.querySelectorAll(".producto")
-                    .forEach(producto => {
-
-                        producto.hidden =
-                            !estabaActivo &&
-                            producto.dataset.categoria !== categoria;
-                    });
+                actualizarCatalogo();
             });
         });
 
-        // Ordenamiento inicial por más vendido
+        actualizarCatalogo();
 
-        ordenarProductos("ventas");
     </script>
 
 </body>
