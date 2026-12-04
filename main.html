@@ -128,21 +128,19 @@
         transition: background-color 0.3s;
       }
 
-      /* R37: ENCABEZADO FILTRAR POR */
-
       .titulo-filtro {
         margin-top: 35px !important;
         margin-bottom: 40px !important;
       }
 
-      /* R37: CATEGORIA SELECCIONADA */
+      /* ESTADO ACTIVO */
 
       .boton-ordenar.activo,
       .boton-categoria.activo {
         background-color: #9fbb39;
       }
 
-      /* R37: EFECTO HOVER */
+      /* EFECTO HOVER */
 
       .boton-ordenar:hover,
       .boton-categoria:hover {
@@ -173,8 +171,6 @@
         min-width: 0;
       }
 
-      /* OCULTAR PRODUCTOS DE OTRAS CATEGORIAS */
-
       .tarjeta-producto[hidden] {
         display: none;
       }
@@ -204,6 +200,23 @@
         gap: 5px;
         font-size: 12px;
         font-weight: bold;
+      }
+
+      /* R37 - NUEVO: MENSAJE SIN PRODUCTOS */
+
+      .mensaje-sin-productos {
+        grid-column: 1 / -1;
+        background-color: white;
+        border-radius: 20px;
+        padding: 40px 20px;
+        text-align: center;
+        color: #4e7051;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .mensaje-sin-productos[hidden] {
+        display: none;
       }
 
       /* CONTROLES DE CANTIDAD */
@@ -454,11 +467,7 @@
             Por precio
           </button>
 
-          <!-- R37: ENCABEZADO FILTRAR POR -->
-
           <h3 class="titulo-filtro">Filtrar por:</h3>
-
-          <!-- R37: BOTONES DE CATEGORIAS -->
 
           <button
             type="button"
@@ -490,7 +499,18 @@
 
         <!-- LISTADO DE PRODUCTOS -->
 
-        <div class="lista-productos" id="listaProductos"></div>
+        <div class="lista-productos" id="listaProductos">
+          <!-- R37 - NUEVO: MENSAJE INFORMATIVO -->
+
+          <div
+            id="mensajeSinProductos"
+            class="mensaje-sin-productos"
+            role="status"
+            hidden
+          >
+            No hay productos disponibles en esta categoría.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -544,7 +564,7 @@
         }
       });
 
-      /* DATOS DE PRODUCTOS Y CATEGORIAS */
+      /* DATOS DE PRODUCTOS */
 
       const productos = [
         {
@@ -622,6 +642,12 @@
 
       const listaProductos = document.getElementById("listaProductos");
 
+      /* R37 - NUEVO: OBTENER MENSAJE INFORMATIVO */
+
+      const mensajeSinProductos = document.getElementById(
+        "mensajeSinProductos",
+      );
+
       /* CREAR TARJETAS DE PRODUCTOS */
 
       productos.forEach(function (producto) {
@@ -639,19 +665,26 @@
         <h3>${producto.nombre}</h3>
 
         <div class="info-producto">
+
           <span>GRANJA RAMIREZ</span>
+
           <span>${producto.precio} Bs</span>
+
         </div>
 
         <div class="controles-compra">
 
           <div class="cantidad">
 
-            <button type="button" class="boton-cantidad sumar">+</button>
+            <button type="button" class="boton-cantidad sumar">
+              +
+            </button>
 
             <span class="numero-cantidad">0</span>
 
-            <button type="button" class="boton-cantidad restar">−</button>
+            <button type="button" class="boton-cantidad restar">
+              −
+            </button>
 
           </div>
 
@@ -692,7 +725,7 @@
         });
       });
 
-      /* R36 Y R37: ORDENAMIENTO Y FILTROS */
+      /* ORDENAMIENTO Y FILTROS */
 
       const botonesOrdenar = document.querySelectorAll(".boton-ordenar");
 
@@ -700,18 +733,18 @@
 
       const ordenOriginal = Array.from(tarjetas);
 
-      /* CATEGORIA INICIAL */
+      /* ESTADOS INDEPENDIENTES */
 
       let categoriaSeleccionada = "frutas";
 
       let ordenSeleccionado = "vendido";
 
-      /* ACTUALIZAR PRODUCTOS SEGUN FILTRO Y PRECIO */
+      /* ACTUALIZAR PRODUCTOS */
 
       function actualizarProductos() {
         const productosOrdenados = [...ordenOriginal];
 
-        /* ORDENAMIENTO NUMERICO */
+        /* R37: CONSERVAR EL ORDENAMIENTO SELECCIONADO */
 
         if (ordenSeleccionado === "precio") {
           productosOrdenados.sort(function (a, b) {
@@ -723,7 +756,9 @@
           });
         }
 
-        /* R37: MOSTRAR SOLO LA CATEGORIA SELECCIONADA */
+        /* R37 - NUEVO: CONTADOR DE PRODUCTOS VISIBLES */
+
+        let cantidadVisible = 0;
 
         productosOrdenados.forEach(function (producto) {
           const perteneceCategoria =
@@ -731,11 +766,26 @@
 
           producto.hidden = !perteneceCategoria;
 
+          if (perteneceCategoria) {
+            cantidadVisible++;
+          }
+
           listaProductos.appendChild(producto);
         });
+
+        /* R37 - NUEVO: MOSTRAR MENSAJE SI NO HAY PRODUCTOS */
+
+        if (cantidadVisible === 0) {
+          mensajeSinProductos.textContent =
+            "No hay productos disponibles en esta categoría.";
+
+          mensajeSinProductos.hidden = false;
+        } else {
+          mensajeSinProductos.hidden = true;
+        }
       }
 
-      /* R36: SELECCION DE ORDENAMIENTO */
+      /* SELECCION DE ORDENAMIENTO */
 
       botonesOrdenar.forEach(function (boton) {
         boton.addEventListener("click", function () {
@@ -759,35 +809,34 @@
         });
       });
 
-      /* R37: FILTRAR FRUTAS, VERDURAS Y OTROS */
+      /* FILTRADO POR CATEGORIAS */
 
       botonesCategoria.forEach(function (boton) {
         boton.addEventListener("click", function () {
-          /* QUITAR ESTADO ACTIVO DE LAS DEMAS CATEGORIAS */
-
           botonesCategoria.forEach(function (otroBoton) {
             otroBoton.classList.remove("activo");
 
             otroBoton.setAttribute("aria-pressed", "false");
           });
 
-          /* MARCAR LA CATEGORIA SELECCIONADA */
-
           boton.classList.add("activo");
 
           boton.setAttribute("aria-pressed", "true");
 
-          /* OBTENER CATEGORIA DEL BOTON */
-
           categoriaSeleccionada = boton.dataset.categoria;
 
-          /* ACTUALIZAR LISTADO */
+          /*
+          R37: SE MANTIENE EL ORDENAMIENTO.
+
+          Solo cambia la categoria seleccionada.
+          La variable ordenSeleccionado no se modifica.
+        */
 
           actualizarProductos();
         });
       });
 
-      /* MOSTRAR FRUTAS AL CARGAR LA PAGINA */
+      /* MOSTRAR PRODUCTOS AL CARGAR LA PAGINA */
 
       actualizarProductos();
 
