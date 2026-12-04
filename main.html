@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -286,6 +285,272 @@
             background-color: #26492E;
         }
 
+        /* ===== SECCIÓN DEL MAPA ===== */
+        .map-section {
+            width: 100%;
+            max-width: 1450px;
+            scroll-margin-top: 20px;
+        }
+
+        .map-title {
+            margin: 0 0 12px;
+            font-size: clamp(26px, 4vw, 42px);
+            color: #527A54;
+        }
+
+        .map-description {
+            margin: 0 0 24px;
+            color: #4A604A;
+            line-height: 1.6;
+        }
+
+        .map-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .map-illustration {
+            position: relative;
+            min-height: 350px;
+            overflow: hidden;
+            border: 2px solid #A8C66C;
+            border-radius: 20px;
+            background-color: #DDE5C5;
+        }
+
+        .map-illustration::before,
+        .map-illustration::after {
+            content: "";
+            position: absolute;
+            background-color: #F3E8CC;
+            border: 8px solid #FFFFFF;
+            border-radius: 30px;
+            opacity: 0.9;
+        }
+
+        .map-illustration::before {
+            width: 130%;
+            height: 55px;
+            top: 38%;
+            left: -15%;
+            transform: rotate(-18deg);
+        }
+
+        .map-illustration::after {
+            width: 55px;
+            height: 130%;
+            top: -15%;
+            left: 55%;
+            transform: rotate(18deg);
+        }
+
+        .map-area {
+            position: absolute;
+            z-index: 1;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background-color: white;
+            color: #2F5D3A;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .map-area.area-one {
+            top: 12%;
+            left: 8%;
+        }
+
+        .map-area.area-two {
+            right: 8%;
+            bottom: 12%;
+        }
+
+        .map-marker {
+            position: absolute;
+            z-index: 2;
+            top: 45%;
+            left: 48%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            transform: translate(-50%, -50%);
+        }
+
+        .map-marker-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 48px;
+            height: 48px;
+            border: 4px solid white;
+            border-radius: 50% 50% 50% 0;
+            background-color: #C0392B;
+            color: white;
+            font-size: 22px;
+            transform: rotate(-45deg);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .map-marker-icon span {
+            transform: rotate(45deg);
+        }
+
+        .map-marker-label {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background-color: #2F5D3A;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .map-establishment {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 22px;
+            border-radius: 18px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-establishment h3 {
+            margin: 0;
+            font-size: 22px;
+            color: #2F5D3A;
+        }
+
+        .map-establishment p {
+            margin: 0;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .establishment-link {
+            display: inline-block;
+            margin-top: auto;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background-color: #2F5D3A;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .establishment-link:hover {
+            background-color: #26492E;
+        }
+
+        /* ===== PERFIL DEL ESTABLECIMIENTO ===== */
+        .establishment-section {
+            width: 100%;
+            max-width: 1450px;
+            scroll-margin-top: 20px;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 24px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .breadcrumbs a {
+            color: #2F5D3A;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumbs a:hover {
+            color: #527A54;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            color: #777;
+        }
+
+        .breadcrumb-current {
+            color: #527A54;
+        }
+
+        .establishment-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 28px;
+            padding: 28px;
+            border-radius: 20px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .establishment-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 14px;
+            background-color: #F3E8CC;
+        }
+
+        .establishment-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .establishment-info h2 {
+            margin: 0;
+            font-size: clamp(25px, 3vw, 36px);
+            color: #2F5D3A;
+        }
+
+        .establishment-info p {
+            margin: 0;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .establishment-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            color: #2F5D3A;
+            font-size: 14px;
+        }
+
+        .back-map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background-color: #A8C66C;
+            color: #2F5D3A;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .back-map-link:hover {
+            background-color: #D9D9D9;
+        }
+
         /* ===== SECCIÓN DE PRODUCTOS ===== */
         .products-section {
             width: 100%;
@@ -395,7 +660,7 @@
             font-weight: bold;
             text-align: center;
         }
-        
+
         .product-actions {
             display: flex;
             align-items: center;
@@ -580,11 +845,7 @@
             background-color: #26492E;
         }
 
-        /* ===================================
-           RESPONSIVE: TABLETS Y PANTALLAS
-           MEDIANAS
-        =================================== */
-
+        /* ===== RESPONSIVE: TABLETS Y PANTALLAS MEDIANAS ===== */
         @media (max-width: 1100px) {
             .products-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -605,10 +866,7 @@
             }
         }
 
-        /* ===================================
-           RESPONSIVE: TABLETS PEQUEÑAS
-        =================================== */
-
+        /* ===== RESPONSIVE: TABLETS PEQUEÑAS ===== */
         @media (max-width: 800px) {
             .header {
                 flex-wrap: wrap;
@@ -652,12 +910,18 @@
             .main {
                 padding: 28px 3%;
             }
+
+            .map-content,
+            .establishment-card {
+                grid-template-columns: 1fr;
+            }
+
+            .establishment-image {
+                height: 260px;
+            }
         }
 
-        /* ===================================
-           RESPONSIVE: CELULARES
-        =================================== */
-
+        /* ===== RESPONSIVE: CELULARES ===== */
         @media (max-width: 560px) {
             .header {
                 padding: 12px;
@@ -775,12 +1039,26 @@
                 width: calc(50% - 10px);
                 min-width: 135px;
             }
+
+            .map-illustration {
+                min-height: 280px;
+            }
+
+            .map-establishment,
+            .establishment-card {
+                padding: 18px;
+            }
+
+            .establishment-image {
+                height: 220px;
+            }
+
+            .breadcrumbs {
+                font-size: 14px;
+            }
         }
 
-        /* ===================================
-           RESPONSIVE: CELULARES MUY PEQUEÑOS
-        =================================== */
-
+        /* ===== RESPONSIVE: CELULARES MUY PEQUEÑOS ===== */
         @media (max-width: 380px) {
             .header {
                 gap: 10px;
@@ -869,7 +1147,7 @@
         <nav class="nav-links">
             <a href="#inicio">INICIO</a>
             <a href="#compra">COMPRA</a>
-            <a href="#compra">MAPA</a>
+            <a href="#mapa">MAPA</a>
             <a href="#recetas">RECETAS</a>
         </nav>
 
@@ -963,6 +1241,97 @@
                 </button>
 
             </form>
+        </section>
+
+        <!-- ===== MAPA DE ESTABLECIMIENTOS ===== -->
+        <section class="map-section" id="mapa">
+
+            <h2 class="map-title">Mapa de establecimientos</h2>
+
+            <p class="map-description">
+                Explora los establecimientos y conoce dónde encontrar productos naturales.
+            </p>
+
+            <div class="map-content">
+
+                <!-- REPRESENTACIÓN VISUAL DEL MAPA -->
+                <div class="map-illustration" aria-label="Mapa ilustrativo de establecimientos">
+
+                    <span class="map-area area-one">Zona norte</span>
+                    <span class="map-area area-two">Zona sur</span>
+
+                    <div class="map-marker">
+                        <div class="map-marker-icon">
+                            <span>⌂</span>
+                        </div>
+                        <span class="map-marker-label">Granja Ramírez</span>
+                    </div>
+
+                </div>
+
+                <!-- INFORMACIÓN DEL ESTABLECIMIENTO -->
+                <article class="map-establishment">
+
+                    <h3>Granja Ramírez</h3>
+
+                    <p>
+                        Encuentra productos naturales y frescos de este establecimiento.
+                        Selecciona el botón para conocer más información.
+                    </p>
+
+                    <p>
+                        <strong>Ubicación:</strong> Cochabamba, Bolivia
+                    </p>
+
+                    <a class="establishment-link" href="#establecimiento-granja-ramirez">
+                        Ver establecimiento
+                    </a>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===== PERFIL DEL ESTABLECIMIENTO ===== -->
+        <section class="establishment-section" id="establecimiento-granja-ramirez">
+
+            <!-- BREADCRUMB: MAPA > NOMBRE DEL ESTABLECIMIENTO -->
+            <nav class="breadcrumbs" aria-label="Ruta de navegación">
+                <a href="#mapa">Mapa</a>
+                <span class="breadcrumb-separator" aria-hidden="true">&gt;</span>
+                <span class="breadcrumb-current" aria-current="page">
+                    Granja Ramírez
+                </span>
+            </nav>
+
+            <article class="establishment-card">
+
+                <img class="establishment-image"
+                     src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&h=600&fit=crop"
+                     alt="Campo de cultivo de Granja Ramírez">
+
+                <div class="establishment-info">
+
+                    <h2>Granja Ramírez</h2>
+
+                    <p>
+                        Granja Ramírez ofrece productos naturales y frescos para
+                        quienes buscan alimentos de calidad.
+                    </p>
+
+                    <div class="establishment-detail">
+                        <span><strong>Tipo de establecimiento:</strong> Granja</span>
+                        <span><strong>Ubicación:</strong> Cochabamba, Bolivia</span>
+                        <span><strong>Productos:</strong> Frutas y verduras</span>
+                    </div>
+
+                    <a class="back-map-link" href="#mapa">
+                        <span aria-hidden="true">←</span>
+                        Volver al mapa
+                    </a>
+
+                </div>
+            </article>
         </section>
 
         <!-- ===== PRODUCTOS ===== -->
