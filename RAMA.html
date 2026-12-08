@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comentarios - Rakinakuy</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 35px 20px;
+      background: #f3ead0;
+      font-family: Arial, sans-serif;
+      color: #263d29;
+    }
+
+    .comments-container {
+      max-width: 850px;
+      margin: auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 18px;
+    }
+
+    h1 {
+      margin: 0 0 25px;
+      color: #2a5230;
+      font-size: 28px;
+    }
+
+    .comment {
+      display: flex;
+      gap: 15px;
+      padding: 22px 0;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      background: #b7d63f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #24452b;
+      font-weight: bold;
+    }
+
+    .comment-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .username {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .comment-text {
+      margin: 0 0 14px;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .comment-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .action-button {
+      padding: 0;
+      border: none;
+      background: none;
+      color: #52704e;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .action-button:hover {
+      color: #8cae25;
+    }
+
+    .like-button.liked {
+      color: #d65b5b;
+    }
+
+    .reply-form {
+      display: none;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .reply-form.active {
+      display: flex;
+    }
+
+    .reply-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid #d9dfd3;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .send-button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #2a5230;
+      color: white;
+      cursor: pointer;
+    }
+
+    .replies {
+      margin-top: 15px;
+      padding-left: 15px;
+      border-left: 2px solid #b7d63f;
+    }
+
+    .reply {
+      margin: 10px 0;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 15px 10px;
+      }
+
+      .comments-container {
+        padding: 20px 15px;
+      }
+
+      .comment {
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="comments-container">
+    <h1>Comentarios</h1>
+
+    <section id="comments-list">
+
+      <article class="comment">
+        <div class="avatar">N</div>
+        <div class="comment-content">
+          <p class="username">NarianOjeda14</p>
+          <p class="comment-text">
+            ¡Me encantó esta receta! Es fácil de preparar y queda deliciosa.
+          </p>
+          <div class="comment-actions">
+            <button class="action-button like-button"
+              onclick="toggleLike(this)">
+              ♡ <span class="like-count">12</span> Me gusta
+            </button>
+            <button class="action-button"
+              onclick="toggleReply(this)">
+              Responder (<span class="reply-count">2</span>)
+            </button>
+          </div>
+          <div class="reply-form">
+            <input class="reply-input" type="text"
+              placeholder="Escribe una respuesta...">
+            <button class="send-button"
+              onclick="sendReply(this)">Enviar</button>
+          </div>
+          <div class="replies">
+            <p class="reply"><strong>KarminPeredo:</strong> ¡También me gustó!</p>
+            <p class="reply"><strong>NoSoyDavid:</strong> La voy a probar.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="comment">
+        <div class="avatar">K</div>
+        <div class="comment-content">
+          <p class="username">KarminPeredo</p>
+          <p class="comment-text">
+            Una opción buenísima para preparar algo rico en casa.
+          </p>
+          <div class="comment-actions">
+            <button class="action-button like-button"
+              onclick="toggleLike(this)">
+              ♡ <span class="like-count">8</span> Me gusta
+            </button>
+            <button class="action-button"
+              onclick="toggleReply(this)">
+              Responder (<span class="reply-count">0</span>)
+            </button>
+          </div>
+          <div class="reply-form">
+            <input class="reply-input" type="text"
+              placeholder="Escribe una respuesta...">
+            <button class="send-button"
+              onclick="sendReply(this)">Enviar</button>
+          </div>
+          <div class="replies"></div>
+        </div>
+      </article>
+
+      <article class="comment">
+        <div class="avatar">D</div>
+        <div class="comment-content">
+          <p class="username">NoSoyDavid</p>
+          <p class="comment-text">
+            Me gustó mucho la explicación. ¡Gracias por compartirla!
+          </p>
+          <div class="comment-actions">
+            <button class="action-button like-button"
+              onclick="toggleLike(this)">
+              ♡ <span class="like-count">5</span> Me gusta
+            </button>
+            <button class="action-button"
+              onclick="toggleReply(this)">
+              Responder (<span class="reply-count">1</span>)
+            </button>
+          </div>
+          <div class="reply-form">
+            <input class="reply-input" type="text"
+              placeholder="Escribe una respuesta...">
+            <button class="send-button"
+              onclick="sendReply(this)">Enviar</button>
+          </div>
+          <div class="replies">
+            <p class="reply"><strong>NarianOjeda14:</strong> ¡Sí, está buenísima!</p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    function toggleLike(button) {
+      const count = button.querySelector(".like-count");
+      let likes = Number(count.textContent);
+
+      if (button.classList.contains("liked")) {
+        likes--;
+        button.classList.remove("liked");
+        button.innerHTML = '♡ <span class="like-count">' +
+          likes + '</span> Me gusta';
+      } else {
+        likes++;
+        button.classList.add("liked");
+        button.innerHTML = '♥ <span class="like-count">' +
+          likes + '</span> Me gusta';
+      }
+    }
+
+    function toggleReply(button) {
+      const comment = button.closest(".comment-content");
+      const form = comment.querySelector(".reply-form");
+      form.classList.toggle("active");
+
+      if (form.classList.contains("active")) {
+        form.querySelector("input").focus();
+      }
+    }
+
+    function sendReply(button) {
+      const comment = button.closest(".comment-content");
+      const input = comment.querySelector(".reply-input");
+      const replies = comment.querySelector(".replies");
+      const replyCount = comment.querySelector(".reply-count");
+      const message = input.value.trim();
+
+      if (message === "") {
+        alert("Escribe una respuesta antes de enviar.");
+        return;
+      }
+
+      const newReply = document.createElement("p");
+      newReply.className = "reply";
+
+      const username = document.createElement("strong");
+      username.textContent = "Tú: ";
+
+      newReply.appendChild(username);
+      newReply.appendChild(document.createTextNode(message));
+      replies.appendChild(newReply);
+
+      replyCount.textContent = Number(replyCount.textContent) + 1;
+      input.value = "";
+      comment.querySelector(".reply-form").classList.remove("active");
+    }
+  </script>
+
+</body>
+</html>
