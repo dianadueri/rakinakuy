@@ -1,0 +1,691 @@
+/* ========================================
+   1. COLORES Y TIPOGRAFÍAS
+======================================== */
+
+:root {
+  --green: #194f2b;
+  --text: #416c4b;
+  --lime: #9ac600;
+  --cream: #f1e7cb;
+  --white: #ffffff;
+  --shadow: 0 3px 3px #263d2638;
+  --display: Georgia, "Times New Roman", serif;
+  --body: Arial, Helvetica, sans-serif;
+}
+
+/* ========================================
+   2. ESTILOS GENERALES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--green);
+  font-family: var(--body);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #144a93;
+  outline-offset: 4px;
+}
+
+svg {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.symbol {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* ========================================
+   3. CABECERA
+======================================== */
+
+.site-header {
+  background: var(--green);
+  color: white;
+  min-height: 100px;
+  padding: 18px clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 44px);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: bold clamp(30px, 3vw, 44px)/1 var(--display);
+  white-space: nowrap;
+}
+
+.brand svg {
+  width: 38px;
+  height: 38px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 3vw, 42px);
+  font-weight: 700;
+  font-size: clamp(15px, 1.65vw, 24px);
+}
+
+.nav span,
+.nav a {
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.header-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tool,
+.language {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lime);
+  color: var(--green);
+  border-radius: 13px;
+  min-height: 44px;
+  padding: 8px;
+}
+
+.language {
+  gap: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 8px 13px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8edda;
+  color: var(--green);
+  width: 44px;
+  height: 44px;
+}
+
+/* ========================================
+   4. R47 - BREADCRUMBS DEL NEGOCIO
+======================================== */
+
+.business-breadcrumb {
+  padding: 14px clamp(20px, 5vw, 72px);
+  background: var(--cream);
+  color: var(--green);
+  border-bottom: 1px solid #194f2b22;
+  font-size: 16px;
+}
+
+.business-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.business-breadcrumb a {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.business-breadcrumb [aria-current="location"] {
+  font-weight: 700;
+}
+
+/* ========================================
+   5. DISTRIBUCIÓN PRINCIPAL
+======================================== */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 27%) minmax(0, 1fr);
+  min-height: calc(100dvh - 100px);
+}
+
+/* ========================================
+   6. PANEL DE FILTROS
+======================================== */
+
+.filters {
+  padding: clamp(24px, 3.2vw, 48px) clamp(22px, 3vw, 42px);
+  background: var(--cream);
+  color: var(--text);
+}
+
+.filters h1 {
+  font: bold clamp(38px, 4.3vw, 64px)/1 var(--display);
+  margin: 0 0 23px;
+  letter-spacing: -1.5px;
+}
+
+.filters fieldset {
+  padding: 0;
+  margin: 0 0 25px;
+  border: 0;
+  min-width: 0;
+}
+
+.filters legend {
+  font: bold clamp(23px, 2.2vw, 32px)/1.2 var(--display);
+  margin-bottom: 10px;
+}
+
+.filter-options {
+  display: grid;
+  gap: 17px;
+}
+
+.filter-options.type {
+  gap: 30px;
+}
+
+/* ========================================
+   7. BOTONES DE FILTROS
+======================================== */
+
+.filter-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 53px;
+  border-radius: 15px;
+  background: var(--lime);
+  color: var(--green);
+  box-shadow: var(--shadow);
+  font-size: clamp(20px, 2.25vw, 32px);
+  font-weight: 700;
+  transition:
+    background 0.15s,
+    transform 0.15s,
+    color 0.15s;
+}
+
+.type .filter-btn {
+  min-height: 96px;
+  font-family: var(--display);
+}
+
+.filter-btn:hover {
+  background: #b4d52a;
+  transform: translateY(-1px);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+  box-shadow:
+    inset 0 0 0 2px #fff6,
+    var(--shadow);
+}
+
+.filter-btn[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  right: 12px;
+  font-size: 18px;
+}
+
+/* ========================================
+   8. BOTONES APLICAR Y RESTABLECER
+======================================== */
+
+.actions {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: clamp(12px, 2vw, 32px);
+}
+
+.action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+  transition: background 0.15s;
+}
+
+.action:hover {
+  background: #327044;
+}
+
+.filter-status {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 16px 0 0;
+  min-height: 2.9em;
+}
+
+/* ========================================
+   9. MAPA
+======================================== */
+
+.map {
+  position: relative;
+  min-width: 0;
+  min-height: 760px;
+  overflow: hidden;
+  background: #e9e9e4;
+  isolation: isolate;
+}
+
+.map-art {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.road-label {
+  font:
+    700 17px Arial,
+    sans-serif;
+  fill: #596873;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.poi {
+  font:
+    16px Arial,
+    sans-serif;
+  fill: #596873;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+/* ========================================
+   10. MARCADORES DEL MAPA
+======================================== */
+
+.marker {
+  cursor: pointer;
+  outline: none;
+}
+
+.marker .pin {
+  fill: #194f2b;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.marker .pin-center {
+  fill: #ffffff;
+}
+
+.marker:hover .pin,
+.marker:focus-visible .pin,
+.marker[aria-pressed="true"] .pin {
+  fill: #86a900;
+  stroke-width: 5;
+}
+
+.marker[hidden] {
+  display: none;
+}
+
+/* ========================================
+   11. RUTA DEL MAPA
+======================================== */
+
+.route {
+  fill: none;
+  stroke: #9ac600;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px #3b582b40);
+}
+
+/* ========================================
+   12. INFORMACIÓN DEL NEGOCIO
+======================================== */
+
+.map-note {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fffffff0;
+  padding: 6px 10px;
+  border-radius: 7px;
+  color: #46554c;
+  font-size: 11px;
+  max-width: calc(100% - 24px);
+}
+
+.map-info {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  max-width: calc(100% - 160px);
+  background: #fffffff2;
+  color: var(--green);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 13px;
+  box-shadow: 0 2px 7px #0002;
+}
+
+.map-info strong {
+  display: block;
+}
+
+/* ========================================
+   13. TRANSPORTE AL LUGAR
+======================================== */
+
+.transport {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 60px clamp(18px, 4vw, 55px) 54px;
+  background: linear-gradient(0deg, #283b3d77 0%, #fff0 100%);
+  pointer-events: none;
+}
+
+.transport h2 {
+  font: bold clamp(26px, 3.6vw, 51px)/1.12 var(--display);
+  margin: 0 0 13px;
+  color: var(--green);
+  -webkit-text-stroke: 1px #ffffff;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 2px white;
+}
+
+.transport-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2.8vw, 38px);
+}
+
+.transport-card {
+  background: #ffffff;
+  border-radius: 17px;
+  min-height: 86px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--text);
+  font-size: clamp(20px, 3.1vw, 44px);
+  box-shadow: 0 4px 5px #0003;
+  white-space: nowrap;
+  padding: 10px;
+}
+
+/* ========================================
+   14. MENSAJES Y ACCESIBILIDAD
+======================================== */
+
+.empty {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   15. DISEÑO RESPONSIVO - TABLET
+======================================== */
+
+@media (max-width: 1050px) {
+  .site-header {
+    gap: 22px;
+    min-height: 92px;
+  }
+
+  .header-tools {
+    gap: 8px;
+  }
+
+  .language {
+    font-size: 15px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(245px, 30%) minmax(0, 1fr);
+  }
+
+  .map {
+    min-height: 720px;
+  }
+
+  .transport {
+    padding-bottom: 34px;
+  }
+
+  .type .filter-btn {
+    min-height: 80px;
+  }
+}
+
+/* ========================================
+   16. DISEÑO RESPONSIVO - CELULAR
+======================================== */
+
+@media (max-width: 740px) {
+  .site-header {
+    padding: 14px 18px;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 31px;
+  }
+
+  .brand svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .header-tools {
+    gap: 6px;
+  }
+
+  .tool,
+  .avatar,
+  .language {
+    min-height: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .avatar {
+    width: 34px;
+    border-radius: 50%;
+  }
+
+  .language {
+    font-size: 12px;
+    padding: 5px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    padding: 24px 20px 14px;
+  }
+
+  .filters h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+  }
+
+  .filters fieldset {
+    margin-bottom: 18px;
+  }
+
+  .filter-options.type {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .type .filter-btn {
+    min-height: 55px;
+  }
+
+  .filter-options.product {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .filter-btn {
+    font-size: 17px;
+    gap: 5px;
+    min-height: 46px;
+  }
+
+  .filter-btn[aria-pressed="true"]::after {
+    right: 5px;
+    font-size: 12px;
+    top: 4px;
+  }
+
+  .actions {
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+  }
+
+  .filter-status {
+    margin: 10px 0 0;
+    min-height: 0;
+  }
+
+  .map {
+    min-height: 530px;
+  }
+
+  .transport {
+    padding: 48px 15px 23px;
+  }
+
+  .transport h2 {
+    font-size: 30px;
+  }
+
+  .transport-cards {
+    gap: 9px;
+  }
+
+  .transport-card {
+    min-height: 59px;
+    font-size: clamp(15px, 4vw, 24px);
+    border-radius: 12px;
+  }
+
+  .map-info {
+    max-width: 58%;
+    font-size: 12px;
+  }
+
+  .map-note {
+    font-size: 10px;
+    max-width: 36%;
+    text-align: right;
+  }
+}
+
+/* ========================================
+   17. PANTALLAS PEQUEÑAS
+======================================== */
+
+@media (max-width: 365px) {
+  .header-tools .language {
+    font-size: 0;
+  }
+
+  .header-tools .language svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .filter-btn {
+    font-size: 15px;
+  }
+
+  .filter-btn .symbol {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

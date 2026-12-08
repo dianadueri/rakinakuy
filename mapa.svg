@@ -1,0 +1,50 @@
+
+$original = git show 177ac0f:main.html | Out-String
+
+$inicio = $original.IndexOf('<rect width="1000" height="925"')
+$fin = $original.IndexOf('<path id="route"')
+
+if ($inicio -ge 0 -and $fin -gt $inicio) {
+
+    $dibujo = $original.Substring(
+        $inicio,
+        $fin - $inicio
+    )
+
+    $cabecera = @'
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1000 925">
+
+    <style>
+        .road-label {
+            font: 700 17px Arial, sans-serif;
+            fill: #596873;
+            paint-order: stroke;
+            stroke: #ffffff;
+            stroke-width: 3;
+            stroke-linejoin: round;
+        }
+
+        .poi {
+            font: 16px Arial, sans-serif;
+            fill: #596873;
+            paint-order: stroke;
+            stroke: #ffffff;
+            stroke-width: 3;
+            stroke-linejoin: round;
+        }
+    </style>
+
+'@
+
+    $contenido = $cabecera + "`n" + $dibujo + "`n</svg>"
+
+    Set-Content -Path mapa.svg -Value $contenido -Encoding UTF8
+
+    Write-Host "Mapa creado correctamente" -ForegroundColor Green
+
+} else {
+
+    Write-Host "No se encontro el mapa original" -ForegroundColor Red
+
+}

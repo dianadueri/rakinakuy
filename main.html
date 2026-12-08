@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rakinakuy | Mapa de ferias y negocios</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+
+  <body>
+    <!-- ICONOS -->
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="i-fruit" viewBox="0 0 24 24">
+          <path
+            d="M12 7c-5-5-11 0-9 7 1 5 4 8 7 6 1-1 3-1 4 0 3 2 6-1 7-6 2-7-4-12-9-7Z M12 7c0-3 2-5 5-5M12 5 10 2"
+          />
+        </symbol>
+
+        <symbol id="i-veg" viewBox="0 0 24 24">
+          <path
+            d="M12 5c-3 0-9 4-9 9a9 7 0 0 0 18 0c0-5-6-9-9-9Z M12 5c-4 4-5 10 0 16m0-16c4 4 5 10 0 16M12 5V1m0 4L8 1m4 4 4-4"
+          />
+        </symbol>
+
+        <symbol id="i-other" viewBox="0 0 24 24">
+          <path d="M9 2h6v4H9zM10 6v3l-4 4v8h12v-8l-4-4V6M6 14h12" />
+        </symbol>
+
+        <symbol id="i-reset" viewBox="0 0 24 24">
+          <path d="M20 4v6h-6M20 10a8 8 0 1 0 0 5" />
+        </symbol>
+
+        <symbol id="i-cart" viewBox="0 0 24 24">
+          <path d="M2 3h3l3 13h12l2-10H6M8 16l-1 3h13" />
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="18" cy="21" r="1" />
+        </symbol>
+
+        <symbol id="i-person" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 22v-3a8 8 0 0 1 16 0v3" />
+        </symbol>
+
+        <symbol id="i-lang" viewBox="0 0 24 24">
+          <path
+            d="M2 5h12M8 2v3M4 9c2 4 5 6 8 7M12 5C10 11 6 14 2 16M14 21l4-10 4 10m-6-4h4"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- CABECERA -->
+
+    <header class="site-header">
+      <div class="brand">
+        <svg
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.7"
+          aria-hidden="true"
+        >
+          <path d="M3 15 18 3 33 15v18H3Z" />
+          <path d="M18 29v-9" />
+          <path
+            d="M18 22C9 22 8 15 10 15c6 0 8 3 8 7Zm0 0c9 0 10-7 8-7-6 0-8 3-8 7Z"
+            fill="currentColor"
+            stroke="none"
+          />
+          <circle cx="18" cy="12" r="3" fill="currentColor" stroke="none" />
+        </svg>
+
+        Rakinakuy
+      </div>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <span>INICIO</span>
+        <span>COMPRA</span>
+        <a href="#mapa" aria-current="page">MAPA</a>
+        <span>RECETAS</span>
+      </nav>
+
+      <div class="header-tools">
+        <span class="tool" aria-label="Carrito">
+          <svg class="symbol">
+            <use href="#i-cart" />
+          </svg>
+        </span>
+
+        <span class="avatar" aria-label="Perfil">
+          <svg class="symbol">
+            <use href="#i-person" />
+          </svg>
+        </span>
+
+        <span class="language">
+          <svg class="symbol" aria-hidden="true">
+            <use href="#i-lang" />
+          </svg>
+          ESPAÑOL
+        </span>
+      </div>
+    </header>
+
+    <!-- R47: BREADCRUMBS DEL NEGOCIO -->
+
+    <nav class="business-breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li>
+          <a href="#mapa">Mapa</a>
+        </li>
+
+        <li id="breadcrumb-separator" aria-hidden="true" hidden>&gt;</li>
+
+        <li id="breadcrumb-business" aria-current="location" hidden></li>
+      </ol>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="layout">
+      <!-- PANEL DE FILTROS -->
+
+      <aside class="filters" aria-labelledby="filters-title">
+        <h1 id="filters-title">Filtros:</h1>
+
+        <!-- FILTROS POR TIPO -->
+
+        <fieldset>
+          <legend>Por tipo:</legend>
+
+          <div class="filter-options type">
+            <button
+              type="button"
+              class="filter-btn"
+              data-group="type"
+              data-value="feria"
+              aria-pressed="false"
+            >
+              FERIA
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-group="type"
+              data-value="negocio"
+              aria-pressed="false"
+            >
+              NEGOCIOS
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- FILTROS POR PRODUCTO -->
+
+        <fieldset>
+          <legend>Por producto:</legend>
+
+          <div class="filter-options product">
+            <button
+              type="button"
+              class="filter-btn"
+              data-group="product"
+              data-value="frutas"
+              aria-pressed="false"
+            >
+              <svg class="symbol" aria-hidden="true">
+                <use href="#i-fruit" />
+              </svg>
+
+              Frutas
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-group="product"
+              data-value="verduras"
+              aria-pressed="false"
+            >
+              <svg class="symbol" aria-hidden="true">
+                <use href="#i-veg" />
+              </svg>
+
+              Verduras
+            </button>
+
+            <button
+              type="button"
+              class="filter-btn"
+              data-group="product"
+              data-value="otros"
+              aria-pressed="false"
+            >
+              <svg class="symbol" aria-hidden="true">
+                <use href="#i-other" />
+              </svg>
+
+              Otros
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- BOTONES DE ACCIÓN -->
+
+        <div class="actions">
+          <button type="button" class="action" id="apply">Aplicar</button>
+
+          <button
+            type="button"
+            class="action"
+            id="reset"
+            aria-label="Restablecer filtros"
+            title="Restablecer filtros"
+          >
+            <svg class="symbol" aria-hidden="true">
+              <use href="#i-reset" />
+            </svg>
+          </button>
+        </div>
+
+        <p
+          id="filter-status"
+          class="filter-status"
+          role="status"
+          aria-live="polite"
+        >
+          Mostrando todos los establecimientos de ejemplo.
+        </p>
+      </aside>
+
+      <!-- MAPA INTERACTIVO -->
+
+      <section
+        class="map"
+        id="mapa"
+        aria-label="Mapa ilustrativo de establecimientos"
+      >
+        <svg
+          class="map-art"
+          viewBox="0 0 1000 925"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Mapa esquemático interactivo"
+        >
+          <defs>
+            <radialGradient id="location-halo">
+              <stop stop-color="#2399e6" stop-opacity=".35" />
+
+              <stop offset="1" stop-color="#2399e6" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- MAPA EXTERNO -->
+
+          <image href="mapa.svg" width="1000" height="925" aria-hidden="true" />
+
+          <!-- RUTA -->
+
+          <path
+            id="route"
+            class="route"
+            d="M500 480 L576 462 L551 285 L524 140"
+            aria-hidden="true"
+          />
+
+          <!-- UBICACIÓN DEL USUARIO -->
+
+          <g aria-label="Ubicación ilustrativa del usuario">
+            <circle cx="500" cy="480" r="53" fill="url(#location-halo)" />
+
+            <circle
+              cx="500"
+              cy="480"
+              r="15"
+              fill="#087bbf"
+              stroke="white"
+              stroke-width="2.5"
+            />
+          </g>
+
+          <!-- MARCADORES -->
+
+          <g id="markers"></g>
+        </svg>
+
+        <!-- INFORMACIÓN DEL MAPA -->
+
+        <div class="map-note">Mapa ilustrativo · datos de ejemplo</div>
+
+        <div class="map-info" id="map-info" aria-live="polite">
+          <strong id="place-name"> Feria de ejemplo </strong>
+
+          <span id="place-details"> Frutas, verduras </span>
+        </div>
+
+        <!-- TRANSPORTE -->
+
+        <div class="transport">
+          <h2>Transporte al lugar</h2>
+
+          <div class="transport-cards" id="transport-cards">
+            <div class="transport-card">212 E-O</div>
+
+            <div class="transport-card">131 S-N</div>
+
+            <div class="transport-card">B E-O</div>
+          </div>
+
+          <p class="empty" id="empty" hidden>
+            No hay establecimientos que coincidan con los filtros.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
