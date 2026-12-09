@@ -45,12 +45,8 @@
       height: 48px;
       min-width: 48px;
       border-radius: 50%;
-      background: #b7d63f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #24452b;
-      font-weight: bold;
+      object-fit: cover;
+      display: block;
     }
 
     .comment-content {
@@ -69,6 +65,16 @@
       color: #555;
       font-size: 14px;
       line-height: 1.6;
+    }
+
+    .comment-photo {
+      display: block;
+      width: 100%;
+      max-width: 467px;
+      max-height: 260px;
+      margin: 0 0 14px;
+      border-radius: 12px;
+      object-fit: cover;
     }
 
     .comment-actions {
@@ -154,6 +160,10 @@
         height: 40px;
         min-width: 40px;
       }
+
+      .comment-photo {
+        max-width: 100%;
+      }
     }
   </style>
 </head>
@@ -166,28 +176,37 @@
     <section id="comments-list">
 
       <article class="comment">
-        <div class="avatar">N</div>
+        <img class="avatar" src="images/Ellipse 5.png" alt="Foto de perfil de NarianOjeda14">
+
         <div class="comment-content">
           <p class="username">NarianOjeda14</p>
+
           <p class="comment-text">
             ¡Me encantó esta receta! Es fácil de preparar y queda deliciosa.
           </p>
+
+          <img class="comment-photo" src="images/Rectangle 32.png" alt="Fotografía de una ensalada con tomate">
+
           <div class="comment-actions">
             <button class="action-button like-button"
               onclick="toggleLike(this)">
               ♡ <span class="like-count">12</span> Me gusta
             </button>
+
             <button class="action-button"
               onclick="toggleReply(this)">
               Responder (<span class="reply-count">2</span>)
             </button>
           </div>
+
           <div class="reply-form">
             <input class="reply-input" type="text"
               placeholder="Escribe una respuesta...">
+
             <button class="send-button"
               onclick="sendReply(this)">Enviar</button>
           </div>
+
           <div class="replies">
             <p class="reply"><strong>KarminPeredo:</strong> ¡También me gustó!</p>
             <p class="reply"><strong>NoSoyDavid:</strong> La voy a probar.</p>
@@ -196,55 +215,71 @@
       </article>
 
       <article class="comment">
-        <div class="avatar">K</div>
+        <img class="avatar" src="images/Ellipse 3.png" alt="Foto de perfil de KarminPeredo">
+
         <div class="comment-content">
           <p class="username">KarminPeredo</p>
+
           <p class="comment-text">
             Una opción buenísima para preparar algo rico en casa.
           </p>
+
+          <img class="comment-photo" src="images/Rectangle 32-1.png" alt="Fotografía de una preparación cremosa">
+
           <div class="comment-actions">
             <button class="action-button like-button"
               onclick="toggleLike(this)">
               ♡ <span class="like-count">8</span> Me gusta
             </button>
+
             <button class="action-button"
               onclick="toggleReply(this)">
               Responder (<span class="reply-count">0</span>)
             </button>
           </div>
+
           <div class="reply-form">
             <input class="reply-input" type="text"
               placeholder="Escribe una respuesta...">
+
             <button class="send-button"
               onclick="sendReply(this)">Enviar</button>
           </div>
+
           <div class="replies"></div>
         </div>
       </article>
 
       <article class="comment">
-        <div class="avatar">D</div>
+        <img class="avatar" src="images/Ellipse 4.png" alt="Foto de perfil de NoSoyDavid">
+
         <div class="comment-content">
           <p class="username">NoSoyDavid</p>
+
           <p class="comment-text">
             Me gustó mucho la explicación. ¡Gracias por compartirla!
           </p>
+
           <div class="comment-actions">
             <button class="action-button like-button"
               onclick="toggleLike(this)">
               ♡ <span class="like-count">5</span> Me gusta
             </button>
+
             <button class="action-button"
               onclick="toggleReply(this)">
               Responder (<span class="reply-count">1</span>)
             </button>
           </div>
+
           <div class="reply-form">
             <input class="reply-input" type="text"
               placeholder="Escribe una respuesta...">
+
             <button class="send-button"
               onclick="sendReply(this)">Enviar</button>
           </div>
+
           <div class="replies">
             <p class="reply"><strong>NarianOjeda14:</strong> ¡Sí, está buenísima!</p>
           </div>
@@ -262,11 +297,14 @@
       if (button.classList.contains("liked")) {
         likes--;
         button.classList.remove("liked");
+
         button.innerHTML = '♡ <span class="like-count">' +
           likes + '</span> Me gusta';
+
       } else {
         likes++;
         button.classList.add("liked");
+
         button.innerHTML = '♥ <span class="like-count">' +
           likes + '</span> Me gusta';
       }
@@ -275,6 +313,7 @@
     function toggleReply(button) {
       const comment = button.closest(".comment-content");
       const form = comment.querySelector(".reply-form");
+
       form.classList.toggle("active");
 
       if (form.classList.contains("active")) {
@@ -305,6 +344,7 @@
       replies.appendChild(newReply);
 
       replyCount.textContent = Number(replyCount.textContent) + 1;
+
       input.value = "";
       comment.querySelector(".reply-form").classList.remove("active");
     }
