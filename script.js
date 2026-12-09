@@ -4,8 +4,6 @@
    1. DATOS DE LOS ESTABLECIMIENTOS
 ======================================== */
 
-// Datos ilustrativos de ejemplo.
-
 const places = [
   {
     id: "feria-1",
@@ -58,9 +56,15 @@ const info = document.getElementById("map-info");
 const cards = document.getElementById("transport-cards");
 const empty = document.getElementById("empty");
 
+const transportTitle = document.getElementById("transport-title");
+
 const breadcrumbBusiness = document.getElementById("breadcrumb-business");
 
 const breadcrumbSeparator = document.getElementById("breadcrumb-separator");
+
+const breadcrumbMap = document.getElementById("breadcrumb-map");
+
+const mapSection = document.getElementById("mapa");
 
 const svgNS = "http://www.w3.org/2000/svg";
 
@@ -116,6 +120,7 @@ for (const place of places) {
 
 /* ========================================
    4. R47 - BREADCRUMBS DEL NEGOCIO
+   PRIMER CRITERIO DE ACEPTACIÓN
 ======================================== */
 
 function updateBreadcrumb(place) {
@@ -125,12 +130,16 @@ function updateBreadcrumb(place) {
     breadcrumbBusiness.hidden = false;
 
     breadcrumbSeparator.hidden = false;
+
+    breadcrumbMap.removeAttribute("aria-current");
   } else {
     breadcrumbBusiness.textContent = "";
 
     breadcrumbBusiness.hidden = true;
 
     breadcrumbSeparator.hidden = true;
+
+    breadcrumbMap.setAttribute("aria-current", "location");
   }
 }
 
@@ -145,17 +154,17 @@ function selectPlace(id) {
 
   activeId = place ? place.id : null;
 
-  // Actualizar la ruta de navegación.
+  // Actualizar breadcrumbs.
 
   updateBreadcrumb(place);
 
-  // Actualizar los marcadores seleccionados.
+  // Actualizar marcadores.
 
   for (const marker of markerLayer.children) {
     marker.setAttribute("aria-pressed", String(marker.dataset.id === activeId));
   }
 
-  // Mostrar u ocultar la información.
+  // Mostrar u ocultar información.
 
   route.style.display = place ? "" : "none";
 
@@ -163,9 +172,11 @@ function selectPlace(id) {
 
   cards.hidden = !place;
 
-  empty.hidden = Boolean(place);
+  transportTitle.hidden = !place;
 
-  // Actualizar los datos del negocio.
+  empty.hidden = visiblePlaces.length !== 0;
+
+  // Actualizar datos del establecimiento.
 
   if (place) {
     route.setAttribute("d", place.route);
@@ -236,7 +247,7 @@ function applyFilters() {
     marker.setAttribute("aria-hidden", String(!show));
   }
 
-  // Mantener el establecimiento seleccionado.
+  // Mantener la selección cuando sea posible.
 
   const keepSelection = visiblePlaces.some(function (place) {
     return place.id === activeId;
@@ -245,7 +256,7 @@ function applyFilters() {
   if (keepSelection) {
     selectPlace(activeId);
   } else {
-    selectPlace(visiblePlaces[0]?.id);
+    selectPlace(null);
   }
 
   // Actualizar mensaje informativo.
@@ -292,7 +303,50 @@ document.getElementById("reset").addEventListener("click", function () {
 });
 
 /* ========================================
-   11. R47 - NEGOCIO INICIAL
+   11. R47 - REGRESAR AL MAPA
+   SEGUNDO CRITERIO DE ACEPTACIÓN
+======================================== */
+
+function returnToMap(event) {
+  event.preventDefault();
+
+  // Quitar la selección del negocio.
+
+  selectPlace(null);
+
+  // Actualizar el mensaje.
+
+  status.textContent = `Vista general del mapa. ${visiblePlaces.length} establecimientos visibles.`;
+
+  // Regresar a la sección del mapa.
+
+  mapSection.focus({
+    preventScroll: true,
+  });
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  mapSection.scrollIntoView({
+    behavior: reduceMotion ? "auto" : "smooth",
+
+    block: "start",
+  });
+}
+
+// Activar la opción Mapa del breadcrumb.
+
+breadcrumbMap.addEventListener("click", returnToMap);
+
+// Activar también MAPA del menú principal.
+
+document
+  .querySelector('.nav a[href="#mapa"]')
+  .addEventListener("click", returnToMap);
+
+/* ========================================
+   12. NEGOCIO INICIAL
 ======================================== */
 
 // Mostrar Granjas Ramirez al cargar la página.

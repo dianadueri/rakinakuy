@@ -84,7 +84,9 @@
       <nav class="nav" aria-label="Navegación principal">
         <span>INICIO</span>
         <span>COMPRA</span>
-        <a href="#mapa" aria-current="page">MAPA</a>
+
+        <a href="#mapa" aria-current="page"> MAPA </a>
+
         <span>RECETAS</span>
       </nav>
 
@@ -114,8 +116,10 @@
 
     <nav class="business-breadcrumb" aria-label="Ruta de navegación">
       <ol>
+        <!-- R47: REGRESAR AL MAPA -->
+
         <li>
-          <a href="#mapa">Mapa</a>
+          <a href="#mapa" id="breadcrumb-map"> Mapa </a>
         </li>
 
         <li id="breadcrumb-separator" aria-hidden="true" hidden>&gt;</li>
@@ -243,6 +247,7 @@
       <section
         class="map"
         id="mapa"
+        tabindex="-1"
         aria-label="Mapa ilustrativo de establecimientos"
       >
         <svg
@@ -306,7 +311,7 @@
         <!-- TRANSPORTE -->
 
         <div class="transport">
-          <h2>Transporte al lugar</h2>
+          <h2 id="transport-title">Transporte al lugar</h2>
 
           <div class="transport-cards" id="transport-cards">
             <div class="transport-card">212 E-O</div>
