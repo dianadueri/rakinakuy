@@ -529,16 +529,27 @@
         }
 
         .establishment-info {
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             gap: 16px;
+            text-align: left;
         }
 
         .establishment-info h2 {
             margin: 0;
             font-size: clamp(25px, 3vw, 36px);
             color: #2F5D3A;
+        }
+
+        .establishment-subtitle {
+            width: 100%;
+            margin: 4px 0 0;
+            font-size: clamp(19px, 2.4vw, 23px);
+            font-weight: bold;
+            color: #527A54;
+            text-align: left;
         }
 
         .establishment-info p {
@@ -548,10 +559,31 @@
             line-height: 1.7;
         }
 
+        .establishment-offer-list {
+            width: 100%;
+            margin: 0;
+            padding-left: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .establishment-offer-list li::marker {
+            color: #2F5D3A;
+        }
+
+        .establishment-offer-list strong {
+            color: #2F5D3A;
+        }
+
         .establishment-detail {
             display: flex;
             flex-direction: column;
             gap: 8px;
+            margin-top: 4px;
             color: #2F5D3A;
             font-size: 14px;
         }
@@ -1080,6 +1112,15 @@
                 padding: 18px;
             }
 
+            .establishment-info p,
+            .establishment-offer-list {
+                font-size: 14px;
+            }
+
+            .establishment-offer-list {
+                padding-left: 18px;
+            }
+
             .establishment-image {
                 max-height: 280px;
             }
@@ -1348,9 +1389,18 @@
                 <div class="establishment-info">
 
                     <p>
-                        Granja Ramírez ofrece productos naturales y frescos para
-                        quienes buscan alimentos de calidad.
+                        Granja Ramírez es un emprendimiento agrícola familiar dedicado al cultivo sostenible y la comercialización directa de alimentos frescos. Su actividad comercial se centra en abastecer a hogares y comercios locales con cosechas de temporada seleccionadas del campo, garantizando frescura, trazabilidad y precios justos sin intermediarios.
                     </p>
+
+                    <h3 class="establishment-subtitle">Ofrece</h3>
+
+                    <ul class="establishment-offer-list">
+                        <li><strong>Frutas frescas de temporada:</strong> manzana, banana, naranja, limón, fresa, uva, piña, mango, sandía, papaya, durazno y pera.</li>
+                        <li><strong>Verduras y hortalizas naturales:</strong> cosechadas diariamente sin conservantes ni procesos industriales.</li>
+                        <li><strong>Hierbas aromáticas y productos de huerta:</strong> insumos frescos listos para preparaciones caseras y saludables.</li>
+                        <li><strong>Venta directa al por menor y por mayor:</strong> atención personalizada para familias, tiendas de barrio y emprendimientos gastronómicos.</li>
+                        <li><strong>Armado de canastas saludables:</strong> selección variada de productos naturales según disponibilidad de cosecha.</li>
+                    </ul>
 
                     <div class="establishment-detail">
                         <span><strong>Tipo de establecimiento:</strong> Granja</span>
