@@ -1,294 +1,306 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caja de Comentarios — Rakinakuy</title>
-  <style>
-    :root {
-      --cream: #f3e9cd;
-      --card-bg: #ffffff;
-      --green-border: #386944;
-      --green-btn: #1a562c;
-      --green-btn-hover: #123e1f;
-      --text-dark: #1f2d24;
-      --placeholder-color: #2b2b2b;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caja de Comentarios — Rakinakuy</title>
+    <style>
+      :root {
+        --cream: #f3e9cd;
+        --card-bg: #ffffff;
+        --green-border: #386944;
+        --green-btn: #1a562c;
+        --green-btn-hover: #123e1f;
+        --text-dark: #1f2d24;
+        --placeholder-color: #2b2b2b;
+      }
 
-    * {
-      box-sizing: border-box;
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: clamp(20px, 5vw, 48px) 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background-color: var(--cream);
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text-dark);
-    }
-
-    /* Contenedor blanco principal */
-    .comments-wrapper {
-      width: min(100%, 960px);
-      background-color: var(--card-bg);
-      border-radius: 20px;
-      padding: clamp(20px, 3vw, 28px) clamp(20px, 3.5vw, 34px);
-      box-shadow: 0 6px 18px rgba(20, 85, 47, 0.06);
-    }
-
-    /* Fila del formulario: textarea a la izquierda + botones a la derecha */
-    .comment-form {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      width: 100%;
-    }
-
-    .comment-input {
-      flex: 1;
-      min-height: 145px;
-      padding: 16px 20px;
-      border: 2px solid var(--green-border);
-      border-radius: 18px;
-      background-color: #ffffff;
-      color: var(--text-dark);
-      font-family: inherit;
-      font-size: 1.05rem;
-      line-height: 1.45;
-      resize: vertical;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .comment-input::placeholder {
-      color: var(--placeholder-color);
-      opacity: 1;
-    }
-
-    .comment-input:focus {
-      border-color: var(--green-btn);
-      box-shadow: 0 0 0 3px rgba(26, 86, 44, 0.15);
-    }
-
-    /* Columna derecha de botones apilados */
-    .comment-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .action-btn {
-      width: 138px;
-      height: 44px;
-      border: none;
-      border-radius: 9px;
-      background-color: var(--green-btn);
-      color: #ffffff;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease, transform 0.12s ease;
-    }
-
-    .action-btn:hover {
-      background-color: var(--green-btn-hover);
-      transform: translateY(-1px);
-    }
-
-    .action-btn:active {
-      transform: scale(0.97);
-    }
-
-    .action-btn svg {
-      width: 22px;
-      height: 22px;
-      stroke: #ffffff;
-      fill: none;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* Mensaje de estado y lista de comentarios enviados */
-    .comment-feedback {
-      margin: 10px 4px 0;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--green-btn);
-      min-height: 1.2em;
-    }
-
-    .comment-feedback.error {
-      color: #b42318;
-    }
-
-    .comments-list {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .comment-item {
-      background-color: #faf7ef;
-      border: 1.5px solid #d5e0d2;
-      border-radius: 14px;
-      padding: 12px 16px;
-    }
-
-    .comment-item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 0.82rem;
-      color: var(--green-border);
-      font-weight: 700;
-    }
-
-    .comment-item-text {
-      margin: 0;
-      font-size: 0.98rem;
-      line-height: 1.4;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    @media (max-width: 600px) {
-      .comment-form {
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: clamp(20px, 5vw, 48px) 16px;
+        display: flex;
         flex-direction: column;
+        align-items: center;
+        background-color: var(--cream);
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text-dark);
+      }
+
+      /* Contenedor blanco principal */
+      .comments-wrapper {
+        width: min(100%, 960px);
+        background-color: var(--card-bg);
+        border-radius: 20px;
+        padding: clamp(20px, 3vw, 28px) clamp(20px, 3.5vw, 34px);
+        box-shadow: 0 6px 18px rgba(20, 85, 47, 0.06);
+      }
+
+      /* Fila del formulario: textarea a la izquierda + botones a la derecha */
+      .comment-form {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
       }
 
       .comment-input {
-        width: 100%;
-        min-height: 120px;
+        flex: 1;
+        min-height: 145px;
+        padding: 16px 20px;
+        border: 2px solid var(--green-border);
+        border-radius: 18px;
+        background-color: #ffffff;
+        color: var(--text-dark);
+        font-family: inherit;
+        font-size: 1.05rem;
+        line-height: 1.45;
+        resize: vertical;
+        outline: none;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
       }
 
+      .comment-input::placeholder {
+        color: var(--placeholder-color);
+        opacity: 1;
+      }
+
+      .comment-input:focus {
+        border-color: var(--green-btn);
+        box-shadow: 0 0 0 3px rgba(26, 86, 44, 0.15);
+      }
+
+      /* Columna derecha de botones apilados */
       .comment-actions {
-        width: 100%;
-        flex-direction: row;
-        justify-content: flex-end;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex-shrink: 0;
       }
 
       .action-btn {
-        width: 110px;
+        width: 138px;
+        height: 44px;
+        border: none;
+        border-radius: 9px;
+        background-color: var(--green-btn);
+        color: #ffffff;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background-color 0.2s ease,
+          transform 0.12s ease;
       }
-    }
-  </style>
-</head>
-<body>
 
-  <section class="comments-wrapper" aria-label="Sección de comentarios">
-    <form class="comment-form" id="commentForm" novalidate>
-      <textarea
-        class="comment-input"
-        id="commentInput"
-        name="comment"
-        placeholder="Ingresar comentario"
-        aria-label="Ingresar comentario"
-        required
-      ></textarea>
+      .action-btn:hover {
+        background-color: var(--green-btn-hover);
+        transform: translateY(-1px);
+      }
 
-      <div class="comment-actions">
-        <!-- Botón superior: Enviar comentario -->
-        <button
-          type="submit"
-          class="action-btn"
-          id="sendCommentBtn"
-          aria-label="Enviar comentario"
-          title="Enviar comentario"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 4l16 8-16 8 4-8-4-8z"></path>
-            <path d="M8 12h12"></path>
-          </svg>
-        </button>
+      .action-btn:active {
+        transform: scale(0.97);
+      }
 
-        <!-- Botón inferior: Adjuntar (decorativo/listo para ampliar) -->
-        <button
-          type="button"
-          class="action-btn"
-          id="attachBtn"
-          aria-label="Adjuntar archivo"
-          title="Adjuntar archivo"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21.44 11.05l-8.49 8.49a5.5 5.5 0 0 1-7.78-7.78l8.49-8.49a3.5 3.5 0 0 1 4.95 4.95l-8.49 8.49a1.5 1.5 0 0 1-2.12-2.12l7.78-7.78"></path>
-          </svg>
-        </button>
-      </div>
-    </form>
+      .action-btn svg {
+        width: 22px;
+        height: 22px;
+        stroke: #ffffff;
+        fill: none;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
 
-    <p class="comment-feedback" id="commentFeedback" role="status" aria-live="polite"></p>
+      /* Mensaje de estado y lista de comentarios enviados */
+      .comment-feedback {
+        margin: 10px 4px 0;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--green-btn);
+        min-height: 1.2em;
+      }
 
-    <div class="comments-list" id="commentsList"></div>
-  </section>
+      .comment-feedback.error {
+        color: #b42318;
+      }
 
-  <script>
-    const commentForm = document.getElementById("commentForm");
-    const commentInput = document.getElementById("commentInput");
-    const commentFeedback = document.getElementById("commentFeedback");
-    const commentsList = document.getElementById("commentsList");
-    const attachBtn = document.getElementById("attachBtn");
+      .comments-list {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
 
-    function renderComment(text) {
-      const now = new Date();
-      const timeText = now.toLocaleTimeString("es-BO", {
-        hour: "2-digit",
-        minute: "2-digit"
+      .comment-item {
+        background-color: #faf7ef;
+        border: 1.5px solid #d5e0d2;
+        border-radius: 14px;
+        padding: 12px 16px;
+      }
+
+      .comment-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 0.82rem;
+        color: var(--green-border);
+        font-weight: 700;
+      }
+
+      .comment-item-text {
+        margin: 0;
+        font-size: 0.98rem;
+        line-height: 1.4;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      @media (max-width: 600px) {
+        .comment-form {
+          flex-direction: column;
+        }
+
+        .comment-input {
+          width: 100%;
+          min-height: 120px;
+        }
+
+        .comment-actions {
+          width: 100%;
+          flex-direction: row;
+          justify-content: flex-end;
+        }
+
+        .action-btn {
+          width: 110px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="comments-wrapper" aria-label="Sección de comentarios">
+      <form class="comment-form" id="commentForm" novalidate>
+        <textarea
+          class="comment-input"
+          id="commentInput"
+          name="comment"
+          placeholder="Ingresar comentario"
+          aria-label="Ingresar comentario"
+          required
+        ></textarea>
+
+        <div class="comment-actions">
+          <!-- Botón superior: Enviar comentario -->
+          <button
+            type="submit"
+            class="action-btn"
+            id="sendCommentBtn"
+            aria-label="Enviar comentario"
+            title="Enviar comentario"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4l16 8-16 8 4-8-4-8z"></path>
+              <path d="M8 12h12"></path>
+            </svg>
+          </button>
+
+          <!-- Botón inferior: Adjuntar (decorativo/listo para ampliar) -->
+          <button
+            type="button"
+            class="action-btn"
+            id="attachBtn"
+            aria-label="Adjuntar archivo"
+            title="Adjuntar archivo"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21.44 11.05l-8.49 8.49a5.5 5.5 0 0 1-7.78-7.78l8.49-8.49a3.5 3.5 0 0 1 4.95 4.95l-8.49 8.49a1.5 1.5 0 0 1-2.12-2.12l7.78-7.78"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <p
+        class="comment-feedback"
+        id="commentFeedback"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <div class="comments-list" id="commentsList"></div>
+    </section>
+
+    <script>
+      const commentForm = document.getElementById("commentForm");
+      const commentInput = document.getElementById("commentInput");
+      const commentFeedback = document.getElementById("commentFeedback");
+      const commentsList = document.getElementById("commentsList");
+      const attachBtn = document.getElementById("attachBtn");
+
+      function renderComment(text) {
+        const now = new Date();
+        const timeText = now.toLocaleTimeString("es-BO", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+        const article = document.createElement("article");
+        article.className = "comment-item";
+
+        const header = document.createElement("div");
+        header.className = "comment-item-header";
+        header.innerHTML = `<span>Usuario</span><span>${timeText}</span>`;
+
+        const paragraph = document.createElement("p");
+        paragraph.className = "comment-item-text";
+        paragraph.textContent = text;
+
+        article.append(header, paragraph);
+        commentsList.prepend(article);
+      }
+
+      commentForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const text = commentInput.value.trim();
+
+        if (!text) {
+          commentFeedback.textContent =
+            "Escribe un comentario antes de enviarlo.";
+          commentFeedback.classList.add("error");
+          commentInput.focus();
+          return;
+        }
+
+        renderComment(text);
+        commentInput.value = "";
+        commentFeedback.classList.remove("error");
+        commentFeedback.textContent = "Comentario enviado correctamente.";
+        commentInput.focus();
       });
 
-      const article = document.createElement("article");
-      article.className = "comment-item";
+      commentInput.addEventListener("input", () => {
+        if (commentFeedback.textContent) {
+          commentFeedback.textContent = "";
+          commentFeedback.classList.remove("error");
+        }
+      });
 
-      const header = document.createElement("div");
-      header.className = "comment-item-header";
-      header.innerHTML = `<span>Usuario</span><span>${timeText}</span>`;
-
-      const paragraph = document.createElement("p");
-      paragraph.className = "comment-item-text";
-      paragraph.textContent = text;
-
-      article.append(header, paragraph);
-      commentsList.prepend(article);
-    }
-
-    commentForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const text = commentInput.value.trim();
-
-      if (!text) {
-        commentFeedback.textContent = "Escribe un comentario antes de enviarlo.";
-        commentFeedback.classList.add("error");
-        commentInput.focus();
-        return;
-      }
-
-      renderComment(text);
-      commentInput.value = "";
-      commentFeedback.classList.remove("error");
-      commentFeedback.textContent = "Comentario enviado correctamente.";
-      commentInput.focus();
-    });
-
-    commentInput.addEventListener("input", () => {
-      if (commentFeedback.textContent) {
-        commentFeedback.textContent = "";
+      attachBtn.addEventListener("click", () => {
         commentFeedback.classList.remove("error");
-      }
-    });
-
-    attachBtn.addEventListener("click", () => {
-      commentFeedback.classList.remove("error");
-      commentFeedback.textContent = "Función de adjuntar lista para configurarse.";
-    });
-  </script>
-</body>
+        commentFeedback.textContent =
+          "Función de adjuntar lista para configurarse.";
+      });
+    </script>
+  </body>
 </html>
