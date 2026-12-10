@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comentarios - Rakinakuy</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 35px 20px;
+      background: #f3ead0;
+      font-family: Arial, sans-serif;
+      color: #263d29;
+    }
+
+    .comments-container {
+      max-width: 850px;
+      margin: auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 18px;
+    }
+
+    h1 {
+      margin: 0 0 25px;
+      color: #2a5230;
+      font-size: 28px;
+    }
+
+    /* ===== Formulario nuevo comentario ===== */
+    .new-comment {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      padding-top: 25px;
+    }
+
+    .new-comment-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .new-comment-text {
+      display: block;
+      width: 100%;
+      height: 130px;
+      padding: 14px 16px;
+      border: 3px solid #52704e;
+      border-radius: 16px;
+      background: #fff;
+      color: #263d29;
+      font-family: inherit;
+      font-size: 16px;
+      resize: none;
+      outline: none;
+    }
+
+    .new-comment-text::placeholder {
+      color: #263d29;
+      opacity: 1;
+    }
+
+    .new-comment-text:focus {
+      border-color: #2a5230;
+    }
+
+    .new-comment-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 110px;
+      min-width: 110px;
+    }
+
+    .icon-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 10px;
+      background: #2a5230;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .icon-button:hover {
+      background: #3b6b42;
+    }
+
+    .icon-button svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .attach-preview {
+      display: none;
+      position: relative;
+      width: fit-content;
+      margin-top: 12px;
+    }
+
+    .attach-preview.active {
+      display: block;
+    }
+
+    .attach-preview img {
+      display: block;
+      max-width: 160px;
+      max-height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .remove-attach {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: #d65b5b;
+      color: #fff;
+      font-size: 14px;
+      line-height: 24px;
+      cursor: pointer;
+    }
+
+    /* ===== Comentarios ===== */
+    .comment {
+      display: flex;
+      gap: 15px;
+      padding: 22px 0;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .comment-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .username {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .comment-text {
+      margin: 0 0 14px;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+      word-wrap: break-word;
+    }
+
+    .comment-photo {
+      display: block;
+      width: 100%;
+      max-width: 467px;
+      max-height: 260px;
+      margin: 0 0 14px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .comment-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .action-button {
+      padding: 0;
+      border: none;
+      background: none;
+      color: #52704e;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .action-button:hover {
+      color: #8cae25;
+    }
+
+    .like-button.liked {
+      color: #d65b5b;
+    }
+
+    .reply-form {
+      display: none;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .reply-form.active {
+      display: flex;
+    }
+
+    .reply-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid #d9dfd3;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .send-button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #2a5230;
+      color: white;
+      cursor: pointer;
+    }
+
+    .replies {
+      margin-top: 15px;
+      padding-left: 15px;
+      border-left: 2px solid #b7d63f;
+    }
+
+    .replies:empty {
+      display: none;
+    }
+
+    .reply {
+      margin: 10px 0;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 15px 10px;
+      }
+
+      .comments-container {
+        padding: 20px 15px;
+      }
+
+      .comment {
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+      }
+
+      .comment-photo {
+        max-width: 100%;
+      }
+
+      .new-comment {
+        gap: 10px;
+      }
+
+      .new-comment-buttons {
+        width: 70px;
+        min-width: 70px;
+      }
+
+      .new-comment-text {
+        height: 120px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="comments-container">
+    <h1>Comentarios</h1>
+
+    <section id="comments-list">
+
+      <article class="comment">
+        <img class="avatar" src="images/Ellipse 5.png" alt="Foto de perfil de NarianOjeda14">
+
+        <div class="comment-content">
+          <p class="username">NarianOjeda14</p>
+
+          <p class="comment-text">
+            ¡Me encantó esta receta! Es fácil de preparar y queda deliciosa.
+          </p>
+
+          <img class="comment-photo" src="images/Rectangle 32.png" alt="Fotografía de una ensalada con tomate">
+
+          <div class="comment-actions">
+            <button class="action-button like-button"
+              onclick="toggleLike(this)">
+              ♡ <span class="like-count">12</span> Me gusta
+            </button>
+
+            <button class="action-button"
+              onclick="toggleReply(this)">
+              Responder (<span class="reply-count">2</span>)
+            </button>
+          </div>
+
+          <div class="reply-form">
+            <input class="reply-input" type="text"
+              placeholder="Escribe una respuesta...">
+
+            <button class="send-button"
+              onclick="sendReply(this)">Enviar</button>
+          </div>
+
+          <div class="replies">
+            <p class="reply"><strong>KarminPeredo:</strong> ¡También me gustó!</p>
+            <p class="reply"><strong>NoSoyDavid:</strong> La voy a probar.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="comment">
+        <img class="avatar" src="images/Ellipse 3.png" alt="Foto de perfil de KarminPeredo">
+
+        <div class="comment-content">
+          <p class="username">KarminPeredo</p>
+
+          <p class="comment-text">
+            Una opción buenísima para preparar algo rico en casa.
+          </p>
+
+          <img class="comment-photo" src="images/Rectangle 32-1.png" alt="Fotografía de una preparación cremosa">
+
+          <div class="comment-actions">
+            <button class="action-button like-button"
+              onclick="toggleLike(this)">
+              ♡ <span class="like-count">8</span> Me gusta
+            </button>
+
+            <button class="action-button"
+              onclick="toggleReply(this)">
+              Responder (<span class="reply-count">0</span>)
+            </button>
+          </div>
+
+          <div class="reply-form">
+            <input class="reply-input" type="text"
+              placeholder="Escribe una respuesta...">
+
+            <button class="send-button"
+              onclick="sendReply(this)">Enviar</button>
+          </div>
+
+          <div class="replies"></div>
+        </div>
+      </article>
+
+      <article class="comment">
+        <img class="avatar" src="images/Ellipse 4.png" alt="Foto de perfil de NoSoyDavid">
+
+        <div class="comment-content">
+          <p class="username">NoSoyDavid</p>
+
+          <p class="comment-text">
+            Me gustó mucho la explicación. ¡Gracias por compartirla!
+          </p>
+
+          <div class="comment-actions">
+            <button class="action-button like-button"
+              onclick="toggleLike(this)">
+              ♡ <span class="like-count">5</span> Me gusta
+            </button>
+
+            <button class="action-button"
+              onclick="toggleReply(this)">
+              Responder (<span class="reply-count">1</span>)
+            </button>
+          </div>
+
+          <div class="reply-form">
+            <input class="reply-input" type="text"
+              placeholder="Escribe una respuesta...">
+
+            <button class="send-button"
+              onclick="sendReply(this)">Enviar</button>
+          </div>
+
+          <div class="replies">
+            <p class="reply"><strong>NarianOjeda14:</strong> ¡Sí, está buenísima!</p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- NUEVO COMENTARIO -->
+    <div class="new-comment">
+      <div class="new-comment-input">
+        <textarea id="new-comment-text" class="new-comment-text"
+          placeholder="Ingresar comentario"></textarea>
+
+        <div id="attach-preview" class="attach-preview">
+          <img id="attach-preview-img" src="" alt="Imagen adjunta">
+          <button type="button" class="remove-attach"
+            onclick="removeAttachment()" aria-label="Quitar imagen">×</button>
+        </div>
+      </div>
+
+      <div class="new-comment-buttons">
+        <!-- Enviar -->
+        <button type="button" class="icon-button" onclick="addComment()"
+          aria-label="Enviar comentario" title="Enviar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4l18 8-18 8 3-8-3-8z"></path>
+            <path d="M6 12h8"></path>
+          </svg>
+        </button>
+
+        <!-- Adjuntar -->
+        <button type="button" class="icon-button"
+          onclick="document.getElementById('attach-input').click()"
+          aria-label="Adjuntar imagen" title="Adjuntar imagen">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 7v9a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v9.5a1 1 0 0 1-2 0V7"></path>
+          </svg>
+        </button>
+
+        <input type="file" id="attach-input" accept="image/*" hidden>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ===== Likes ===== */
+    function toggleLike(button) {
+      const count = button.querySelector(".like-count");
+      let likes = Number(count.textContent);
+
+      if (button.classList.contains("liked")) {
+        likes--;
+        button.classList.remove("liked");
+
+        button.innerHTML = '♡ <span class="like-count">' +
+          likes + '</span> Me gusta';
+
+      } else {
+        likes++;
+        button.classList.add("liked");
+
+        button.innerHTML = '♥ <span class="like-count">' +
+          likes + '</span> Me gusta';
+      }
+    }
+
+    /* ===== Respuestas ===== */
+    function toggleReply(button) {
+      const comment = button.closest(".comment-content");
+      const form = comment.querySelector(".reply-form");
+
+      form.classList.toggle("active");
+
+      if (form.classList.contains("active")) {
+        form.querySelector("input").focus();
+      }
+    }
+
+    function sendReply(button) {
+      const comment = button.closest(".comment-content");
+      const input = comment.querySelector(".reply-input");
+      const replies = comment.querySelector(".replies");
+      const replyCount = comment.querySelector(".reply-count");
+      const message = input.value.trim();
+
+      if (message === "") {
+        alert("Escribe una respuesta antes de enviar.");
+        return;
+      }
+
+      const newReply = document.createElement("p");
+      newReply.className = "reply";
+
+      const username = document.createElement("strong");
+      username.textContent = "Tú: ";
+
+      newReply.appendChild(username);
+      newReply.appendChild(document.createTextNode(message));
+      replies.appendChild(newReply);
+
+      replyCount.textContent = Number(replyCount.textContent) + 1;
+
+      input.value = "";
+      comment.querySelector(".reply-form").classList.remove("active");
+    }
+
+    /* ===== Nuevo comentario ===== */
+    const attachInput = document.getElementById("attach-input");
+    const attachPreview = document.getElementById("attach-preview");
+    const attachPreviewImg = document.getElementById("attach-preview-img");
+    const newCommentText = document.getElementById("new-comment-text");
+    let attachedImageURL = null;
+
+    // Avatar por defecto para los comentarios nuevos
+    const defaultAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' +
+      '<rect width="48" height="48" fill="#b7d63f"/>' +
+      '<circle cx="24" cy="19" r="8" fill="#2a5230"/>' +
+      '<path d="M8 44c0-10 7-15 16-15s16 5 16 15z" fill="#2a5230"/></svg>'
+    );
+
+    attachInput.addEventListener("change", function () {
+      const file = attachInput.files[0];
+      if (!file) return;
+
+      if (attachedImageURL) URL.revokeObjectURL(attachedImageURL);
+      attachedImageURL = URL.createObjectURL(file);
+
+      attachPreviewImg.src = attachedImageURL;
+      attachPreview.classList.add("active");
+    });
+
+    function removeAttachment() {
+      if (attachedImageURL) URL.revokeObjectURL(attachedImageURL);
+      attachedImageURL = null;
+      attachInput.value = "";
+      attachPreviewImg.src = "";
+      attachPreview.classList.remove("active");
+    }
+
+    function addComment() {
+      const message = newCommentText.value.trim();
+
+      if (message === "" && !attachedImageURL) {
+        alert("Escribe un comentario o adjunta una imagen antes de enviar.");
+        return;
+      }
+
+      const article = document.createElement("article");
+      article.className = "comment";
+
+      article.innerHTML =
+        '<img class="avatar" alt="Tu foto de perfil">' +
+        '<div class="comment-content">' +
+          '<p class="username">Tú</p>' +
+          '<p class="comment-text"></p>' +
+          '<div class="comment-actions">' +
+            '<button class="action-button like-button" onclick="toggleLike(this)">' +
+              '♡ <span class="like-count">0</span> Me gusta' +
+            '</button>' +
+            '<button class="action-button" onclick="toggleReply(this)">' +
+              'Responder (<span class="reply-count">0</span>)' +
+            '</button>' +
+          '</div>' +
+          '<div class="reply-form">' +
+            '<input class="reply-input" type="text" placeholder="Escribe una respuesta...">' +
+            '<button class="send-button" onclick="sendReply(this)">Enviar</button>' +
+          '</div>' +
+          '<div class="replies"></div>' +
+        '</div>';
+
+      article.querySelector(".avatar").src = defaultAvatar;
+
+      const textEl = article.querySelector(".comment-text");
+      if (message) {
+        textEl.textContent = message; // textContent evita inyección de HTML
+      } else {
+        textEl.remove();
+      }
+
+      if (attachedImageURL) {
+        const photo = document.createElement("img");
+        photo.className = "comment-photo";
+        photo.alt = "Imagen adjunta al comentario";
+        photo.src = attachedImageURL;
+        article.querySelector(".comment-content")
+          .insertBefore(photo, article.querySelector(".comment-actions"));
+      }
+
+      // Nuevo comentario al final de la lista (justo arriba del cuadro)
+      document.getElementById("comments-list").appendChild(article);
+
+      // Limpiar formulario (sin revocar la URL, la imagen sigue en uso)
+      newCommentText.value = "";
+      attachedImageURL = null;
+      attachInput.value = "";
+      attachPreviewImg.src = "";
+      attachPreview.classList.remove("active");
+    }
+
+    // Enviar con Ctrl + Enter
+    newCommentText.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        addComment();
+      }
+    });
+  </script>
+
+</body>
+</html>
