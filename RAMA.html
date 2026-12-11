@@ -253,6 +253,49 @@
       line-height: 1.5;
     }
 
+    /* ===== Recetas de temporada ===== */
+    .recetas {
+      max-width: 500px;
+      margin: 40px auto 0;
+      text-align: center;
+    }
+
+    .recetas__titulo {
+      margin: 0 0 20px;
+      color: #264d2c;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .recetas__tarjeta {
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .recetas__tarjeta img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .recetas__boton {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 14px 50px;
+      border-radius: 10px;
+      background: #264d2c;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .recetas__boton:hover {
+      background: #1b3a20;
+    }
+
     @media (max-width: 550px) {
       body {
         padding: 15px 10px;
@@ -449,6 +492,21 @@
       </div>
     </div>
   </main>
+
+  <!-- RECETAS DE TEMPORADA -->
+  <section class="recetas">
+    <h2 class="recetas__titulo">Recetas<br>de Temporada</h2>
+
+    <a href="#" class="recetas__tarjeta">
+      <img src="images/manzana.png" alt="Ensalada de frutas de temporada">
+    </a>
+
+    <a href="#" class="recetas__tarjeta">
+      <img src="images/sandia.png" alt="Smoothie de sandía y menta">
+    </a>
+
+    <a href="#" class="recetas__boton">Ver más Recetas</a>
+  </section>
 
   <script>
     /* ===== Likes ===== */
