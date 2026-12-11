@@ -1,306 +1,571 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Caja de Comentarios — Rakinakuy</title>
-    <style>
-      :root {
-        --cream: #f3e9cd;
-        --card-bg: #ffffff;
-        --green-border: #386944;
-        --green-btn: #1a562c;
-        --green-btn-hover: #123e1f;
-        --text-dark: #1f2d24;
-        --placeholder-color: #2b2b2b;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caja de Comentarios — Rakinakuy</title>
+  <style>
+    :root {
+      --cream: #f3e9cd;
+      --card-bg: #ffffff;
+      --green-border: #386944;
+      --green-btn: #1a562c;
+      --green-btn-hover: #123e1f;
+      --text-dark: #1f2d24;
+      --placeholder-color: #2b2b2b;
+      --error-red: #b42318;
+    }
 
-      * {
-        box-sizing: border-box;
-      }
+    * {
+      box-sizing: border-box;
+    }
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        padding: clamp(20px, 5vw, 48px) 16px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background-color: var(--cream);
-        font-family: Arial, Helvetica, sans-serif;
-        color: var(--text-dark);
-      }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(20px, 5vw, 48px) 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text-dark);
+    }
 
-      /* Contenedor blanco principal */
-      .comments-wrapper {
-        width: min(100%, 960px);
-        background-color: var(--card-bg);
-        border-radius: 20px;
-        padding: clamp(20px, 3vw, 28px) clamp(20px, 3.5vw, 34px);
-        box-shadow: 0 6px 18px rgba(20, 85, 47, 0.06);
-      }
+    /* Contenedor principal alineado con Figma */
+    .comments-wrapper {
+      width: min(100%, 960px);
+      background-color: var(--card-bg);
+      border-radius: 20px;
+      padding: clamp(20px, 3vw, 28px) clamp(20px, 3.5vw, 34px);
+      box-shadow: 0 6px 18px rgba(20, 85, 47, 0.06);
+    }
 
-      /* Fila del formulario: textarea a la izquierda + botones a la derecha */
+    /* Fila superior: campo de texto a la izquierda + botones apilados a la derecha */
+    .comment-form {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .comment-input {
+      flex: 1;
+      min-height: 145px;
+      padding: 16px 20px;
+      border: 2px solid var(--green-border);
+      border-radius: 18px;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .comment-input::placeholder {
+      color: var(--placeholder-color);
+      opacity: 1;
+    }
+
+    .comment-input:focus {
+      border-color: var(--green-btn);
+      box-shadow: 0 0 0 3px rgba(26, 86, 44, 0.15);
+    }
+
+    .comment-input.invalid {
+      border-color: var(--error-red);
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.14);
+    }
+
+    .comment-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      width: 138px;
+      height: 44px;
+      border: none;
+      border-radius: 9px;
+      background-color: var(--green-btn);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .action-btn:hover {
+      background-color: var(--green-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Selector simulado de imagen desde el dispositivo */
+    .device-picker[hidden] {
+      display: none;
+    }
+
+    .device-picker {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1.5px dashed var(--green-border);
+      border-radius: 14px;
+      background-color: #faf7ef;
+    }
+
+    .device-picker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-border);
+    }
+
+    .close-picker-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .simulated-files-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .simulated-file-card {
+      background-color: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .simulated-file-card:hover {
+      border-color: var(--green-border);
+      transform: translateY(-1px);
+    }
+
+    .simulated-file-card img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .simulated-file-name {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Vista previa de la imagen adjunta seleccionada */
+    .attached-preview[hidden] {
+      display: none;
+    }
+
+    .attached-preview {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #eef5ee;
+      border: 1.5px solid var(--green-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .attached-preview img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .attached-info {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green-btn);
+    }
+
+    .remove-attachment-btn {
+      border: none;
+      border-radius: 6px;
+      background-color: #d92d20;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    .comment-feedback {
+      margin: 10px 4px 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--green-btn);
+      min-height: 1.2em;
+    }
+
+    .comment-feedback.error {
+      color: var(--error-red);
+    }
+
+    /* Sección de comentarios incorporados */
+    .comments-feed-section[hidden] {
+      display: none;
+    }
+
+    .comments-feed-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1.5px solid #e2eadf;
+    }
+
+    .comments-feed-title {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--green-border);
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-item {
+      background-color: #faf7ef;
+      border: 1.5px solid var(--green-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .comment-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: var(--green-btn);
+      font-weight: 700;
+    }
+
+    .comment-item-text {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .comment-item-image {
+      margin-top: 10px;
+      width: 220px;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      border: 1.5px solid var(--green-border);
+    }
+
+    @media (max-width: 600px) {
       .comment-form {
-        display: flex;
-        align-items: flex-start;
-        gap: 16px;
-        width: 100%;
+        flex-direction: column;
       }
 
       .comment-input {
-        flex: 1;
-        min-height: 145px;
-        padding: 16px 20px;
-        border: 2px solid var(--green-border);
-        border-radius: 18px;
-        background-color: #ffffff;
-        color: var(--text-dark);
-        font-family: inherit;
-        font-size: 1.05rem;
-        line-height: 1.45;
-        resize: vertical;
-        outline: none;
-        transition:
-          border-color 0.2s ease,
-          box-shadow 0.2s ease;
+        width: 100%;
+        min-height: 120px;
       }
 
-      .comment-input::placeholder {
-        color: var(--placeholder-color);
-        opacity: 1;
-      }
-
-      .comment-input:focus {
-        border-color: var(--green-btn);
-        box-shadow: 0 0 0 3px rgba(26, 86, 44, 0.15);
-      }
-
-      /* Columna derecha de botones apilados */
       .comment-actions {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        flex-shrink: 0;
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-end;
       }
 
       .action-btn {
-        width: 138px;
-        height: 44px;
-        border: none;
-        border-radius: 9px;
-        background-color: var(--green-btn);
-        color: #ffffff;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition:
-          background-color 0.2s ease,
-          transform 0.12s ease;
+        width: 110px;
       }
 
-      .action-btn:hover {
-        background-color: var(--green-btn-hover);
-        transform: translateY(-1px);
+      .simulated-files-grid {
+        grid-template-columns: 1fr;
       }
+    }
+  </style>
+</head>
+<body>
 
-      .action-btn:active {
-        transform: scale(0.97);
-      }
+  <section class="comments-wrapper" aria-label="Sección de comentarios">
+    <form class="comment-form" id="commentForm" novalidate>
+      <textarea
+        class="comment-input"
+        id="commentInput"
+        name="comment"
+        placeholder="Ingresar comentario"
+        aria-label="Ingresar comentario"
+        aria-describedby="commentFeedback"
+        required
+      ></textarea>
 
-      .action-btn svg {
-        width: 22px;
-        height: 22px;
-        stroke: #ffffff;
-        fill: none;
-        stroke-width: 2.2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
+      <div class="comment-actions">
+        <!-- Botón superior: Enviar comentario -->
+        <button
+          type="submit"
+          class="action-btn"
+          id="sendCommentBtn"
+          aria-label="Enviar comentario"
+          title="Enviar comentario"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4l16 8-16 8 4-8-4-8z"></path>
+            <path d="M8 12h12"></path>
+          </svg>
+        </button>
 
-      /* Mensaje de estado y lista de comentarios enviados */
-      .comment-feedback {
-        margin: 10px 4px 0;
-        font-size: 0.88rem;
-        font-weight: 700;
-        color: var(--green-btn);
-        min-height: 1.2em;
-      }
+        <!-- Botón inferior: Adjuntar imagen desde dispositivo (simulado) -->
+        <button
+          type="button"
+          class="action-btn"
+          id="attachImageBtn"
+          aria-label="Adjuntar imagen desde el dispositivo"
+          title="Adjuntar imagen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.44 11.05l-8.49 8.49a5.5 5.5 0 0 1-7.78-7.78l8.49-8.49a3.5 3.5 0 0 1 4.95 4.95l-8.49 8.49a1.5 1.5 0 0 1-2.12-2.12l7.78-7.78"></path>
+          </svg>
+        </button>
+      </div>
+    </form>
 
-      .comment-feedback.error {
-        color: #b42318;
-      }
+    <!-- Selector simulado de archivos del dispositivo -->
+    <div class="device-picker" id="devicePicker" hidden>
+      <div class="device-picker-header">
+        <span>Galería del dispositivo (simulada) — Selecciona una imagen:</span>
+        <button type="button" class="close-picker-btn" id="closePickerBtn">Cerrar</button>
+      </div>
+      <div class="simulated-files-grid" id="simulatedFilesGrid"></div>
+    </div>
 
-      .comments-list {
-        margin-top: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
+    <!-- Vista previa de la imagen adjunta -->
+    <div class="attached-preview" id="attachedPreview" hidden>
+      <img id="previewThumb" src="" alt="Vista previa de imagen adjunta">
+      <span class="attached-info" id="previewFileName"></span>
+      <button type="button" class="remove-attachment-btn" id="removeAttachmentBtn">Quitar</button>
+    </div>
 
-      .comment-item {
-        background-color: #faf7ef;
-        border: 1.5px solid #d5e0d2;
-        border-radius: 14px;
-        padding: 12px 16px;
-      }
+    <p class="comment-feedback" id="commentFeedback" role="status" aria-live="polite"></p>
 
-      .comment-item-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 6px;
-        font-size: 0.82rem;
-        color: var(--green-border);
-        font-weight: 700;
-      }
-
-      .comment-item-text {
-        margin: 0;
-        font-size: 0.98rem;
-        line-height: 1.4;
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-
-      @media (max-width: 600px) {
-        .comment-form {
-          flex-direction: column;
-        }
-
-        .comment-input {
-          width: 100%;
-          min-height: 120px;
-        }
-
-        .comment-actions {
-          width: 100%;
-          flex-direction: row;
-          justify-content: flex-end;
-        }
-
-        .action-btn {
-          width: 110px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <section class="comments-wrapper" aria-label="Sección de comentarios">
-      <form class="comment-form" id="commentForm" novalidate>
-        <textarea
-          class="comment-input"
-          id="commentInput"
-          name="comment"
-          placeholder="Ingresar comentario"
-          aria-label="Ingresar comentario"
-          required
-        ></textarea>
-
-        <div class="comment-actions">
-          <!-- Botón superior: Enviar comentario -->
-          <button
-            type="submit"
-            class="action-btn"
-            id="sendCommentBtn"
-            aria-label="Enviar comentario"
-            title="Enviar comentario"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 4l16 8-16 8 4-8-4-8z"></path>
-              <path d="M8 12h12"></path>
-            </svg>
-          </button>
-
-          <!-- Botón inferior: Adjuntar (decorativo/listo para ampliar) -->
-          <button
-            type="button"
-            class="action-btn"
-            id="attachBtn"
-            aria-label="Adjuntar archivo"
-            title="Adjuntar archivo"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M21.44 11.05l-8.49 8.49a5.5 5.5 0 0 1-7.78-7.78l8.49-8.49a3.5 3.5 0 0 1 4.95 4.95l-8.49 8.49a1.5 1.5 0 0 1-2.12-2.12l7.78-7.78"
-              ></path>
-            </svg>
-          </button>
-        </div>
-      </form>
-
-      <p
-        class="comment-feedback"
-        id="commentFeedback"
-        role="status"
-        aria-live="polite"
-      ></p>
-
+    <!-- Sección donde se incorporan los comentarios enviados -->
+    <div class="comments-feed-section" id="commentsFeedSection" hidden>
+      <h2 class="comments-feed-title" id="commentsFeedTitle">Comentarios (0)</h2>
       <div class="comments-list" id="commentsList"></div>
-    </section>
+    </div>
+  </section>
 
-    <script>
-      const commentForm = document.getElementById("commentForm");
-      const commentInput = document.getElementById("commentInput");
-      const commentFeedback = document.getElementById("commentFeedback");
-      const commentsList = document.getElementById("commentsList");
-      const attachBtn = document.getElementById("attachBtn");
+  <script>
+    const commentForm = document.getElementById("commentForm");
+    const commentInput = document.getElementById("commentInput");
+    const commentFeedback = document.getElementById("commentFeedback");
+    const commentsFeedSection = document.getElementById("commentsFeedSection");
+    const commentsFeedTitle = document.getElementById("commentsFeedTitle");
+    const commentsList = document.getElementById("commentsList");
 
-      function renderComment(text) {
-        const now = new Date();
-        const timeText = now.toLocaleTimeString("es-BO", {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+    const attachImageBtn = document.getElementById("attachImageBtn");
+    const devicePicker = document.getElementById("devicePicker");
+    const closePickerBtn = document.getElementById("closePickerBtn");
+    const simulatedFilesGrid = document.getElementById("simulatedFilesGrid");
 
-        const article = document.createElement("article");
-        article.className = "comment-item";
+    const attachedPreview = document.getElementById("attachedPreview");
+    const previewThumb = document.getElementById("previewThumb");
+    const previewFileName = document.getElementById("previewFileName");
+    const removeAttachmentBtn = document.getElementById("removeAttachmentBtn");
 
-        const header = document.createElement("div");
-        header.className = "comment-item-header";
-        header.innerHTML = `<span>Usuario</span><span>${timeText}</span>`;
+    const deviceImages = [
+      {
+        id: "img-1",
+        fileName: "cosecha_manzanas.jpg",
+        url: "https://images.pexels.com/photos/102104/pexels-photo-102104.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: "img-2",
+        fileName: "feria_cochabamba.jpg",
+        url: "https://images.pexels.com/photos/1327838/pexels-photo-1327838.jpeg?auto=compress&cs=tinysrgb&w=600"
+      },
+      {
+        id: "img-3",
+        fileName: "frutas_frescas.jpg",
+        url: "https://images.pexels.com/photos/2872755/pexels-photo-2872755.jpeg?auto=compress&cs=tinysrgb&w=600"
+      }
+    ];
 
-        const paragraph = document.createElement("p");
-        paragraph.className = "comment-item-text";
-        paragraph.textContent = text;
+    let selectedAttachment = null;
+    let totalComments = 0;
 
-        article.append(header, paragraph);
-        commentsList.prepend(article);
+    function renderDevicePicker() {
+      simulatedFilesGrid.innerHTML = deviceImages
+        .map(
+          (img) => `
+            <button type="button" class="simulated-file-card" data-img-id="${img.id}">
+              <img src="${img.url}" alt="${img.fileName}">
+              <span class="simulated-file-name">${img.fileName}</span>
+            </button>
+          `
+        )
+        .join("");
+    }
+
+    function updateAttachmentUI() {
+      if (!selectedAttachment) {
+        attachedPreview.hidden = true;
+        previewThumb.src = "";
+        previewFileName.textContent = "";
+        return;
       }
 
-      commentForm.addEventListener("submit", (event) => {
-        event.preventDefault();
+      attachedPreview.hidden = false;
+      previewThumb.src = selectedAttachment.url;
+      previewThumb.alt = selectedAttachment.fileName;
+      previewFileName.textContent = `Adjunto: ${selectedAttachment.fileName}`;
+    }
 
-        const text = commentInput.value.trim();
+    attachImageBtn.addEventListener("click", () => {
+      devicePicker.hidden = !devicePicker.hidden;
+    });
 
-        if (!text) {
-          commentFeedback.textContent =
-            "Escribe un comentario antes de enviarlo.";
-          commentFeedback.classList.add("error");
-          commentInput.focus();
-          return;
-        }
+    closePickerBtn.addEventListener("click", () => {
+      devicePicker.hidden = true;
+    });
 
-        renderComment(text);
-        commentInput.value = "";
-        commentFeedback.classList.remove("error");
-        commentFeedback.textContent = "Comentario enviado correctamente.";
+    simulatedFilesGrid.addEventListener("click", (event) => {
+      const card = event.target.closest(".simulated-file-card");
+      if (!card) return;
+
+      const found = deviceImages.find((item) => item.id === card.dataset.imgId);
+      if (!found) return;
+
+      selectedAttachment = { ...found };
+      updateAttachmentUI();
+      devicePicker.hidden = true;
+      commentFeedback.classList.remove("error");
+      commentFeedback.textContent = `Imagen "${found.fileName}" adjuntada (simulada).`;
+    });
+
+    removeAttachmentBtn.addEventListener("click", () => {
+      selectedAttachment = null;
+      updateAttachmentUI();
+      commentFeedback.classList.remove("error");
+      commentFeedback.textContent = "Imagen adjunta quitada.";
+    });
+
+    function appendCommentToSection(text, attachment) {
+      const now = new Date();
+      const timeText = now.toLocaleTimeString("es-BO", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const article = document.createElement("article");
+      article.className = "comment-item";
+
+      const header = document.createElement("div");
+      header.className = "comment-item-header";
+      header.innerHTML = `<span>Usuario</span><span>${timeText}</span>`;
+
+      const paragraph = document.createElement("p");
+      paragraph.className = "comment-item-text";
+      paragraph.textContent = text;
+
+      article.append(header, paragraph);
+
+      if (attachment) {
+        const img = document.createElement("img");
+        img.className = "comment-item-image";
+        img.src = attachment.url;
+        img.alt = attachment.fileName;
+        article.appendChild(img);
+      }
+
+      commentsList.prepend(article);
+      totalComments += 1;
+      commentsFeedTitle.textContent = `Comentarios (${totalComments})`;
+      commentsFeedSection.hidden = false;
+    }
+
+    commentForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const text = commentInput.value.trim();
+
+      if (!text) {
+        commentInput.classList.add("invalid");
+        commentFeedback.classList.add("error");
+        commentFeedback.textContent = "El comentario no puede estar vacío. Escribe algo antes de enviarlo.";
         commentInput.focus();
-      });
+        return;
+      }
 
-      commentInput.addEventListener("input", () => {
-        if (commentFeedback.textContent) {
-          commentFeedback.textContent = "";
-          commentFeedback.classList.remove("error");
-        }
-      });
+      appendCommentToSection(text, selectedAttachment);
 
-      attachBtn.addEventListener("click", () => {
+      commentInput.value = "";
+      commentInput.classList.remove("invalid");
+      selectedAttachment = null;
+      updateAttachmentUI();
+      devicePicker.hidden = true;
+
+      commentFeedback.classList.remove("error");
+      commentFeedback.textContent = "Comentario incorporado a la sección.";
+      commentInput.focus();
+    });
+
+    commentInput.addEventListener("input", () => {
+      if (commentInput.value.trim()) {
+        commentInput.classList.remove("invalid");
+      }
+      if (commentFeedback.textContent) {
+        commentFeedback.textContent = "";
         commentFeedback.classList.remove("error");
-        commentFeedback.textContent =
-          "Función de adjuntar lista para configurarse.";
-      });
-    </script>
-  </body>
+      }
+    });
+
+    renderDevicePicker();
+  </script>
+</body>
 </html>
