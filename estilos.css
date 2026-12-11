@@ -168,6 +168,11 @@ svg {
 .business-breadcrumb a {
   color: var(--green);
   text-decoration: underline;
+  cursor: pointer;
+}
+
+.business-breadcrumb a:hover {
+  color: #327044;
 }
 
 .business-breadcrumb [aria-current="location"] {
@@ -175,7 +180,42 @@ svg {
 }
 
 /* ========================================
-   5. DISTRIBUCIÓN PRINCIPAL
+   5. R47 - BANNER DEL NEGOCIO
+   TERCER Y CUARTO CRITERIO
+======================================== */
+
+.business-banner-section {
+  width: 100%;
+  padding: 20px clamp(20px, 5vw, 72px);
+  background: var(--cream);
+}
+
+/* Marco blanco y bordes redondeados */
+
+.business-banner-frame {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #00000020;
+}
+
+/* Imagen representativa de los productos */
+
+.business-banner-image {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16px;
+}
+
+/* ========================================
+   6. DISTRIBUCIÓN PRINCIPAL
 ======================================== */
 
 .layout {
@@ -185,7 +225,7 @@ svg {
 }
 
 /* ========================================
-   6. PANEL DE FILTROS
+   7. PANEL DE FILTROS
 ======================================== */
 
 .filters {
@@ -222,7 +262,7 @@ svg {
 }
 
 /* ========================================
-   7. BOTONES DE FILTROS
+   8. BOTONES DE FILTROS
 ======================================== */
 
 .filter-btn {
@@ -271,7 +311,7 @@ svg {
 }
 
 /* ========================================
-   8. BOTONES APLICAR Y RESTABLECER
+   9. BOTONES APLICAR Y RESTABLECER
 ======================================== */
 
 .actions {
@@ -305,7 +345,7 @@ svg {
 }
 
 /* ========================================
-   9. MAPA
+   10. MAPA
 ======================================== */
 
 .map {
@@ -347,7 +387,7 @@ svg {
 }
 
 /* ========================================
-   10. MARCADORES DEL MAPA
+   11. MARCADORES DEL MAPA
 ======================================== */
 
 .marker {
@@ -377,7 +417,7 @@ svg {
 }
 
 /* ========================================
-   11. RUTA DEL MAPA
+   12. RUTA DEL MAPA
 ======================================== */
 
 .route {
@@ -390,7 +430,7 @@ svg {
 }
 
 /* ========================================
-   12. INFORMACIÓN DEL NEGOCIO
+   13. INFORMACIÓN DEL NEGOCIO
 ======================================== */
 
 .map-note {
@@ -423,7 +463,7 @@ svg {
 }
 
 /* ========================================
-   13. TRANSPORTE AL LUGAR
+   14. TRANSPORTE AL LUGAR
 ======================================== */
 
 .transport {
@@ -466,7 +506,7 @@ svg {
 }
 
 /* ========================================
-   14. MENSAJES Y ACCESIBILIDAD
+   15. MENSAJES Y ACCESIBILIDAD
 ======================================== */
 
 .empty {
@@ -490,7 +530,7 @@ svg {
 }
 
 /* ========================================
-   15. DISEÑO RESPONSIVO - TABLET
+   16. DISEÑO RESPONSIVO - TABLET
 ======================================== */
 
 @media (max-width: 1050px) {
@@ -522,10 +562,14 @@ svg {
   .type .filter-btn {
     min-height: 80px;
   }
+
+  .business-banner-image {
+    height: 260px;
+  }
 }
 
 /* ========================================
-   16. DISEÑO RESPONSIVO - CELULAR
+   17. DISEÑO RESPONSIVO - CELULAR
 ======================================== */
 
 @media (max-width: 740px) {
@@ -571,6 +615,20 @@ svg {
   .language {
     font-size: 12px;
     padding: 5px;
+  }
+
+  .business-banner-section {
+    padding: 14px 20px;
+  }
+
+  .business-banner-frame {
+    padding: 7px;
+    border-radius: 19px;
+  }
+
+  .business-banner-image {
+    height: 190px;
+    border-radius: 12px;
   }
 
   .layout {
@@ -661,7 +719,7 @@ svg {
 }
 
 /* ========================================
-   17. PANTALLAS PEQUEÑAS
+   18. PANTALLAS PEQUEÑAS
 ======================================== */
 
 @media (max-width: 365px) {
@@ -681,6 +739,10 @@ svg {
   .filter-btn .symbol {
     width: 16px;
     height: 16px;
+  }
+
+  .business-banner-image {
+    height: 150px;
   }
 }
 

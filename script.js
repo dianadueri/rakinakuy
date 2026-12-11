@@ -13,6 +13,7 @@ const places = [
     x: 524,
     y: 140,
     route: "M500 480 L576 462 L551 285 L524 140",
+    image: null,
   },
   {
     id: "negocio-1",
@@ -22,6 +23,8 @@ const places = [
     x: 425,
     y: 488,
     route: "M500 480 L425 488",
+    image: "imagenes/granjas-ramirez.jpg",
+    imageAlt: "Imagen representativa de productos agrícolas de Granjas Ramirez",
   },
   {
     id: "feria-2",
@@ -31,6 +34,7 @@ const places = [
     x: 790,
     y: 680,
     route: "M500 480 L576 462 L600 621 L755 594 L790 680",
+    image: null,
   },
   {
     id: "negocio-2",
@@ -40,6 +44,7 @@ const places = [
     x: 755,
     y: 360,
     route: "M500 480 L576 462 L563 394 L755 360",
+    image: null,
   },
 ];
 
@@ -65,6 +70,12 @@ const breadcrumbSeparator = document.getElementById("breadcrumb-separator");
 const breadcrumbMap = document.getElementById("breadcrumb-map");
 
 const mapSection = document.getElementById("mapa");
+
+// Elementos del banner.
+
+const businessBanner = document.getElementById("business-banner");
+
+const businessBannerImage = document.getElementById("business-banner-image");
 
 const svgNS = "http://www.w3.org/2000/svg";
 
@@ -144,7 +155,41 @@ function updateBreadcrumb(place) {
 }
 
 /* ========================================
-   5. SELECCIÓN DEL ESTABLECIMIENTO
+   5. R47 - BANNER DEL NEGOCIO
+   TERCER Y CUARTO CRITERIO
+======================================== */
+
+function updateBanner(place) {
+  // Ocultar el banner cuando no existe
+  // un establecimiento con imagen.
+
+  if (!place || !place.image) {
+    businessBanner.hidden = true;
+
+    return;
+  }
+
+  // Cargar la imagen representativa.
+
+  businessBannerImage.setAttribute("src", place.image);
+
+  businessBannerImage.setAttribute("alt", place.imageAlt);
+
+  // Mostrar el banner.
+
+  businessBanner.hidden = false;
+}
+
+// Ocultar el banner si la imagen no carga.
+
+businessBannerImage.addEventListener("error", function () {
+  businessBanner.hidden = true;
+
+  console.warn("No se pudo cargar la imagen del negocio.");
+});
+
+/* ========================================
+   6. SELECCIÓN DEL ESTABLECIMIENTO
 ======================================== */
 
 function selectPlace(id) {
@@ -157,6 +202,10 @@ function selectPlace(id) {
   // Actualizar breadcrumbs.
 
   updateBreadcrumb(place);
+
+  // Actualizar banner.
+
+  updateBanner(place);
 
   // Actualizar marcadores.
 
@@ -192,7 +241,7 @@ function selectPlace(id) {
 }
 
 /* ========================================
-   6. OBTENER FILTROS SELECCIONADOS
+   7. OBTENER FILTROS SELECCIONADOS
 ======================================== */
 
 function chosen(group) {
@@ -211,7 +260,7 @@ function chosen(group) {
 }
 
 /* ========================================
-   7. APLICAR FILTROS
+   8. APLICAR FILTROS
 ======================================== */
 
 function applyFilters() {
@@ -265,7 +314,7 @@ function applyFilters() {
 }
 
 /* ========================================
-   8. BOTONES DE FILTROS
+   9. BOTONES DE FILTROS
 ======================================== */
 
 buttons.forEach(function (button) {
@@ -280,13 +329,13 @@ buttons.forEach(function (button) {
 });
 
 /* ========================================
-   9. BOTÓN APLICAR
+   10. BOTÓN APLICAR
 ======================================== */
 
 document.getElementById("apply").addEventListener("click", applyFilters);
 
 /* ========================================
-   10. RESTABLECER FILTROS
+   11. RESTABLECER FILTROS
 ======================================== */
 
 document.getElementById("reset").addEventListener("click", function () {
@@ -303,7 +352,7 @@ document.getElementById("reset").addEventListener("click", function () {
 });
 
 /* ========================================
-   11. R47 - REGRESAR AL MAPA
+   12. R47 - REGRESAR AL MAPA
    SEGUNDO CRITERIO DE ACEPTACIÓN
 ======================================== */
 
@@ -311,10 +360,11 @@ function returnToMap(event) {
   event.preventDefault();
 
   // Quitar la selección del negocio.
+  // También se oculta el banner.
 
   selectPlace(null);
 
-  // Actualizar el mensaje.
+  // Actualizar mensaje.
 
   status.textContent = `Vista general del mapa. ${visiblePlaces.length} establecimientos visibles.`;
 
@@ -339,16 +389,17 @@ function returnToMap(event) {
 
 breadcrumbMap.addEventListener("click", returnToMap);
 
-// Activar también MAPA del menú principal.
+// Activar MAPA del menú principal.
 
 document
   .querySelector('.nav a[href="#mapa"]')
   .addEventListener("click", returnToMap);
 
 /* ========================================
-   12. NEGOCIO INICIAL
+   13. NEGOCIO INICIAL
 ======================================== */
 
-// Mostrar Granjas Ramirez al cargar la página.
+// Mostrar Granjas Ramirez y su banner
+// al cargar la página.
 
 selectPlace("negocio-1");
