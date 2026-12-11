@@ -637,6 +637,157 @@
             background-color: #D9D9D9;
         }
 
+        /* ===== CALENDARIO DE TEMPORADA ===== */
+        .season-section {
+            width: 100%;
+            max-width: 1450px;
+            scroll-margin-top: 20px;
+        }
+
+        .season-card {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+            padding: 28px;
+            border-radius: 20px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .season-banner {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .season-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: contain;
+            object-position: center;
+            border: 8px solid #FFFFFF;
+            border-radius: 18px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.20);
+            background-color: #F3E8CC;
+        }
+
+        .season-title {
+            width: 100%;
+            margin: 0;
+            color: #2F5D3A;
+            font-size: clamp(25px, 3vw, 36px);
+            text-align: center;
+        }
+
+        .season-layout {
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+            gap: 28px;
+            align-items: center;
+        }
+
+        .season-calendar {
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid #A8C66C;
+            background-color: #F9F5EB;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .season-calendar-header {
+            position: relative;
+            padding: 12px 16px;
+            background-color: #2F5D3A;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .season-calendar-header::before,
+        .season-calendar-header::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #F3E8CC;
+            transform: translateY(-50%);
+        }
+
+        .season-calendar-header::before {
+            left: 18px;
+        }
+
+        .season-calendar-header::after {
+            right: 18px;
+        }
+
+        .season-calendar-body {
+            padding: 20px 16px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .season-month {
+            font-size: clamp(38px, 4.5vw, 52px);
+            font-weight: bold;
+            line-height: 1;
+            letter-spacing: 3px;
+            color: #2F5D3A;
+        }
+
+        .season-calendar-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            padding-top: 8px;
+            border-top: 1px dashed #A8C66C;
+            font-size: 11px;
+            font-weight: bold;
+            color: #527A54;
+        }
+
+        .season-calendar-grid span {
+            padding: 4px 0;
+            border-radius: 6px;
+            background-color: #EFE6CE;
+        }
+
+        .season-calendar-grid span.highlight {
+            background-color: #A8C66C;
+            color: #2F5D3A;
+        }
+
+        .season-description {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+        }
+
+        .season-description p {
+            margin: 0;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .season-description strong {
+            color: #2F5D3A;
+        }
+
         /* ===== PRODUCTOS ===== */
         .products-section {
             width: 100%;
@@ -1007,12 +1158,24 @@
                 grid-template-columns: 1fr;
             }
 
-            .establishment-card {
+            .establishment-card,
+            .season-card {
                 padding: 22px;
             }
 
-            .establishment-image {
+            .establishment-image,
+            .season-image {
                 max-height: 360px;
+            }
+
+            .season-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .season-calendar {
+                max-width: 280px;
+                margin: 0 auto;
             }
         }
 
@@ -1144,12 +1307,14 @@
             }
 
             .map-establishment,
-            .establishment-card {
+            .establishment-card,
+            .season-card {
                 padding: 18px;
             }
 
             .establishment-info p,
-            .establishment-offer-list {
+            .establishment-offer-list,
+            .season-description p {
                 font-size: 14px;
             }
 
@@ -1157,7 +1322,8 @@
                 padding-left: 18px;
             }
 
-            .establishment-image {
+            .establishment-image,
+            .season-image {
                 max-height: 280px;
             }
 
@@ -1467,6 +1633,67 @@
                     </a>
 
                 </div>
+            </article>
+        </section>
+
+        <!-- ===== CALENDARIO DE TEMPORADA ===== -->
+        <section class="season-section" id="calendario-temporada">
+
+            <article class="season-card">
+
+                <!-- BANNER DE PRODUCTOS DE TEMPORADA -->
+                <div class="season-banner">
+                    <img class="season-image"
+                         src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=1100&h=620&fit=crop"
+                         alt="Variedad de frutas y verduras frescas de temporada">
+
+                    <h2 class="season-title">Calendario de temporada</h2>
+                </div>
+
+                <!-- CALENDARIO Y DESCRIPCIÓN -->
+                <div class="season-layout">
+
+                    <div class="season-calendar" aria-label="Calendario de temporada de diciembre">
+                        <div class="season-calendar-header">Temporada</div>
+                        <div class="season-calendar-body">
+                            <span class="season-month">DIC</span>
+                            <div class="season-calendar-grid" aria-hidden="true">
+                                <span>L</span>
+                                <span>M</span>
+                                <span>M</span>
+                                <span>J</span>
+                                <span>V</span>
+                                <span>S</span>
+                                <span>D</span>
+                                <span>1</span>
+                                <span class="highlight">2</span>
+                                <span>3</span>
+                                <span>4</span>
+                                <span class="highlight">5</span>
+                                <span>6</span>
+                                <span>7</span>
+                                <span>8</span>
+                                <span>9</span>
+                                <span class="highlight">10</span>
+                                <span>11</span>
+                                <span>12</span>
+                                <span class="highlight">13</span>
+                                <span>14</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="season-description">
+                        <p>
+                            Durante el mes de diciembre, las cosechas locales alcanzan su mejor punto de maduración, sabor y valor nutricional. En frutas de temporada destacan la <strong>fresa</strong>, el <strong>durazno</strong>, la <strong>uva</strong>, el <strong>mango</strong>, la <strong>piña</strong>, la <strong>sandía</strong> y la <strong>papaya</strong>, ideales para consumir frescas o en preparaciones naturales.
+                        </p>
+                        <p>
+                            En cuanto a verduras y hortalizas frescas, la producción de diciembre ofrece abundante <strong>tomate</strong>, <strong>choclo</strong>, <strong>zapallo</strong>, <strong>lechuga</strong> y <strong>zanahoria</strong>, cosechados directamente de productores locales para abastecer tu mesa con alimentos frescos y de temporada.
+                        </p>
+                    </div>
+
+                </div>
+
             </article>
         </section>
 
