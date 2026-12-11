@@ -38,27 +38,33 @@
             min-height: 76px;
             padding: 12px 4%;
             background-color: #2F5D3A;
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            justify-content: space-between;
             gap: 20px;
         }
 
         .brand {
-            display: flex;
+            justify-self: start;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             color: white;
+            text-decoration: none;
             font-size: 25px;
             font-weight: bold;
             white-space: nowrap;
         }
 
-        .brand-icon {
-            font-size: 27px;
+        .brand-logo {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            color: #A8C66C;
         }
 
         .nav-links {
+            justify-self: center;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -70,6 +76,7 @@
             text-decoration: none;
             font-size: 14px;
             font-weight: bold;
+            letter-spacing: 0.5px;
             transition: color 0.2s;
         }
 
@@ -78,6 +85,7 @@
         }
 
         .header-actions {
+            justify-self: end;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -96,6 +104,7 @@
             background-color: #A8C66C;
             color: #2F5D3A;
             cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
         }
 
         .header-btn:hover {
@@ -129,12 +138,30 @@
             transform: scale(1.3);
         }
 
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
         .avatar-small {
+            display: block;
             width: 40px;
             height: 40px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid #F3E8CC;
+            transition: border-color 0.2s;
+        }
+
+        .profile-btn:hover .avatar-small {
+            border-color: #A8C66C;
         }
 
         .lang-btn {
@@ -151,6 +178,7 @@
             font-weight: bold;
             letter-spacing: 1px;
             cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
         }
 
         .lang-btn:hover {
@@ -161,6 +189,7 @@
         .lang-btn svg {
             width: 18px;
             height: 18px;
+            flex-shrink: 0;
         }
 
         /* ===== CONTENIDO GENERAL ===== */
@@ -176,6 +205,7 @@
         /* ===== FOTO DE PERFIL ===== */
         .avatar-container {
             text-align: center;
+            scroll-margin-top: 20px;
         }
 
         .avatar-upload {
@@ -930,8 +960,9 @@
         /* ===== RESPONSIVE: TABLETS PEQUEÑAS ===== */
         @media (max-width: 800px) {
             .header {
+                display: flex;
                 flex-wrap: wrap;
-                justify-content: center;
+                justify-content: space-between;
             }
 
             .brand {
@@ -994,6 +1025,11 @@
 
             .brand {
                 font-size: 20px;
+            }
+
+            .brand-logo {
+                width: 24px;
+                height: 24px;
             }
 
             .header-actions {
@@ -1211,16 +1247,23 @@
     <!-- ===== BARRA DE NAVEGACIÓN ===== -->
     <header class="header">
 
-        <div class="brand">
-            <span class="brand-icon">⌂</span>
+        <a href="#inicio" class="brand" aria-label="Logotipo de Rakinakuy - Ir al inicio">
+            <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22V12"/>
+                <path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8"/>
+                <path d="M12 15c0-4 4-7 9-7 0 5-3 7-9 7"/>
+                <path d="M5 22h14"/>
+            </svg>
             <span>Rakinakuy</span>
-        </div>
+        </a>
 
-        <nav class="nav-links">
-            <a href="#inicio">INICIO</a>
-            <a href="#compra">COMPRA</a>
-            <a href="#mapa">MAPA</a>
-            <a href="#recetas">RECETAS</a>
+        <nav class="nav-links" aria-label="Navegación principal">
+            <a href="#inicio" id="nav-inicio">INICIO</a>
+            <a href="#compra" id="nav-compra">COMPRA</a>
+            <a href="#mapa" id="nav-mapa">MAPA</a>
+            <a href="#recetas" id="nav-recetas">RECETAS</a>
         </nav>
 
         <div class="header-actions">
@@ -1229,7 +1272,7 @@
                     aria-label="Carrito de compras">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                      fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="9" cy="20" r="1.5"/>
                     <circle cx="18" cy="20" r="1.5"/>
                     <path d="M2 3h3l2.4 11.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/>
@@ -1237,13 +1280,23 @@
                 <span class="cart-count" id="cart-count">0</span>
             </button>
 
-            <img class="avatar-small"
-                 src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=80&h=80&fit=crop"
-                 alt="Foto de perfil del usuario">
+            <button type="button" class="profile-btn" id="profile-btn"
+                    aria-label="Perfil de usuario">
+                <img class="avatar-small"
+                     id="header-avatar-img"
+                     src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=80&h=80&fit=crop"
+                     alt="Foto de perfil del usuario">
+            </button>
 
             <button type="button" class="lang-btn" id="lang-btn"
                     aria-label="Cambiar idioma">
-                <span>文</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.9"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M2 12h20"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
                 <span id="lang-label">ESPAÑOL</span>
             </button>
 
@@ -1652,6 +1705,10 @@
         const traducciones = {
             es: {
                 boton: "ESPAÑOL",
+                navInicio: "INICIO",
+                navCompra: "COMPRA",
+                navMapa: "MAPA",
+                navRecetas: "RECETAS",
                 titulo: "Iniciar sesión",
                 etiquetaUsuario: "Nombre de usuario:",
                 etiquetaContrasena: "Contraseña:",
@@ -1685,6 +1742,10 @@
 
             qu: {
                 boton: "QUECHUA",
+                navInicio: "QALLARIY",
+                navCompra: "RANTIY",
+                navMapa: "MAPA",
+                navRecetas: "RUWAYKUNA",
                 titulo: "Yaykuy",
                 etiquetaUsuario: "Sutiyki:",
                 etiquetaContrasena: "Pakasqa simi:",
@@ -1718,6 +1779,10 @@
 
             ay: {
                 boton: "AYMARA",
+                navInicio: "QALLTAÑA",
+                navCompra: "ALAÑA",
+                navMapa: "MAPA",
+                navRecetas: "PHUQHAÑANAKA",
                 titulo: "Mantaña",
                 etiquetaUsuario: "Sutima:",
                 etiquetaContrasena: "Imantaña aru:",
@@ -1761,6 +1826,13 @@
 
         const langBtn = document.getElementById("lang-btn");
         const langLabel = document.getElementById("lang-label");
+        const profileBtn = document.getElementById("profile-btn");
+        const headerAvatarImg = document.getElementById("header-avatar-img");
+
+        const navInicio = document.getElementById("nav-inicio");
+        const navCompra = document.getElementById("nav-compra");
+        const navMapa = document.getElementById("nav-mapa");
+        const navRecetas = document.getElementById("nav-recetas");
 
         const avatarText = document.getElementById("avatar-text");
         const avatarLabel = document.getElementById("avatar-label");
@@ -1868,6 +1940,11 @@
 
             langLabel.textContent = t.boton;
 
+            navInicio.textContent = t.navInicio;
+            navCompra.textContent = t.navCompra;
+            navMapa.textContent = t.navMapa;
+            navRecetas.textContent = t.navRecetas;
+
             loginTitle.textContent = t.titulo;
             labelUsuario.textContent = t.etiquetaUsuario;
             labelContrasena.textContent = t.etiquetaContrasena;
@@ -1916,6 +1993,10 @@
         const avatarPreview = document.getElementById("avatar-preview");
         const uploadIcon = document.getElementById("upload-icon");
 
+        profileBtn.addEventListener("click", function () {
+            document.getElementById("inicio").scrollIntoView({ behavior: "smooth" });
+        });
+
         avatarInput.addEventListener("change", function (event) {
             const file = event.target.files[0];
 
@@ -1931,6 +2012,7 @@
             avatarPreview.src = imageURL;
             avatarPreview.style.display = "block";
             uploadIcon.style.display = "none";
+            headerAvatarImg.src = imageURL;
         });
 
         /* ===== VALIDACIÓN DEL LOGIN ===== */
