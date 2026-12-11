@@ -1,6 +1,1411 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakinakuy - Registro</title>
+
+    <style>
+        /* ===== CONFIGURACIÓN GENERAL ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            min-height: 100vh;
+            background-color: #F3E8CC;
+            font-family: Arial, sans-serif;
+            color: #2F5D3A;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        /* ===== BARRA DE NAVEGACIÓN ===== */
+        .header {
+            width: 100%;
+            min-height: 76px;
+            padding: 12px 4%;
+            background-color: #2F5D3A;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            justify-self: start;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .brand-logo {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            color: #A8C66C;
+        }
+
+        .nav-links {
+            justify-self: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #A8C66C;
+        }
+
+        .header-actions {
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-btn {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: #A8C66C;
+            color: #2F5D3A;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .header-btn:hover {
+            background-color: #D9D9D9;
+            color: #555;
+        }
+
+        .header-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 10px;
+            background-color: #C0392B;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .cart-count.pulso {
+            transform: scale(1.3);
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .avatar-small {
+            display: block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #F3E8CC;
+            transition: border-color 0.2s;
+        }
+
+        .profile-btn:hover .avatar-small {
+            border-color: #A8C66C;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 20px;
+            background-color: #A8C66C;
+            color: #2F5D3A;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .lang-btn:hover {
+            background-color: #D9D9D9;
+            color: #555;
+        }
+
+        .lang-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* ===== CONTENIDO GENERAL ===== */
+        .main {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 35px 4%;
+            gap: 45px;
+        }
+
+        /* ===== FOTO DE PERFIL ===== */
+        .avatar-container {
+            text-align: center;
+            scroll-margin-top: 20px;
+        }
+
+        .avatar-upload {
+            width: 150px;
+            height: 150px;
+            border: 2px dashed #777;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .avatar-upload:hover {
+            border-color: #333;
+        }
+
+        .upload-icon {
+            width: 42px;
+            height: 42px;
+            color: #555;
+        }
+
+        .avatar-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        #avatar-input {
+            display: none;
+        }
+
+        .avatar-text {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* ===== FORMULARIO DE LOGIN ===== */
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .login-title {
+            margin: 0 0 24px;
+            font-size: 28px;
+            color: #2F5D3A;
+            text-align: center;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #2F5D3A;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            color: #222;
+            background-color: white;
+            border: 1px solid #8A8A8A;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .field input:focus {
+            border-color: #2F5D3A;
+            box-shadow: 0 0 0 2px rgba(47, 93, 58, 0.2);
+        }
+
+        .btn-login {
+            margin-top: 6px;
+            padding: 11px 16px;
+            color: white;
+            background-color: #2F5D3A;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-login:hover {
+            background-color: #26492E;
+        }
+
+        /* ===== SECCIÓN DEL MAPA ===== */
+        .map-section {
+            width: 100%;
+            max-width: 1450px;
+            scroll-margin-top: 20px;
+        }
+
+        .map-title {
+            margin: 0 0 12px;
+            font-size: clamp(26px, 4vw, 42px);
+            color: #527A54;
+        }
+
+        .map-description {
+            margin: 0 0 24px;
+            color: #4A604A;
+            line-height: 1.6;
+        }
+
+        .map-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .map-illustration {
+            position: relative;
+            min-height: 350px;
+            overflow: hidden;
+            border: 2px solid #A8C66C;
+            border-radius: 20px;
+            background-color: #DDE5C5;
+        }
+
+        .map-illustration::before,
+        .map-illustration::after {
+            content: "";
+            position: absolute;
+            background-color: #F3E8CC;
+            border: 8px solid #FFFFFF;
+            border-radius: 30px;
+            opacity: 0.9;
+        }
+
+        .map-illustration::before {
+            width: 130%;
+            height: 55px;
+            top: 38%;
+            left: -15%;
+            transform: rotate(-18deg);
+        }
+
+        .map-illustration::after {
+            width: 55px;
+            height: 130%;
+            top: -15%;
+            left: 55%;
+            transform: rotate(18deg);
+        }
+
+        .map-area {
+            position: absolute;
+            z-index: 1;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background-color: white;
+            color: #2F5D3A;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .map-area.area-one {
+            top: 12%;
+            left: 8%;
+        }
+
+        .map-area.area-two {
+            right: 8%;
+            bottom: 12%;
+        }
+
+        .map-marker {
+            position: absolute;
+            z-index: 2;
+            top: 45%;
+            left: 48%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            transform: translate(-50%, -50%);
+        }
+
+        .map-marker-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 48px;
+            height: 48px;
+            border: 4px solid white;
+            border-radius: 50% 50% 50% 0;
+            background-color: #C0392B;
+            color: white;
+            font-size: 22px;
+            transform: rotate(-45deg);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .map-marker-icon span {
+            transform: rotate(45deg);
+        }
+
+        .map-marker-label {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background-color: #2F5D3A;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .map-establishment {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 22px;
+            border-radius: 18px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-establishment h3 {
+            margin: 0;
+            font-size: 22px;
+            color: #2F5D3A;
+        }
+
+        .map-establishment p {
+            margin: 0;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .establishment-link {
+            display: inline-block;
+            margin-top: auto;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background-color: #2F5D3A;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .establishment-link:hover {
+            background-color: #26492E;
+        }
+
+        /* ===== PERFIL DEL ESTABLECIMIENTO ===== */
+        .establishment-section {
+            width: 100%;
+            max-width: 1450px;
+            scroll-margin-top: 20px;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 24px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .breadcrumbs a {
+            color: #2F5D3A;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumbs a:hover {
+            color: #527A54;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            color: #777;
+        }
+
+        .breadcrumb-current {
+            color: #527A54;
+        }
+
+        .establishment-card {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            padding: 28px;
+            border-radius: 20px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Banner: la fotografía conserva su proporción original */
+        .establishment-banner {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .establishment-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            object-fit: contain;
+            object-position: center;
+            border: 8px solid #FFFFFF;
+            border-radius: 18px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.20);
+            background-color: #F3E8CC;
+        }
+
+        .establishment-banner-title {
+            width: 100%;
+            margin: 0;
+            color: #2F5D3A;
+            font-size: clamp(25px, 3vw, 36px);
+            text-align: center;
+        }
+
+        .establishment-info {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .establishment-info h2 {
+            margin: 0;
+            font-size: clamp(25px, 3vw, 36px);
+            color: #2F5D3A;
+        }
+
+        .establishment-subtitle {
+            width: 100%;
+            margin: 4px 0 0;
+            font-size: clamp(19px, 2.4vw, 23px);
+            font-weight: bold;
+            color: #527A54;
+            text-align: left;
+        }
+
+        .establishment-info p {
+            margin: 0;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .establishment-offer-list {
+            width: 100%;
+            margin: 0;
+            padding-left: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .establishment-offer-list li::marker {
+            color: #2F5D3A;
+        }
+
+        .establishment-offer-list strong {
+            color: #2F5D3A;
+        }
+
+        .establishment-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+            color: #2F5D3A;
+            font-size: 14px;
+        }
+
+        .back-map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background-color: #A8C66C;
+            color: #2F5D3A;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .back-map-link:hover {
+            background-color: #D9D9D9;
+        }
+
+        /* ===== CALENDARIO DE TEMPORADA ===== */
+        .season-section {
+            width: 100%;
+            max-width: 1450px;
+            scroll-margin-top: 20px;
+        }
+
+        .season-card {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+            padding: 28px;
+            border-radius: 20px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .season-banner {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .season-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: contain;
+            object-position: center;
+            border: 8px solid #FFFFFF;
+            border-radius: 18px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.20);
+            background-color: #F3E8CC;
+        }
+
+        .season-title {
+            width: 100%;
+            margin: 0;
+            color: #2F5D3A;
+            font-size: clamp(25px, 3vw, 36px);
+            text-align: center;
+        }
+
+        .season-layout {
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+            gap: 28px;
+            align-items: center;
+        }
+
+        .season-calendar {
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid #A8C66C;
+            background-color: #F9F5EB;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .season-calendar-header {
+            position: relative;
+            padding: 12px 16px;
+            background-color: #2F5D3A;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .season-calendar-header::before,
+        .season-calendar-header::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #F3E8CC;
+            transform: translateY(-50%);
+        }
+
+        .season-calendar-header::before {
+            left: 18px;
+        }
+
+        .season-calendar-header::after {
+            right: 18px;
+        }
+
+        .season-calendar-body {
+            padding: 20px 16px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .season-month {
+            font-size: clamp(38px, 4.5vw, 52px);
+            font-weight: bold;
+            line-height: 1;
+            letter-spacing: 3px;
+            color: #2F5D3A;
+        }
+
+        .season-calendar-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            padding-top: 8px;
+            border-top: 1px dashed #A8C66C;
+            font-size: 11px;
+            font-weight: bold;
+            color: #527A54;
+        }
+
+        .season-calendar-grid span {
+            padding: 4px 0;
+            border-radius: 6px;
+            background-color: #EFE6CE;
+        }
+
+        .season-calendar-grid span.highlight {
+            background-color: #A8C66C;
+            color: #2F5D3A;
+        }
+
+        .season-description {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+        }
+
+        .season-description p {
+            margin: 0;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .season-description strong {
+            color: #2F5D3A;
+        }
+
+        /* ===== PRODUCTOS ===== */
+        .products-section {
+            width: 100%;
+            max-width: 1450px;
+            scroll-margin-top: 20px;
+        }
+
+        .products-title {
+            margin: 0 0 25px;
+            font-size: clamp(26px, 4vw, 42px);
+            color: #527A54;
+            text-align: left;
+        }
+
+        .products-layout {
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* ===== MENÚ LATERAL ===== */
+        .filters {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .filters h3 {
+            margin: 0 0 2px;
+            font-size: 20px;
+            color: #527A54;
+        }
+
+        .filter-btn {
+            width: 100%;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 20px;
+            background-color: #CCD77A;
+            color: #2F5D3A;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .filter-btn:hover {
+            background-color: #A8C66C;
+        }
+
+        .filter-btn.active {
+            background-color: #91B900;
+        }
+
+        .filter-space {
+            margin-top: 5px !important;
+        }
+
+        /* ===== TARJETAS DE PRODUCTOS ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: 1fr;
+            align-items: stretch;
+            gap: 18px;
+        }
+
+        .product-card {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            min-height: 245px;
+            padding: 14px;
+            background-color: white;
+            border-radius: 25px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-img {
+            display: block;
+            width: 100%;
+            height: 115px;
+            min-height: 115px;
+            object-fit: cover;
+            border-radius: 10px;
+            background-color: #F3E8CC;
+        }
+
+        .product-name {
+            min-height: 23px;
+            line-height: 23px;
+            margin: 7px 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: #2F5D3A;
+        }
+
+        .product-info {
+            margin: 0;
+            padding: 7px 5px;
+            border-radius: 9px;
+            background-color: #527A54;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .product-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 7px;
+            min-height: 35px;
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty button {
+            width: 27px;
+            height: 27px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 8px;
+            background-color: #FFC400;
+            color: #2F5D3A;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .qty button:hover {
+            background-color: #E6B000;
+        }
+
+        .qty span {
+            min-width: 18px;
+            text-align: center;
+            font-size: 19px;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .btn-buy {
+            padding: 7px 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2F5D3A;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-buy:hover {
+            background-color: #26492E;
+        }
+
+        .toast {
+            position: absolute;
+            left: 50%;
+            bottom: 52px;
+            width: calc(100% - 20px);
+            transform: translate(-50%, 12px);
+            padding: 7px 10px;
+            border-radius: 6px;
+            background-color: #2F5D3A;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.3;
+            white-space: normal;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            z-index: 2;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            padding: 30px;
+            color: #527A54;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ===== GALERÍA DE RECETAS ===== */
+        .gallery-section {
+            width: 100%;
+            max-width: 1200px;
+            scroll-margin-top: 20px;
+        }
+
+        .gallery-title {
+            margin: 0 0 18px;
+            font-size: 26px;
+            color: #2F5D3A;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .recipe-card {
+            position: relative;
+            width: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recipe-figure {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+        }
+
+        .recipe-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .recipe-card:hover .recipe-img {
+            transform: scale(1.06);
+        }
+
+        .recipe-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 8px 10px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .btn-recipe {
+            margin: 10px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            background-color: #A8C66C;
+            color: #2F5D3A;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-recipe:hover {
+            background-color: #D9D9D9;
+            color: #555;
+        }
+
+        .gallery-more {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 4px;
+            background-color: #2F5D3A;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .gallery-more:hover {
+            background-color: #26492E;
+        }
+
+        /* ===== RESPONSIVE: TABLETS Y PANTALLAS MEDIANAS ===== */
+        @media (max-width: 1100px) {
+            .products-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .products-layout {
+                grid-template-columns: 200px minmax(0, 1fr);
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .header {
+                padding-left: 3%;
+                padding-right: 3%;
+            }
+        }
+
+        /* ===== RESPONSIVE: TABLETS PEQUEÑAS ===== */
+        @media (max-width: 800px) {
+            .header {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .products-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .filters {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .filters h3 {
+                grid-column: 1 / -1;
+            }
+
+            .filter-space {
+                margin-top: 5px !important;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main {
+                padding: 28px 3%;
+            }
+
+            .map-content {
+                grid-template-columns: 1fr;
+            }
+
+            .establishment-card,
+            .season-card {
+                padding: 22px;
+            }
+
+            .establishment-image,
+            .season-image {
+                max-height: 360px;
+            }
+
+            .season-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .season-calendar {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ===== RESPONSIVE: CELULARES ===== */
+        @media (max-width: 560px) {
+            .header {
+                padding: 12px;
+                gap: 12px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .brand-logo {
+                width: 24px;
+                height: 24px;
+            }
+
+            .header-actions {
+                gap: 7px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .lang-btn {
+                padding: 0 10px;
+                font-size: 11px;
+            }
+
+            .main {
+                padding: 25px 14px;
+                gap: 35px;
+            }
+
+            .avatar-upload {
+                width: 120px;
+                height: 120px;
+            }
+
+            .login-title {
+                font-size: 24px;
+            }
+
+            .products-title {
+                font-size: 27px;
+                text-align: center;
+            }
+
+            .filters {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .filters h3 {
+                grid-column: 1 / -1;
+                font-size: 18px;
+            }
+
+            .filter-btn {
+                font-size: 12px;
+                padding: 9px 5px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .product-card {
+                min-height: 220px;
+                padding: 9px;
+                border-radius: 17px;
+            }
+
+            .product-img {
+                height: 90px;
+            }
+
+            .product-name {
+                font-size: 14px;
+            }
+
+            .product-info {
+                font-size: 9px;
+                padding: 6px 3px;
+            }
+
+            .product-actions {
+                gap: 4px;
+                padding-top: 10px;
+            }
+
+            .qty {
+                gap: 3px;
+            }
+
+            .qty button {
+                width: 23px;
+                height: 23px;
+                font-size: 15px;
+            }
+
+            .qty span {
+                font-size: 15px;
+            }
+
+            .btn-buy {
+                padding: 7px 8px;
+                font-size: 10px;
+            }
+
+            .gallery-title {
+                font-size: 22px;
+            }
+
+            .recipe-card {
+                width: calc(50% - 10px);
+                min-width: 135px;
+            }
+
+            .map-illustration {
+                min-height: 280px;
+            }
+
+            .map-establishment,
+            .establishment-card,
+            .season-card {
+                padding: 18px;
+            }
+
+            .establishment-info p,
+            .establishment-offer-list,
+            .season-description p {
+                font-size: 14px;
+            }
+
+            .establishment-offer-list {
+                padding-left: 18px;
+            }
+
+            .establishment-image,
+            .season-image {
+                max-height: 280px;
+            }
+
+            .breadcrumbs {
+                font-size: 13px;
+            }
+        }
+
+        /* ===== RESPONSIVE: CELULARES MUY PEQUEÑOS ===== */
+        @media (max-width: 380px) {
+            .header {
+                gap: 10px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                gap: 9px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .avatar-small {
+                width: 34px;
+                height: 34px;
+            }
+
+            .header-btn {
+                width: 34px;
+                height: 34px;
+            }
+
+            .lang-btn {
+                height: 34px;
+                font-size: 9px;
+                padding: 0 7px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card {
+                min-height: 250px;
+                padding: 13px;
+            }
+
+            .product-img {
+                height: 130px;
+                min-height: 130px;
+            }
+
+            .product-name {
+                font-size: 16px;
+            }
+
+            .product-info {
+                font-size: 11px;
+            }
+
+            .btn-buy {
+                font-size: 12px;
+            }
+
+            .qty button {
+                width: 27px;
+                height: 27px;
+            }
+
+            .qty span {
+                font-size: 18px;
+            }
+
+            .recipe-card {
+                width: 100%;
+            }
+        }
+    </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rakinakuy | Mapa de ferias y negocios</title>
@@ -13,7 +1418,1038 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
+
 <body>
+
+    <!-- ===== BARRA DE NAVEGACIÓN ===== -->
+    <header class="header">
+
+        <a href="#inicio" class="brand" aria-label="Logotipo de Rakinakuy - Ir al inicio">
+            <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22V12"/>
+                <path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8"/>
+                <path d="M12 15c0-4 4-7 9-7 0 5-3 7-9 7"/>
+                <path d="M5 22h14"/>
+            </svg>
+            <span>Rakinakuy</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+            <a href="#inicio" id="nav-inicio">INICIO</a>
+            <a href="#compra" id="nav-compra">COMPRA</a>
+            <a href="#mapa" id="nav-mapa">MAPA</a>
+            <a href="#recetas" id="nav-recetas">RECETAS</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button type="button" class="header-btn" id="cart-btn"
+                    aria-label="Carrito de compras">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.5"/>
+                    <circle cx="18" cy="20" r="1.5"/>
+                    <path d="M2 3h3l2.4 11.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/>
+                </svg>
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+
+            <button type="button" class="profile-btn" id="profile-btn"
+                    aria-label="Perfil de usuario">
+                <img class="avatar-small"
+                     id="header-avatar-img"
+                     src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=80&h=80&fit=crop"
+                     alt="Foto de perfil del usuario">
+            </button>
+
+            <button type="button" class="lang-btn" id="lang-btn"
+                    aria-label="Cambiar idioma">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.9"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M2 12h20"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <span id="lang-label">ESPAÑOL</span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- ===== CONTENIDO ===== -->
+    <main class="main">
+
+        <!-- FOTO DE PERFIL -->
+        <div class="avatar-container" id="inicio">
+
+            <label for="avatar-input" class="avatar-upload"
+                   id="avatar-label"
+                   aria-label="Seleccionar foto de perfil">
+
+                <svg class="upload-icon" id="upload-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M12 16V4"/>
+                    <path d="m7 9 5-5 5 5"/>
+                    <path d="M20 16.5v3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-3"/>
+                </svg>
+
+                <img id="avatar-preview"
+                     class="avatar-preview"
+                     alt="Vista previa de la foto de perfil">
+            </label>
+
+            <input type="file" id="avatar-input" accept="image/*">
+            <p class="avatar-text" id="avatar-text">
+                Selecciona tu foto de perfil
+            </p>
+        </div>
+
+        <!-- FORMULARIO DE INICIO DE SESIÓN -->
+        <section class="login-card">
+
+            <h1 class="login-title" id="login-title">
+                Iniciar sesión
+            </h1>
+
+            <form class="login-form" id="login-form" novalidate>
+
+                <div class="field">
+                    <label for="usuario" id="label-usuario">
+                        Nombre de usuario:
+                    </label>
+                    <input type="text" id="usuario" name="usuario"
+                           autocomplete="username" required>
+                </div>
+
+                <div class="field">
+                    <label for="contrasena" id="label-contrasena">
+                        Contraseña:
+                    </label>
+                    <input type="password" id="contrasena" name="contrasena"
+                           autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn-login" id="btn-login">
+                    Iniciar sesión
+                </button>
+
+            </form>
+        </section>
+
+        <!-- ===== MAPA DE ESTABLECIMIENTOS ===== -->
+        <section class="map-section" id="mapa">
+
+            <h2 class="map-title">Mapa de establecimientos</h2>
+
+            <p class="map-description">
+                Explora los establecimientos y conoce dónde encontrar productos naturales.
+            </p>
+
+            <div class="map-content">
+
+                <!-- REPRESENTACIÓN VISUAL DEL MAPA -->
+                <div class="map-illustration" aria-label="Mapa ilustrativo de establecimientos">
+
+                    <span class="map-area area-one">Zona norte</span>
+                    <span class="map-area area-two">Zona sur</span>
+
+                    <div class="map-marker">
+                        <div class="map-marker-icon">
+                            <span>⌂</span>
+                        </div>
+                        <span class="map-marker-label">Granja Ramírez</span>
+                    </div>
+
+                </div>
+
+                <!-- INFORMACIÓN DEL ESTABLECIMIENTO -->
+                <article class="map-establishment">
+
+                    <h3>Granja Ramírez</h3>
+
+                    <p>
+                        Encuentra productos naturales y frescos de este establecimiento.
+                        Selecciona el botón para conocer más información.
+                    </p>
+
+                    <p>
+                        <strong>Ubicación:</strong> Cochabamba, Bolivia
+                    </p>
+
+                    <a class="establishment-link" href="#establecimiento-granja-ramirez">
+                        Ver establecimiento
+                    </a>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===== PERFIL DEL ESTABLECIMIENTO ===== -->
+        <section class="establishment-section" id="establecimiento-granja-ramirez">
+
+            <!-- BREADCRUMB: MAPA > NOMBRE DEL ESTABLECIMIENTO -->
+            <nav class="breadcrumbs" aria-label="Ruta de navegación">
+                <a href="#mapa">Mapa</a>
+                <span class="breadcrumb-separator" aria-hidden="true">&gt;</span>
+                <span class="breadcrumb-current" aria-current="page">
+                    Granja Ramírez
+                </span>
+            </nav>
+
+            <article class="establishment-card">
+
+                <div class="establishment-banner">
+                    <img class="establishment-image"
+                         src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&h=600&fit=crop"
+                         alt="Campo de cultivo de Granja Ramírez">
+
+                    <h2 class="establishment-banner-title">Granja Ramírez</h2>
+                </div>
+
+                <div class="establishment-info">
+
+                    <p>
+                        Granja Ramírez es un emprendimiento agrícola familiar dedicado al cultivo sostenible y la comercialización directa de alimentos frescos. Su actividad comercial se centra en abastecer a hogares y comercios locales con cosechas de temporada seleccionadas del campo, garantizando frescura, trazabilidad y precios justos sin intermediarios.
+                    </p>
+
+                    <h3 class="establishment-subtitle">Ofrece</h3>
+
+                    <ul class="establishment-offer-list">
+                        <li><strong>Frutas frescas de temporada:</strong> manzana, banana, naranja, limón, fresa, uva, piña, mango, sandía, papaya, durazno y pera.</li>
+                        <li><strong>Verduras y hortalizas naturales:</strong> cosechadas diariamente sin conservantes ni procesos industriales.</li>
+                        <li><strong>Hierbas aromáticas y productos de huerta:</strong> insumos frescos listos para preparaciones caseras y saludables.</li>
+                        <li><strong>Venta directa al por menor y por mayor:</strong> atención personalizada para familias, tiendas de barrio y emprendimientos gastronómicos.</li>
+                        <li><strong>Armado de canastas saludables:</strong> selección variada de productos naturales según disponibilidad de cosecha.</li>
+                    </ul>
+
+                    <div class="establishment-detail">
+                        <span><strong>Tipo de establecimiento:</strong> Granja</span>
+                        <span><strong>Ubicación:</strong> Cochabamba, Bolivia</span>
+                        <span><strong>Productos:</strong> Frutas y verduras</span>
+                    </div>
+
+                    <a class="back-map-link" href="#mapa">
+                        <span aria-hidden="true">←</span>
+                        Volver al mapa
+                    </a>
+
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== CALENDARIO DE TEMPORADA ===== -->
+        <section class="season-section" id="calendario-temporada">
+
+            <article class="season-card">
+
+                <!-- BANNER DE PRODUCTOS DE TEMPORADA -->
+                <div class="season-banner">
+                    <img class="season-image"
+                         src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=1100&h=620&fit=crop"
+                         alt="Variedad de frutas y verduras frescas de temporada">
+
+                    <h2 class="season-title">Calendario de temporada</h2>
+                </div>
+
+                <!-- CALENDARIO Y DESCRIPCIÓN -->
+                <div class="season-layout">
+
+                    <div class="season-calendar" aria-label="Calendario de temporada de diciembre">
+                        <div class="season-calendar-header">Temporada</div>
+                        <div class="season-calendar-body">
+                            <span class="season-month">DIC</span>
+                            <div class="season-calendar-grid" aria-hidden="true">
+                                <span>L</span>
+                                <span>M</span>
+                                <span>M</span>
+                                <span>J</span>
+                                <span>V</span>
+                                <span>S</span>
+                                <span>D</span>
+                                <span>1</span>
+                                <span class="highlight">2</span>
+                                <span>3</span>
+                                <span>4</span>
+                                <span class="highlight">5</span>
+                                <span>6</span>
+                                <span>7</span>
+                                <span>8</span>
+                                <span>9</span>
+                                <span class="highlight">10</span>
+                                <span>11</span>
+                                <span>12</span>
+                                <span class="highlight">13</span>
+                                <span>14</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="season-description">
+                        <p>
+                            Durante el mes de diciembre, las cosechas locales alcanzan su mejor punto de maduración, sabor y valor nutricional. En frutas de temporada destacan la <strong>fresa</strong>, el <strong>durazno</strong>, la <strong>uva</strong>, el <strong>mango</strong>, la <strong>piña</strong>, la <strong>sandía</strong> y la <strong>papaya</strong>, ideales para consumir frescas o en preparaciones naturales.
+                        </p>
+                        <p>
+                            En cuanto a verduras y hortalizas frescas, la producción de diciembre ofrece abundante <strong>tomate</strong>, <strong>choclo</strong>, <strong>zapallo</strong>, <strong>lechuga</strong> y <strong>zanahoria</strong>, cosechados directamente de productores locales para abastecer tu mesa con alimentos frescos y de temporada.
+                        </p>
+                    </div>
+
+                </div>
+
+            </article>
+        </section>
+
+        <!-- ===== PRODUCTOS ===== -->
+        <section class="products-section" id="compra">
+
+            <h2 class="products-title" id="products-title">
+                Encuentra tu producto natural
+            </h2>
+
+            <div class="products-layout">
+
+                <!-- MENÚ LATERAL -->
+                <aside class="filters">
+
+                    <h3 id="sort-title">Ordenar:</h3>
+
+                    <button type="button"
+                            class="filter-btn active sort-btn"
+                            data-sort="popular" id="sort-popular">
+                        Por más vendido
+                    </button>
+
+                    <button type="button"
+                            class="filter-btn sort-btn"
+                            data-sort="price" id="sort-price">
+                        Por precio
+                    </button>
+
+                    <h3 class="filter-space" id="filter-title">
+                        Filtrar por:
+                    </h3>
+
+                    <button type="button"
+                            class="filter-btn active category-btn"
+                            data-category="frutas" id="filter-fruits">
+                        Frutas
+                    </button>
+
+                    <button type="button"
+                            class="filter-btn category-btn"
+                            data-category="verduras" id="filter-vegetables">
+                        Verduras
+                    </button>
+
+                    <button type="button"
+                            class="filter-btn category-btn"
+                            data-category="otros" id="filter-other">
+                        Otros
+                    </button>
+
+                </aside>
+
+                <!-- TARJETAS DE PRODUCTOS -->
+                <div class="products-grid" id="products-grid"></div>
+
+            </div>
+        </section>
+
+        <!-- ===== GALERÍA DE RECETAS ===== -->
+        <section class="gallery-section" id="recetas">
+
+            <h2 class="gallery-title" id="gallery-title">
+                Recetas por Rakinakuy
+            </h2>
+
+            <div class="gallery-grid" id="gallery-grid">
+
+                <article class="recipe-card">
+                    <div class="recipe-figure">
+                        <img class="recipe-img"
+                             src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop"
+                             alt="Ensalada de frutas">
+                        <div class="recipe-overlay">Ensalada de frutas</div>
+                    </div>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de frutas">
+                        Ver receta
+                    </button>
+                </article>
+
+                <article class="recipe-card">
+                    <div class="recipe-figure">
+                        <img class="recipe-img"
+                             src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop"
+                             alt="Ensalada de arroz y pollo">
+                        <div class="recipe-overlay">Ensalada de arroz y pollo</div>
+                    </div>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de arroz y pollo">
+                        Ver receta
+                    </button>
+                </article>
+
+                <article class="recipe-card">
+                    <div class="recipe-figure">
+                        <img class="recipe-img"
+                             src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop"
+                             alt="Ensalada de primavera">
+                        <div class="recipe-overlay">Ensalada de primavera</div>
+                    </div>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de primavera">
+                        Ver receta
+                    </button>
+                </article>
+
+                <article class="recipe-card">
+                    <div class="recipe-figure">
+                        <img class="recipe-img"
+                             src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&h=300&fit=crop"
+                             alt="Ensalada de pollo y verduras">
+                        <div class="recipe-overlay">Ensalada de pollo y verduras</div>
+                    </div>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de pollo y verduras">
+                        Ver receta
+                    </button>
+                </article>
+
+                <article class="recipe-card">
+                    <div class="recipe-figure">
+                        <img class="recipe-img"
+                             src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=300&fit=crop"
+                             alt="Ensalada de atún">
+                        <div class="recipe-overlay">Ensalada de atún</div>
+                    </div>
+                    <button type="button" class="btn-recipe"
+                            data-receta="Ensalada de atún">
+                        Ver receta
+                    </button>
+                </article>
+
+            </div>
+
+            <button type="button" class="gallery-more" id="gallery-more">
+                Ver más recetas
+            </button>
+
+        </section>
+
+    </main>
+
+    <script>
+        /* ===== PRODUCTOS ===== */
+
+        const productos = [
+            {
+                nombre: "Manzana",
+                precio: 4,
+                popularidad: 10,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Banana",
+                precio: 5,
+                popularidad: 9,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Naranja",
+                precio: 3,
+                popularidad: 8,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1547514701-42782101795e?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Limón",
+                precio: 2,
+                popularidad: 7,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1590502593747-42a996133562?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Fresa",
+                precio: 2,
+                popularidad: 6,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Uva",
+                precio: 10,
+                popularidad: 5,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Piña",
+                precio: 8,
+                popularidad: 4,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Mango",
+                precio: 7,
+                popularidad: 3,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Sandía",
+                precio: 30,
+                popularidad: 2,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1563114773-84221bd62daa?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Papaya",
+                precio: 15,
+                popularidad: 1,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Durazno",
+                precio: 5,
+                popularidad: 1,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1629828874514-c1e5103e6c1a?w=300&h=200&fit=crop"
+            },
+            {
+                nombre: "Pera",
+                precio: 4,
+                popularidad: 1,
+                categoria: "frutas",
+                imagen: "https://images.unsplash.com/photo-1519996529931-28324d6a630e?w=300&h=200&fit=crop"
+            }
+        ];
+
+        /* ===== TEXTOS EN LOS TRES IDIOMAS ===== */
+
+        const traducciones = {
+            es: {
+                boton: "ESPAÑOL",
+                navInicio: "INICIO",
+                navCompra: "COMPRA",
+                navMapa: "MAPA",
+                navRecetas: "RECETAS",
+                titulo: "Iniciar sesión",
+                etiquetaUsuario: "Nombre de usuario:",
+                etiquetaContrasena: "Contraseña:",
+                botonLogin: "Iniciar sesión",
+                textoAvatar: "Selecciona tu foto de perfil",
+                etiquetaAvatar: "Seleccionar foto de perfil",
+                tituloProductos: "Encuentra tu producto natural",
+                ordenar: "Ordenar:",
+                popular: "Por más vendido",
+                precio: "Por precio",
+                filtrar: "Filtrar por:",
+                frutas: "Frutas",
+                verduras: "Verduras",
+                otros: "Otros",
+                comprar: "Comprar",
+                tituloGaleria: "Recetas por Rakinakuy",
+                verReceta: "Ver receta",
+                verMas: "Ver más recetas",
+                alertaImagen: "Por favor, selecciona una imagen válida.",
+                alertaVacio: "Por favor, completa tu nombre de usuario y contraseña.",
+                alertaCantidad: "La cantidad es 0. Elige al menos 1 con el botón + para agregar al carrito.",
+                confirmado: "¡Agregado al carrito!",
+                carritoVacio: "Tu carrito está vacío.",
+                carritoResumen: "Tu carrito:",
+                carritoTotal: "Total",
+                unidades: "unidades",
+                alertaReceta: "Receta oficial Rakinakuy:",
+                masRecetas: "Más recetas oficiales de Rakinakuy próximamente.",
+                sinProductos: "No hay productos disponibles en esta categoría."
+            },
+
+            qu: {
+                boton: "QUECHUA",
+                navInicio: "QALLARIY",
+                navCompra: "RANTIY",
+                navMapa: "MAPA",
+                navRecetas: "RUWAYKUNA",
+                titulo: "Yaykuy",
+                etiquetaUsuario: "Sutiyki:",
+                etiquetaContrasena: "Pakasqa simi:",
+                botonLogin: "Yaykuy",
+                textoAvatar: "Akllay qhawachikuyniykita",
+                etiquetaAvatar: "Akllay qhawachikuyniykita",
+                tituloProductos: "Rurukuna",
+                ordenar: "Ordenay:",
+                popular: "Aswan rant'isqa",
+                precio: "Chaninman hina",
+                filtrar: "Akllay:",
+                frutas: "Misk'i rurukuna",
+                verduras: "Yurakuna",
+                otros: "Wakinkuna",
+                comprar: "Rantiy",
+                tituloGaleria: "Rakinakuy ruwaykuna",
+                verReceta: "Ruwayta qhaway",
+                verMas: "Astawan ruwaykunata qhaway",
+                alertaImagen: "Akllay huk valida siq'i.",
+                alertaVacio: "Hunt'achiy sutiykita hinaspa pakasqa simita.",
+                alertaCantidad: "Hayk'a 0. Akllay hukmanta +wan carritoman yapay.",
+                confirmado: "¡Carritoman yapasqa!",
+                carritoVacio: "Carritoyki ch'usaqmi.",
+                carritoResumen: "Carritoyki:",
+                carritoTotal: "Llapan",
+                unidades: "unidadkuna",
+                alertaReceta: "Rakinakuy ruway:",
+                masRecetas: "Astawan Rakinakuy ruwaykuna hamunqa.",
+                sinProductos: "Kay t'aqapi mana rurukuna kanchu."
+            },
+
+            ay: {
+                boton: "AYMARA",
+                navInicio: "QALLTAÑA",
+                navCompra: "ALAÑA",
+                navMapa: "MAPA",
+                navRecetas: "PHUQHAÑANAKA",
+                titulo: "Mantaña",
+                etiquetaUsuario: "Sutima:",
+                etiquetaContrasena: "Imantaña aru:",
+                botonLogin: "Mantaña",
+                textoAvatar: "Ajllita qhawachawi",
+                etiquetaAvatar: "Ajllita qhawachawi",
+                tituloProductos: "Achuñanaka",
+                ordenar: "Sichthapim:",
+                popular: "Juk'ampi alata",
+                precio: "Chaniparjama",
+                filtrar: "Ajllita:",
+                frutas: "Achunaka",
+                verduras: "Ch'uxña achunaka",
+                otros: "Yaqhanaka",
+                comprar: "Alaña",
+                tituloGaleria: "Rakinakuy phuqhañanaka",
+                verReceta: "Phuqhaña uñjaña",
+                verMas: "Juk'ampi phuqhañanaka uñjaña",
+                alertaImagen: "Ajllita huk valida samana.",
+                alertaVacio: "Phuqhachta sutima ukhamaraki imantaña aru.",
+                alertaCantidad: "Qhawqha 0. Ajllita mä + ukamp carritoruw yapxataña.",
+                confirmado: "¡Carritoruw yapxataña!",
+                carritoVacio: "Carritomax q'umaraquiwa.",
+                carritoResumen: "Carritomaxa:",
+                carritoTotal: "Taqpacha",
+                unidades: "unidadanaka",
+                alertaReceta: "Rakinakuy phuqhaña:",
+                masRecetas: "Juk'ampi Rakinakuy phuqhañanaka jutani.",
+                sinProductos: "Aka t'aqanxa janiw achunaka utjkiti."
+            }
+        };
+
+        const ordenIdiomas = ["es", "qu", "ay"];
+        let idiomaActual = 0;
+
+        function textos() {
+            return traducciones[ordenIdiomas[idiomaActual]];
+        }
+
+        /* ===== ELEMENTOS DEL DOCUMENTO ===== */
+
+        const langBtn = document.getElementById("lang-btn");
+        const langLabel = document.getElementById("lang-label");
+        const profileBtn = document.getElementById("profile-btn");
+        const headerAvatarImg = document.getElementById("header-avatar-img");
+
+        const navInicio = document.getElementById("nav-inicio");
+        const navCompra = document.getElementById("nav-compra");
+        const navMapa = document.getElementById("nav-mapa");
+        const navRecetas = document.getElementById("nav-recetas");
+
+        const avatarText = document.getElementById("avatar-text");
+        const avatarLabel = document.getElementById("avatar-label");
+
+        const loginTitle = document.getElementById("login-title");
+        const labelUsuario = document.getElementById("label-usuario");
+        const labelContrasena = document.getElementById("label-contrasena");
+        const btnLogin = document.getElementById("btn-login");
+
+        const productsTitle = document.getElementById("products-title");
+        const sortTitle = document.getElementById("sort-title");
+        const filterTitle = document.getElementById("filter-title");
+
+        const sortPopular = document.getElementById("sort-popular");
+        const sortPrice = document.getElementById("sort-price");
+
+        const filterFruits = document.getElementById("filter-fruits");
+        const filterVegetables = document.getElementById("filter-vegetables");
+        const filterOther = document.getElementById("filter-other");
+
+        const galleryTitle = document.getElementById("gallery-title");
+        const recipeButtons = document.querySelectorAll(".btn-recipe");
+        const galleryMore = document.getElementById("gallery-more");
+
+        /* ===== CREAR TARJETAS DE PRODUCTOS ===== */
+
+        const productsGrid = document.getElementById("products-grid");
+
+        function crearProductos() {
+            productsGrid.innerHTML = "";
+
+            productos.forEach(function (producto) {
+                const tarjeta = document.createElement("article");
+
+                tarjeta.className = "product-card";
+                tarjeta.dataset.category = producto.categoria;
+                tarjeta.dataset.price = producto.precio;
+                tarjeta.dataset.popularity = producto.popularidad;
+
+                tarjeta.innerHTML = `
+                    <img class="product-img"
+                         src="${producto.imagen}"
+                         alt="${producto.nombre}">
+
+                    <h3 class="product-name">
+                        ${producto.nombre}
+                    </h3>
+
+                    <p class="product-info">
+                        ${producto.precio} Bs
+                    </p>
+
+                    <div class="product-actions">
+                        <div class="qty">
+                            <button type="button" class="qty-plus"
+                                    aria-label="Agregar uno">+</button>
+                            <span class="qty-value">0</span>
+                        </div>
+
+                        <button type="button" class="btn-buy">
+                            ${textos().comprar}
+                        </button>
+                    </div>
+
+                    <span class="toast" aria-live="polite"></span>
+                `;
+
+                const valor = tarjeta.querySelector(".qty-value");
+                const btnMas = tarjeta.querySelector(".qty-plus");
+                const btnComprar = tarjeta.querySelector(".btn-buy");
+
+                btnMas.addEventListener("click", function () {
+                    let cantidad = parseInt(valor.textContent, 10) || 0;
+                    valor.textContent = cantidad + 1;
+                });
+
+                btnComprar.addEventListener("click", function () {
+                    const cantidad = parseInt(valor.textContent, 10) || 0;
+
+                    if (cantidad === 0) {
+                        mostrarConfirmacion(tarjeta, textos().alertaCantidad);
+                        return;
+                    }
+
+                    agregarAlCarrito(
+                        producto.nombre,
+                        producto.precio,
+                        cantidad
+                    );
+
+                    mostrarConfirmacion(tarjeta, textos().confirmado);
+                    valor.textContent = "0";
+                });
+
+                productsGrid.appendChild(tarjeta);
+            });
+        }
+
+        /* ===== CAMBIAR IDIOMA ===== */
+
+        function aplicarIdioma(codigo) {
+            const t = traducciones[codigo];
+
+            document.documentElement.lang = codigo;
+
+            langLabel.textContent = t.boton;
+
+            navInicio.textContent = t.navInicio;
+            navCompra.textContent = t.navCompra;
+            navMapa.textContent = t.navMapa;
+            navRecetas.textContent = t.navRecetas;
+
+            loginTitle.textContent = t.titulo;
+            labelUsuario.textContent = t.etiquetaUsuario;
+            labelContrasena.textContent = t.etiquetaContrasena;
+            btnLogin.textContent = t.botonLogin;
+
+            avatarText.textContent = t.textoAvatar;
+            avatarLabel.setAttribute("aria-label", t.etiquetaAvatar);
+
+            productsTitle.textContent = t.tituloProductos;
+            sortTitle.textContent = t.ordenar;
+            filterTitle.textContent = t.filtrar;
+
+            sortPopular.textContent = t.popular;
+            sortPrice.textContent = t.precio;
+
+            filterFruits.textContent = t.frutas;
+            filterVegetables.textContent = t.verduras;
+            filterOther.textContent = t.otros;
+
+            document.querySelectorAll(".btn-buy").forEach(function (b) {
+                b.textContent = t.comprar;
+            });
+
+            const mensajeVacio = productsGrid.querySelector(".empty-message");
+            if (mensajeVacio) {
+                mensajeVacio.textContent = t.sinProductos;
+            }
+
+            galleryTitle.textContent = t.tituloGaleria;
+
+            recipeButtons.forEach(function (b) {
+                b.textContent = t.verReceta;
+            });
+
+            galleryMore.textContent = t.verMas;
+        }
+
+        langBtn.addEventListener("click", function () {
+            idiomaActual = (idiomaActual + 1) % ordenIdiomas.length;
+            aplicarIdioma(ordenIdiomas[idiomaActual]);
+        });
+
+        /* ===== FOTO DE PERFIL ===== */
+
+        const avatarInput = document.getElementById("avatar-input");
+        const avatarPreview = document.getElementById("avatar-preview");
+        const uploadIcon = document.getElementById("upload-icon");
+
+        profileBtn.addEventListener("click", function () {
+            document.getElementById("inicio").scrollIntoView({ behavior: "smooth" });
+        });
+
+        avatarInput.addEventListener("change", function (event) {
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert(textos().alertaImagen);
+                return;
+            }
+
+            const imageURL = URL.createObjectURL(file);
+
+            avatarPreview.src = imageURL;
+            avatarPreview.style.display = "block";
+            uploadIcon.style.display = "none";
+            headerAvatarImg.src = imageURL;
+        });
+
+        /* ===== VALIDACIÓN DEL LOGIN ===== */
+
+        const loginForm = document.getElementById("login-form");
+
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const contrasena = document.getElementById("contrasena").value;
+
+            if (!usuario || !contrasena) {
+                alert(textos().alertaVacio);
+                return;
+            }
+
+            console.log("Intento de inicio de sesión:", usuario);
+            alert("Datos completados correctamente.");
+        });
+
+        /* ===== CARRITO DE COMPRAS ===== */
+
+        const cartCount = document.getElementById("cart-count");
+        const cartBtn = document.getElementById("cart-btn");
+
+        let carrito = [];
+        let totalUnidades = 0;
+
+        function actualizarIndicador() {
+            cartCount.textContent = totalUnidades;
+            cartCount.style.display =
+                totalUnidades === 0 ? "none" : "block";
+
+            cartCount.classList.add("pulso");
+
+            setTimeout(function () {
+                cartCount.classList.remove("pulso");
+            }, 200);
+        }
+
+        function mostrarConfirmacion(tarjeta, mensaje) {
+            const toast = tarjeta.querySelector(".toast");
+
+            if (!toast) return;
+
+            toast.textContent = mensaje;
+            toast.classList.add("visible");
+
+            clearTimeout(toast._timer);
+
+            toast._timer = setTimeout(function () {
+                toast.classList.remove("visible");
+            }, 1800);
+        }
+
+        function agregarAlCarrito(nombre, precio, cantidad) {
+            const existente = carrito.find(function (item) {
+                return item.nombre === nombre;
+            });
+
+            if (existente) {
+                existente.cantidad += cantidad;
+            } else {
+                carrito.push({
+                    nombre: nombre,
+                    precio: precio,
+                    cantidad: cantidad
+                });
+            }
+
+            totalUnidades += cantidad;
+            actualizarIndicador();
+        }
+
+        cartBtn.addEventListener("click", function () {
+            const t = textos();
+
+            if (carrito.length === 0) {
+                alert(t.carritoVacio);
+                return;
+            }
+
+            let total = 0;
+            let lineas = t.carritoResumen + "\n\n";
+
+            carrito.forEach(function (item) {
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+
+                lineas += "• " + item.nombre + " — " +
+                    item.cantidad + " " + t.unidades +
+                    " — " + subtotal + " Bs\n";
+            });
+
+            lineas += "\n" + t.carritoTotal + ": " + total + " Bs";
+
+            alert(lineas);
+        });
+
+        /* ===== ORDENAR Y FILTRAR PRODUCTOS ===== */
+
+        const sortButtons = document.querySelectorAll(".sort-btn");
+        const categoryButtons = document.querySelectorAll(".category-btn");
+
+        let ordenActual = "popular";
+        let categoriaActual = "frutas";
+
+        function actualizarProductos() {
+            const tarjetas = Array.from(
+                productsGrid.querySelectorAll(".product-card")
+            );
+
+            const mensajePrevio = productsGrid.querySelector(".empty-message");
+            if (mensajePrevio) {
+                mensajePrevio.remove();
+            }
+
+            const productosVisibles = tarjetas.filter(function (tarjeta) {
+                return tarjeta.dataset.category === categoriaActual;
+            });
+
+            productosVisibles.sort(function (a, b) {
+                if (ordenActual === "price") {
+                    return Number(a.dataset.price) -
+                           Number(b.dataset.price);
+                }
+
+                return Number(b.dataset.popularity) -
+                       Number(a.dataset.popularity);
+            });
+
+            tarjetas.forEach(function (tarjeta) {
+                tarjeta.style.display = "none";
+            });
+
+            if (productosVisibles.length === 0) {
+                const mensaje = document.createElement("p");
+                mensaje.className = "empty-message";
+                mensaje.textContent = textos().sinProductos;
+                productsGrid.appendChild(mensaje);
+                return;
+            }
+
+            productosVisibles.forEach(function (tarjeta) {
+                tarjeta.style.display = "flex";
+                productsGrid.appendChild(tarjeta);
+            });
+        }
+
+        sortButtons.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                ordenActual = boton.dataset.sort;
+
+                sortButtons.forEach(function (b) {
+                    b.classList.remove("active");
+                });
+
+                boton.classList.add("active");
+
+                actualizarProductos();
+            });
+        });
+
+        categoryButtons.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                categoriaActual = boton.dataset.category;
+
+                categoryButtons.forEach(function (b) {
+                    b.classList.remove("active");
+                });
+
+                boton.classList.add("active");
+
+                actualizarProductos();
+            });
+        });
+
+        /* ===== RECETAS ===== */
+
+        recipeButtons.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                alert(textos().alertaReceta + " " + boton.dataset.receta);
+            });
+        });
+
+        galleryMore.addEventListener("click", function () {
+            alert(textos().masRecetas);
+        });
+
+        /* ===== INICIO ===== */
+
+        crearProductos();
+        aplicarIdioma(ordenIdiomas[idiomaActual]);
+        actualizarIndicador();
+        actualizarProductos();
+
+    </script>
+
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-fruit" viewBox="0 0 24 24"><path d="M12 7c-5-5-11 0-9 7 1 5 4 8 7 6 1-1 3-1 4 0 3 2 6-1 7-6 2-7-4-12-9-7Z M12 7c0-3 2-5 5-5M12 5 10 2"/></symbol>
 <symbol id="i-veg" viewBox="0 0 24 24"><path d="M12 5c-3 0-9 4-9 9a9 7 0 0 0 18 0c0-5-6-9-9-9Z M12 5c-4 4-5 10 0 16m0-16c4 4 5 10 0 16M12 5V1m0 4L8 1m4 4 4-4"/></symbol>
