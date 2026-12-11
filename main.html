@@ -106,4 +106,574 @@ document.getElementById('reset').addEventListener('click',()=>{buttons.forEach(b
 selectPlace(places[0].id);
 </script>
 </body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakinakuy - Inicio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4eed7;
+            font-family: 'Montserrat', sans-serif;
+            color: #2f5d2b;
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+        .navbar {
+            width: 100%;
+            min-height: 85px;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #2c5e2e;
+        }
+
+        .navbar a {
+            text-decoration: none;
+        }
+
+        .nav-logo {
+            color: #f4eed7;
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #f4eed7;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #9dc627;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon {
+            color: #f4eed7;
+            font-size: 1.2rem;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* FOCO VISIBLE PARA NAVEGACIÓN CON TECLADO */
+        .navbar a:focus-visible,
+        .language-selector select:focus-visible {
+            outline: 2px solid #9dc627;
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* SELECTOR DE IDIOMA */
+        .language-selector {
+            background-color: #9dc627;
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 34px;
+            transition: background-color 0.2s ease;
+        }
+
+        .language-selector:hover {
+            background-color: #8eb520;
+        }
+
+        .language-selector > i {
+            font-size: 1rem;
+            color: #2c5e2e;
+        }
+
+        .language-selector select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .language-selector select option {
+            background-color: #ffffff;
+            color: #2c5e2e;
+        }
+
+        .language-arrow {
+            font-size: 0.65rem;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        main {
+            width: 100%;
+            min-height: 250px;
+            padding: 60px 40px;
+        }
+
+        .main-title {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #366931;
+        }
+
+        /* R-32. ENCABEZADO DEL CATÁLOGO */
+        #compra {
+            scroll-margin-top: 20px;
+        }
+
+        .catalog-header {
+            width: 100%;
+            padding: 65px 40px 35px;
+            text-align: left;
+        }
+
+        .catalog-title {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #366931;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .catalog-content {
+            width: 100%;
+            padding: 0 40px 45px;
+        }
+
+        /* R-43. RECETAS - BANNER DE LA RECETA */
+        #recetas {
+            width: 100%;
+            padding: 40px 5% 70px;
+            background-color: #f4eed7;
+            scroll-margin-top: 20px;
+        }
+
+        /* BREADCRUMBS */
+        .recipe-breadcrumb {
+            max-width: 1364px;
+            margin: 0 auto 25px;
+            color: #18552e;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .recipe-container {
+            max-width: 1364px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 28px 28px 0 0;
+            overflow: visible;
+        }
+
+        /* BANNER DE LA RECETA */
+        .recipe-banner-frame {
+            width: 100%;
+            height: 356px;
+            padding: 16px;
+            background-color: #ffffff;
+            border-radius: 30px;
+            position: relative;
+            z-index: 1;
+
+            /* MARCO BLANCO Y SOMBRA INFERIOR */
+            box-shadow: 0 18px 25px -8px rgba(0, 0, 0, 0.20);
+        }
+
+        /* FOTOGRAFÍA SIN DEFORMACIONES */
+        .recipe-banner {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 19px;
+        }
+
+        /* R-43. TÍTULO CENTRADO DE LA RECETA */
+        .recipe-title-container {
+            width: 100%;
+            padding: 42px 25px 35px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        .recipe-title {
+            font-family: 'Fraunces', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #18552e;
+            line-height: 1.2;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        /* R-48. MAPA - DESCRIPCIÓN Y OFERTA DEL NEGOCIO */
+        #mapa {
+            width: 100%;
+            padding: 40px 5% 30px;
+            scroll-margin-top: 20px;
+        }
+
+        .business-name {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #18552e;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        /* DISEÑO RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .nav-icons {
+                gap: 12px;
+            }
+
+            main {
+                padding: 40px 20px;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .catalog-header {
+                padding: 45px 20px 25px;
+            }
+
+            .catalog-title {
+                font-size: 2rem;
+            }
+
+            .catalog-content {
+                padding: 0 20px 30px;
+            }
+
+            /* R-43 RESPONSIVE */
+            #recetas {
+                padding: 35px 20px 50px;
+            }
+
+            .recipe-breadcrumb {
+                font-size: 0.85rem;
+                margin-bottom: 20px;
+            }
+
+            .recipe-container {
+                border-radius: 20px 20px 0 0;
+            }
+
+            .recipe-banner-frame {
+                height: 230px;
+                padding: 10px;
+                border-radius: 22px;
+            }
+
+            .recipe-banner {
+                border-radius: 14px;
+            }
+
+            .recipe-title-container {
+                padding: 30px 15px;
+            }
+
+            .recipe-title {
+                font-size: 2.2rem;
+            }
+
+            /* R-48 RESPONSIVE */
+            #mapa {
+                padding: 30px 20px 20px;
+            }
+
+            .business-name {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .recipe-banner-frame {
+                height: 190px;
+            }
+
+            .recipe-title {
+                font-size: 1.8rem;
+            }
+
+            .recipe-breadcrumb {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="navbar">
+
+        <a href="#" class="nav-logo" aria-label="Inicio">
+            <i class="fa-solid fa-house"></i>
+        </a>
+
+        <nav aria-label="Navegación principal">
+            <ul class="nav-links">
+                <li><a href="#" data-es="INICIO" data-en="HOME">INICIO</a></li>
+                <li><a href="#compra" data-es="COMPRA" data-en="SHOP">COMPRA</a></li>
+                <li><a href="#" data-es="MAPA" data-en="MAP">MAPA</a></li>
+                <li><a href="#recetas" data-es="RECETAS" data-en="RECIPES">RECETAS</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+
+            <a href="#" class="cart-icon"
+               data-title-es="Carrito de compras"
+               data-title-en="Shopping cart"
+               title="Carrito de compras">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+
+            <a href="#"
+               data-title-es="Perfil de usuario"
+               data-title-en="User profile"
+               title="Perfil de usuario">
+                <img
+                    src="assets/images/usuario.png"
+                    alt="Usuario"
+                    class="user-avatar"
+                    data-alt-es="Usuario"
+                    data-alt-en="User">
+            </a>
+
+            <div class="language-selector">
+                <i class="fa-solid fa-language"></i>
+
+                <select id="language" aria-label="Seleccionar idioma">
+                    <option value="es" selected>ESPAÑOL</option>
+                    <option value="en">ENGLISH</option>
+                </select>
+
+                <i class="fa-solid fa-chevron-down language-arrow"></i>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <h1 class="main-title"
+            data-es="Iniciar sesión"
+            data-en="Log in">
+            Iniciar sesión
+        </h1>
+    </main>
+
+    <!-- R-32. CATÁLOGO DE PRODUCTOS -->
+    <section id="compra" aria-labelledby="catalog-title">
+
+        <div class="catalog-header">
+            <h2 class="catalog-title"
+                id="catalog-title"
+                data-es="Encuentra tu producto natural"
+                data-en="Find your natural product">
+                Encuentra tu producto natural
+            </h2>
+        </div>
+
+        <div class="catalog-content" id="catalogo">
+            <!-- Aquí se agregarán posteriormente los filtros y productos -->
+        </div>
+
+    </section>
+
+    <!-- R-43. RECETAS - BANNER Y TÍTULO -->
+    <section id="recetas" aria-labelledby="recipe-title">
+
+        <!-- BREADCRUMBS -->
+        <!-- NUEVO: se agregó id="recipe-breadcrumb" -->
+        <div class="recipe-breadcrumb"
+             id="recipe-breadcrumb"
+             data-es="Recetas > Recetas por la comunidad > Jugo de Naranja"
+             data-en="Recipes > Community recipes > Orange Juice">
+            Recetas &gt; Recetas por la comunidad &gt; Jugo de Naranja
+        </div>
+
+        <div class="recipe-container">
+
+            <!-- BANNER DEBAJO DE LOS BREADCRUMBS -->
+            <div class="recipe-banner-frame">
+
+                <!-- NUEVO: se agregó id="recipe-banner" -->
+                <img
+                    src="assetsimages/jugoimagen.png"
+                    id="recipe-banner"
+                    alt="Fotografía de jugo de naranja natural con naranjas frescas"
+                    class="recipe-banner"
+                    data-alt-es="Fotografía de jugo de naranja natural con naranjas frescas"
+                    data-alt-en="Photo of natural orange juice with fresh oranges">
+
+            </div>
+
+            <!-- TÍTULO CENTRADO DEBAJO DEL BANNER -->
+            <div class="recipe-title-container">
+
+                <h2 class="recipe-title"
+                    id="recipe-title"
+                    data-es="Jugo de naranja"
+                    data-en="Orange juice">
+                    Jugo de naranja
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- R-48. MAPA - NOMBRE DEL NEGOCIO -->
+    <section id="mapa" aria-labelledby="business-name">
+
+        <h2 class="business-name" id="business-name">
+            Granjas Ramirez
+        </h2>
+
+    </section>
+
+    <!-- CAMBIO DE IDIOMA -->
+    <script>
+        const languageSelector = document.getElementById('language');
+
+        /* NUEVO: DATOS DE LAS RECETAS
+           Para agregar otra receta, copia el bloque y cambia los valores. */
+        const recipes = {
+            'jugo-de-naranja': {
+                titleEs: 'Jugo de naranja',
+                titleEn: 'Orange juice',
+                breadcrumbEs: 'Recetas > Recetas por la comunidad > Jugo de Naranja',
+                breadcrumbEn: 'Recipes > Community recipes > Orange Juice',
+                image: 'assetsimages/jugoimagen.png',
+                altEs: 'Fotografía de jugo de naranja natural con naranjas frescas',
+                altEn: 'Photo of natural orange juice with fresh oranges'
+            }
+        };
+
+        /* NUEVO: MUESTRA LA RECETA SELECCIONADA (ejemplo: ?receta=jugo-de-naranja)
+           Si no hay parámetro o no existe, muestra la primera receta. */
+        function loadRecipe() {
+            const params = new URLSearchParams(window.location.search);
+            const recipeId = params.get('receta');
+            const recipe = recipes[recipeId] || recipes['jugo-de-naranja'];
+
+            const title = document.getElementById('recipe-title');
+            title.setAttribute('data-es', recipe.titleEs);
+            title.setAttribute('data-en', recipe.titleEn);
+
+            const breadcrumb = document.getElementById('recipe-breadcrumb');
+            breadcrumb.setAttribute('data-es', recipe.breadcrumbEs);
+            breadcrumb.setAttribute('data-en', recipe.breadcrumbEn);
+
+            const banner = document.getElementById('recipe-banner');
+            banner.src = recipe.image;
+            banner.setAttribute('data-alt-es', recipe.altEs);
+            banner.setAttribute('data-alt-en', recipe.altEn);
+        }
+
+        function changeLanguage(language) {
+            document.documentElement.lang = language;
+
+            document.querySelectorAll('[data-es]').forEach(element => {
+                element.textContent = element.getAttribute('data-' + language);
+            });
+
+            document.querySelectorAll('[data-title-es]').forEach(element => {
+                element.title = element.getAttribute('data-title-' + language);
+            });
+
+            document.querySelectorAll('[data-alt-es]').forEach(element => {
+                element.alt = element.getAttribute('data-alt-' + language);
+            });
+
+            document.title = language === 'en'
+                ? 'Rakinakuy - Home'
+                : 'Rakinakuy - Inicio';
+        }
+
+        languageSelector.addEventListener('change', function () {
+            changeLanguage(this.value);
+        });
+
+        loadRecipe(); /* NUEVO: debe ir antes de changeLanguage */
+        changeLanguage('es');
+    </script>
+
+</body>
 </html>
