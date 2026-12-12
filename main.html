@@ -69,6 +69,7 @@
           aria-hidden="true"
         >
           <path d="M3 15 18 3 33 15v18H3Z" />
+
           <path d="M18 29v-9" />
 
           <path
@@ -83,6 +84,8 @@
         Rakinakuy
       </div>
 
+      <!-- MENÚ PRINCIPAL -->
+
       <nav class="nav" aria-label="Navegación principal">
         <span>INICIO</span>
 
@@ -92,6 +95,8 @@
 
         <span>RECETAS</span>
       </nav>
+
+      <!-- HERRAMIENTAS -->
 
       <div class="header-tools">
         <span class="tool" aria-label="Carrito">
@@ -116,37 +121,44 @@
       </div>
     </header>
 
-    <!-- R47: BREADCRUMBS DEL NEGOCIO -->
+    <!-- ====================================
+         R47 - CONTENEDOR DEL NEGOCIO
+         DISTRIBUCIÓN SEGÚN FIGMA
+    ===================================== -->
 
-    <nav class="business-breadcrumb" aria-label="Ruta de navegación">
-      <ol>
-        <li>
-          <a href="#mapa" id="breadcrumb-map"> Mapa </a>
-        </li>
+    <div class="business-container">
+      <!-- BREADCRUMBS -->
 
-        <li id="breadcrumb-separator" aria-hidden="true" hidden>&gt;</li>
+      <nav class="business-breadcrumb" aria-label="Ruta de navegación">
+        <ol>
+          <li>
+            <a href="#mapa" id="breadcrumb-map"> Mapa </a>
+          </li>
 
-        <li id="breadcrumb-business" aria-current="location" hidden></li>
-      </ol>
-    </nav>
+          <li id="breadcrumb-separator" aria-hidden="true" hidden>&gt;</li>
 
-    <!-- R47: BANNER DEL NEGOCIO -->
+          <li id="breadcrumb-business" aria-current="location" hidden></li>
+        </ol>
+      </nav>
 
-    <section
-      class="business-banner-section"
-      id="business-banner"
-      aria-label="Productos del negocio"
-      hidden
-    >
-      <div class="business-banner-frame">
-        <img
-          id="business-banner-image"
-          class="business-banner-image"
-          src="imagenes/granjas-ramirez.jpg"
-          alt="Imagen representativa de productos agrícolas"
-        />
-      </div>
-    </section>
+      <!-- BANNER DEL NEGOCIO -->
+
+      <section
+        class="business-banner-section"
+        id="business-banner"
+        aria-label="Productos del negocio"
+        hidden
+      >
+        <div class="business-banner-frame">
+          <img
+            id="business-banner-image"
+            class="business-banner-image"
+            src="imagenes/granjas-ramirez.jpg"
+            alt="Imagen representativa de productos agrícolas"
+          />
+        </div>
+      </section>
+    </div>
 
     <!-- CONTENIDO PRINCIPAL -->
 
