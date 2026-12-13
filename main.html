@@ -1,258 +1,343 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Productores de Temporada — Rakinakuy</title>
-  <style>
-    :root {
-      --cream: #f3e9cd;
-      --panel-bg: #ffffff;
-      --green-title: #1e5e31;
-      --green-btn: #1c562c;
-      --green-btn-hover: #133e20;
-      --placeholder-bg: #e7dec6;
-      --text-dark: #1f2d24;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productores de Temporada — Rakinakuy</title>
+    <style>
+      :root {
+        --cream: #f3e9cd;
+        --panel-bg: #ffffff;
+        --green-title: #1b5a2e;
+        --green-btn: #1c562c;
+        --green-btn-hover: #133e20;
+        --placeholder-bg: #e7dec6;
+        --text-dark: #1f2d24;
+      }
 
-    * {
-      box-sizing: border-box;
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: clamp(20px, 4vw, 40px) clamp(16px, 3vw, 32px);
-      background-color: var(--cream);
-      color: var(--text-dark);
-      font-family: Arial, Helvetica, sans-serif;
-    }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: clamp(20px, 4vw, 40px) clamp(16px, 3vw, 32px);
+        background-color: var(--cream);
+        color: var(--text-dark);
+        font-family: Arial, Helvetica, sans-serif;
+      }
 
-    /* Fila principal: Recetas de temporada (izquierda) + Productores de temporada (derecha) */
-    .seasonal-row {
-      width: min(100%, 1180px);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    /* Columna izquierda de referencia: Recetas de temporada */
-    .seasonal-recipes-col {
-      background-color: var(--panel-bg);
-      border-radius: 26px;
-      padding: clamp(22px, 3vw, 34px);
-      min-height: 520px;
-      box-shadow: 0 8px 22px rgba(20, 85, 47, 0.06);
-    }
-
-    .seasonal-recipes-heading {
-      margin: 0 0 18px;
-      color: var(--green-title);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .recipes-placeholder-note {
-      margin: 0;
-      color: #4f6355;
-      font-size: 0.95rem;
-      text-align: center;
-    }
-
-    /* Sección derecha: Productores de temporada */
-    .seasonal-producers-col {
-      background-color: var(--panel-bg);
-      border-radius: 26px;
-      padding: clamp(24px, 3vw, 34px) clamp(20px, 2.5vw, 30px) 30px;
-      box-shadow: 0 8px 22px rgba(20, 85, 47, 0.06);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .producers-heading {
-      margin: 0 0 22px;
-      color: var(--green-title);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.75rem, 2.9vw, 2.35rem);
-      font-weight: 700;
-      line-height: 1.08;
-      text-align: center;
-    }
-
-    .producers-stack {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .producer-card {
-      position: relative;
-      width: 100%;
-      min-height: 175px;
-      background-color: #ffffff;
-      border-radius: 22px;
-      padding: 8px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .producer-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
-    }
-
-    .producer-card-surface {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 159px;
-      border-radius: 16px;
-      overflow: hidden;
-      background-color: var(--placeholder-bg);
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .producer-card-title {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      color: var(--green-title);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-      font-weight: 700;
-      line-height: 1.12;
-      text-align: center;
-      text-shadow:
-        -1.5px -1.5px 0 #ffffff,
-         1.5px -1.5px 0 #ffffff,
-        -1.5px  1.5px 0 #ffffff,
-         1.5px  1.5px 0 #ffffff,
-         0 2px 6px rgba(255, 255, 255, 0.95);
-    }
-
-    .see-more-producers-btn {
-      margin-top: 24px;
-      min-width: 220px;
-      padding: 11px 24px;
-      border: none;
-      border-radius: 7px;
-      background-color: var(--green-btn);
-      color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 3px 8px rgba(20, 85, 47, 0.18);
-      transition: background-color 0.2s ease, transform 0.12s ease;
-    }
-
-    .see-more-producers-btn:hover {
-      background-color: var(--green-btn-hover);
-      transform: translateY(-1px);
-    }
-
-    .see-more-producers-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* En pantallas menores a escritorio, se apilan en una sola columna */
-    @media (max-width: 900px) {
+      /* Fila principal: Recetas de temporada (izquierda) + Productores de temporada (derecha) */
       .seasonal-row {
-        grid-template-columns: 1fr;
+        width: min(100%, 1180px);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 28px;
+        align-items: start;
       }
 
+      /* Columna izquierda: Recetas de temporada */
       .seasonal-recipes-col {
-        min-height: 220px;
+        background-color: var(--panel-bg);
+        border-radius: 26px;
+        padding: clamp(22px, 3vw, 34px);
+        min-height: 520px;
+        box-shadow: 0 10px 24px rgba(20, 85, 47, 0.08);
       }
-    }
-  </style>
-</head>
-<body>
 
-  <div class="seasonal-row">
-    <!-- Columna izquierda: Recetas de temporada -->
-    <section class="seasonal-recipes-col" aria-labelledby="seasonalRecipesTitle">
-      <h2 class="seasonal-recipes-heading" id="seasonalRecipesTitle">Recetas de Temporada</h2>
-      <p class="recipes-placeholder-note">Columna izquierda reservada para Recetas de Temporada.</p>
-    </section>
-
-    <!-- Columna derecha: Productores de temporada -->
-    <aside class="seasonal-producers-col" aria-labelledby="seasonalProducersTitle">
-      <h2 class="producers-heading" id="seasonalProducersTitle">
-        Productores<br>de Temporada
-      </h2>
-
-      <div class="producers-stack" id="producersStack"></div>
-
-      <button type="button" class="see-more-producers-btn" id="seeMoreProducersBtn">
-        Ver más Productores
-      </button>
-    </aside>
-  </div>
-
-  <script>
-    const producersStack = document.getElementById("producersStack");
-    const seeMoreProducersBtn = document.getElementById("seeMoreProducersBtn");
-
-    // Sin imágenes de fondo por ahora; listos para asignar cuando envíes las imágenes
-    const seasonalProducers = [
-      {
-        id: "granjas-ramirez",
-        name: "Granjas Ramirez",
-        bgImage: ""
-      },
-      {
-        id: "greenland-organic-store",
-        name: "Greenland<br>Organic Store",
-        bgImage: ""
+      .seasonal-recipes-heading {
+        margin: 0 0 18px;
+        color: var(--green-title);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+        font-weight: 700;
+        text-align: center;
       }
-    ];
 
-    function renderSeasonalProducers() {
-      producersStack.innerHTML = seasonalProducers
-        .map((producer) => {
-          const styleAttr = producer.bgImage
-            ? `style="background-image: url('${producer.bgImage}');"`
-            : "";
+      .recipes-placeholder-note {
+        margin: 0;
+        color: #4f6355;
+        font-size: 0.95rem;
+        text-align: center;
+      }
 
-          return `
+      /* Columna derecha: Productores de temporada */
+      .seasonal-producers-col {
+        background-color: var(--panel-bg);
+        border-radius: 26px;
+        padding: clamp(24px, 3vw, 34px) clamp(20px, 2.5vw, 30px) 30px;
+        box-shadow: 0 10px 24px rgba(20, 85, 47, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .producers-heading {
+        margin: 0 0 22px;
+        color: var(--green-title);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.75rem, 2.9vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.08;
+        text-align: center;
+      }
+
+      .producers-stack {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      /* Tarjeta con bordes redondeados, marco blanco y sombra inferior */
+      .producer-card {
+        position: relative;
+        width: 100%;
+        min-height: 175px;
+        background-color: #ffffff;
+        border-radius: 22px;
+        padding: 8px;
+        box-shadow: 0 9px 18px -3px rgba(15, 35, 22, 0.24);
+        cursor: pointer;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .producer-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 13px 22px -3px rgba(15, 35, 22, 0.28);
+      }
+
+      .producer-card:active {
+        transform: translateY(0) scale(0.99);
+      }
+
+      .producer-card-surface {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 159px;
+        border-radius: 16px;
+        overflow: hidden;
+        background-color: var(--placeholder-bg);
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      /* Capa sutil para garantizar contraste del texto sobre cualquier fondo */
+      .producer-card-surface::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(255, 255, 255, 0.34) 50%,
+          rgba(255, 255, 255, 0.22) 100%
+        );
+        pointer-events: none;
+      }
+
+      .producer-card-title {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        color: var(--green-title);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+        font-weight: 700;
+        line-height: 1.12;
+        text-align: center;
+        text-shadow:
+          -1.5px -1.5px 0 #ffffff,
+          1.5px -1.5px 0 #ffffff,
+          -1.5px 1.5px 0 #ffffff,
+          1.5px 1.5px 0 #ffffff,
+          0 3px 8px rgba(255, 255, 255, 0.95);
+      }
+
+      .see-more-producers-btn {
+        margin-top: 24px;
+        min-width: 220px;
+        padding: 11px 24px;
+        border: none;
+        border-radius: 7px;
+        background-color: var(--green-btn);
+        color: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 5px 12px -2px rgba(20, 85, 47, 0.28);
+        transition:
+          background-color 0.2s ease,
+          transform 0.12s ease;
+      }
+
+      .see-more-producers-btn:hover {
+        background-color: var(--green-btn-hover);
+        transform: translateY(-1px);
+      }
+
+      .see-more-producers-btn:active {
+        transform: scale(0.98);
+      }
+
+      .extra-producers-note {
+        margin: 12px 0 0;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--green-title);
+        text-align: center;
+        min-height: 1.2em;
+      }
+
+      @media (max-width: 900px) {
+        .seasonal-row {
+          grid-template-columns: 1fr;
+        }
+
+        .seasonal-recipes-col {
+          min-height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="seasonal-row">
+      <!-- Columna izquierda: Recetas de temporada -->
+      <section
+        class="seasonal-recipes-col"
+        aria-labelledby="seasonalRecipesTitle"
+      >
+        <h2 class="seasonal-recipes-heading" id="seasonalRecipesTitle">
+          Recetas de Temporada
+        </h2>
+        <p class="recipes-placeholder-note">
+          Columna izquierda reservada para Recetas de Temporada.
+        </p>
+      </section>
+
+      <!-- Columna derecha: Productores de temporada -->
+      <aside
+        class="seasonal-producers-col"
+        aria-labelledby="seasonalProducersTitle"
+      >
+        <h2 class="producers-heading" id="seasonalProducersTitle">
+          Productores<br />de Temporada
+        </h2>
+
+        <div class="producers-stack" id="producersStack"></div>
+
+        <button
+          type="button"
+          class="see-more-producers-btn"
+          id="seeMoreProducersBtn"
+        >
+          Ver más productores
+        </button>
+
+        <p
+          class="extra-producers-note"
+          id="extraProducersNote"
+          aria-live="polite"
+        ></p>
+      </aside>
+    </div>
+
+    <script>
+      const producersStack = document.getElementById("producersStack");
+      const seeMoreProducersBtn = document.getElementById(
+        "seeMoreProducersBtn",
+      );
+      const extraProducersNote = document.getElementById("extraProducersNote");
+
+      // Sin imágenes de fondo por ahora; listos para asignar cuando envíes las imágenes
+      const seasonalProducers = [
+        {
+          id: "granjas-ramirez",
+          name: "Granjas Ramirez",
+          bgImage: "",
+        },
+        {
+          id: "greenland-organic-store",
+          name: "Greenland<br>Organic Store",
+          bgImage: "",
+        },
+      ];
+
+      const extraSeasonalProducers = [
+        {
+          id: "huerta-del-valle",
+          name: "Huerta del Valle",
+          bgImage: "",
+        },
+        {
+          id: "apiario-cochabamba",
+          name: "Apiario<br>Cochabamba",
+          bgImage: "",
+        },
+      ];
+
+      let showingExtraProducers = false;
+
+      function renderSeasonalProducers() {
+        const listToRender = showingExtraProducers
+          ? [...seasonalProducers, ...extraSeasonalProducers]
+          : seasonalProducers;
+
+        producersStack.innerHTML = listToRender
+          .map((producer) => {
+            const styleAttr = producer.bgImage
+              ? `style="background-image: url('${producer.bgImage}');"`
+              : "";
+
+            return `
             <article class="producer-card" data-producer-id="${producer.id}" tabindex="0" role="button" aria-label="${producer.name.replace(/<br>/g, " ")}">
               <div class="producer-card-surface" ${styleAttr}>
                 <h3 class="producer-card-title">${producer.name}</h3>
               </div>
             </article>
           `;
-        })
-        .join("");
-    }
+          })
+          .join("");
+      }
 
-    producersStack.addEventListener("click", (event) => {
-      const card = event.target.closest(".producer-card");
-      if (!card) return;
+      producersStack.addEventListener("click", (event) => {
+        const card = event.target.closest(".producer-card");
+        if (!card) return;
 
-      const producer = seasonalProducers.find((p) => p.id === card.dataset.producerId);
-      if (!producer) return;
+        const allProducers = [...seasonalProducers, ...extraSeasonalProducers];
+        const producer = allProducers.find(
+          (p) => p.id === card.dataset.producerId,
+        );
+        if (!producer) return;
 
-      alert(`Seleccionaste: ${producer.name.replace(/<br>/g, " ")}`);
-    });
+        extraProducersNote.textContent = `Productor seleccionado: ${producer.name.replace(/<br>/g, " ")}`;
+      });
 
-    seeMoreProducersBtn.addEventListener("click", () => {
-      alert("Mostrando más productores de temporada...");
-    });
+      seeMoreProducersBtn.addEventListener("click", () => {
+        showingExtraProducers = !showingExtraProducers;
+        renderSeasonalProducers();
 
-    renderSeasonalProducers();
-  </script>
-</body>
+        if (showingExtraProducers) {
+          seeMoreProducersBtn.textContent = "Ver menos productores";
+          extraProducersNote.textContent =
+            "Mostrando productores adicionales de temporada.";
+        } else {
+          seeMoreProducersBtn.textContent = "Ver más productores";
+          extraProducersNote.textContent = "";
+        }
+      });
+
+      renderSeasonalProducers();
+    </script>
+  </body>
 </html>
