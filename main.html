@@ -13,6 +13,7 @@
         --green-btn-hover: #133e20;
         --placeholder-bg: #e7dec6;
         --text-dark: #1f2d24;
+        --card-gap: 22px;
       }
 
       * {
@@ -22,7 +23,7 @@
       body {
         margin: 0;
         min-height: 100vh;
-        padding: clamp(20px, 4vw, 40px) clamp(16px, 3vw, 32px);
+        padding: clamp(16px, 4vw, 40px) clamp(12px, 3vw, 32px);
         background-color: var(--cream);
         color: var(--text-dark);
         font-family: Arial, Helvetica, sans-serif;
@@ -33,25 +34,25 @@
         width: min(100%, 1180px);
         margin: 0 auto;
         display: grid;
-        grid-template-columns: 1.35fr 0.85fr;
-        gap: 28px;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: clamp(18px, 2.5vw, 28px);
         align-items: start;
       }
 
       /* Columna izquierda: Recetas de temporada */
       .seasonal-recipes-col {
         background-color: var(--panel-bg);
-        border-radius: 26px;
-        padding: clamp(22px, 3vw, 34px);
-        min-height: 520px;
+        border-radius: clamp(18px, 2.4vw, 26px);
+        padding: clamp(18px, 3vw, 34px);
+        min-height: clamp(260px, 42vw, 520px);
         box-shadow: 0 10px 24px rgba(20, 85, 47, 0.08);
       }
 
       .seasonal-recipes-heading {
-        margin: 0 0 18px;
+        margin: 0 0 16px;
         color: var(--green-title);
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+        font-size: clamp(1.45rem, 2.8vw, 2.25rem);
         font-weight: 700;
         text-align: center;
       }
@@ -59,15 +60,16 @@
       .recipes-placeholder-note {
         margin: 0;
         color: #4f6355;
-        font-size: 0.95rem;
+        font-size: clamp(0.88rem, 1.4vw, 0.98rem);
         text-align: center;
       }
 
       /* Columna derecha: Productores de temporada */
       .seasonal-producers-col {
         background-color: var(--panel-bg);
-        border-radius: 26px;
-        padding: clamp(24px, 3vw, 34px) clamp(20px, 2.5vw, 30px) 30px;
+        border-radius: clamp(18px, 2.4vw, 26px);
+        padding: clamp(20px, 3vw, 34px) clamp(16px, 2.4vw, 30px)
+          clamp(22px, 2.8vw, 30px);
         box-shadow: 0 10px 24px rgba(20, 85, 47, 0.08);
         display: flex;
         flex-direction: column;
@@ -75,30 +77,31 @@
       }
 
       .producers-heading {
-        margin: 0 0 22px;
+        margin: 0 0 clamp(16px, 2.2vw, 22px);
         color: var(--green-title);
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(1.75rem, 2.9vw, 2.35rem);
+        font-size: clamp(1.55rem, 2.9vw, 2.35rem);
         font-weight: 700;
         line-height: 1.08;
         text-align: center;
       }
 
+      /* Distribución vertical uniforme entre tarjetas */
       .producers-stack {
         width: 100%;
         display: flex;
         flex-direction: column;
-        gap: 22px;
+        gap: var(--card-gap);
       }
 
       /* Tarjeta con bordes redondeados, marco blanco y sombra inferior */
       .producer-card {
         position: relative;
         width: 100%;
-        min-height: 175px;
+        min-height: clamp(142px, 16vw, 175px);
         background-color: #ffffff;
-        border-radius: 22px;
-        padding: 8px;
+        border-radius: clamp(16px, 2vw, 22px);
+        padding: clamp(6px, 0.8vw, 8px);
         box-shadow: 0 9px 18px -3px rgba(15, 35, 22, 0.24);
         cursor: pointer;
         transition:
@@ -119,8 +122,8 @@
         position: relative;
         width: 100%;
         height: 100%;
-        min-height: 159px;
-        border-radius: 16px;
+        min-height: clamp(128px, 14.5vw, 159px);
+        border-radius: clamp(12px, 1.5vw, 16px);
         overflow: hidden;
         background-color: var(--placeholder-bg);
         background-size: cover;
@@ -128,7 +131,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 16px;
+        padding: clamp(12px, 2vw, 18px);
       }
 
       /* Capa sutil para garantizar contraste del texto sobre cualquier fondo */
@@ -151,7 +154,7 @@
         margin: 0;
         color: var(--green-title);
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+        font-size: clamp(1.2rem, 2.2vw, 1.85rem);
         font-weight: 700;
         line-height: 1.12;
         text-align: center;
@@ -164,15 +167,15 @@
       }
 
       .see-more-producers-btn {
-        margin-top: 24px;
-        min-width: 220px;
-        padding: 11px 24px;
+        margin-top: clamp(18px, 2.4vw, 24px);
+        width: min(100%, 240px);
+        padding: 11px 20px;
         border: none;
         border-radius: 7px;
         background-color: var(--green-btn);
         color: #ffffff;
         font-family: Arial, Helvetica, sans-serif;
-        font-size: 0.95rem;
+        font-size: clamp(0.88rem, 1.3vw, 0.96rem);
         font-weight: 700;
         cursor: pointer;
         box-shadow: 0 5px 12px -2px rgba(20, 85, 47, 0.28);
@@ -199,13 +202,49 @@
         min-height: 1.2em;
       }
 
+      /* Tablet y pantallas medianas */
       @media (max-width: 900px) {
+        :root {
+          --card-gap: 18px;
+        }
+
         .seasonal-row {
           grid-template-columns: 1fr;
         }
 
         .seasonal-recipes-col {
-          min-height: 220px;
+          min-height: 200px;
+        }
+
+        .producer-card {
+          min-height: 150px;
+        }
+
+        .producer-card-surface {
+          min-height: 134px;
+        }
+      }
+
+      /* Móviles pequeños */
+      @media (max-width: 480px) {
+        :root {
+          --card-gap: 16px;
+        }
+
+        body {
+          padding: 14px 10px;
+        }
+
+        .producer-card {
+          min-height: 132px;
+        }
+
+        .producer-card-surface {
+          min-height: 118px;
+        }
+
+        .see-more-producers-btn {
+          width: 100%;
         }
       }
     </style>
