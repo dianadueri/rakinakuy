@@ -558,6 +558,24 @@
           font-size: 20px;
         }
       }
+      .seasonal-card .product-photo {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .seasonal-card .product-producer {
+        margin: 6px 0;
+        font-size: 13px;
+        color: var(--text);
+      }
+      .seasonal-card .product-price {
+        margin: 10px 0 0;
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--green);
+      }
     </style>
   </head>
   <body>
@@ -14225,20 +14243,28 @@
       <h2 id="seasonal-title">Productos de temporada</h2>
       <div class="seasonal-grid">
         <article class="seasonal-card">
-          <span class="product-icon" aria-hidden="true">🥭</span>
+          <img class="product-photo" src="imagenes/mango.jpg" alt="Mango" />
           <h3>Mango</h3>
+          <p class="product-producer">GRANJA RAMIREZ</p>
+          <p class="product-price">4 Bs</p>
         </article>
         <article class="seasonal-card">
-          <span class="product-icon" aria-hidden="true">🍑</span>
+          <img class="product-photo" src="imagenes/durazno.jpg" alt="Durazno" />
           <h3>Durazno</h3>
+          <p class="product-producer">GRANJA RAMIREZ</p>
+          <p class="product-price">5 Bs</p>
         </article>
         <article class="seasonal-card">
-          <span class="product-icon" aria-hidden="true">🍇</span>
+          <img class="product-photo" src="imagenes/uva.jpg" alt="Uva" />
           <h3>Uva</h3>
+          <p class="product-producer">GRANJA RAMIREZ</p>
+          <p class="product-price">3 Bs</p>
         </article>
         <article class="seasonal-card">
-          <span class="product-icon" aria-hidden="true">🥬</span>
+          <img class="product-photo" src="imagenes/lechuga.jpg" alt="Lechuga" />
           <h3>Lechuga</h3>
+          <p class="product-producer">GRANJA RAMIREZ</p>
+          <p class="product-price">2 Bs</p>
         </article>
       </div>
     </section>
