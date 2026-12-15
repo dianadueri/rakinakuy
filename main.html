@@ -98,7 +98,7 @@
       .producer-card {
         position: relative;
         width: 100%;
-        min-height: clamp(142px, 16vw, 175px);
+        min-height: clamp(148px, 16vw, 178px);
         background-color: #ffffff;
         border-radius: clamp(16px, 2vw, 22px);
         padding: clamp(6px, 0.8vw, 8px);
@@ -122,7 +122,7 @@
         position: relative;
         width: 100%;
         height: 100%;
-        min-height: clamp(128px, 14.5vw, 159px);
+        min-height: clamp(134px, 14.5vw, 162px);
         border-radius: clamp(12px, 1.5vw, 16px);
         overflow: hidden;
         background-color: var(--placeholder-bg);
@@ -134,27 +134,23 @@
         padding: clamp(12px, 2vw, 18px);
       }
 
-      /* Capa sutil para garantizar contraste del texto sobre cualquier fondo */
+      /* Capa sutil para garantizar contraste del texto sobre la fotografía */
       .producer-card-surface::before {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.18) 0%,
-          rgba(255, 255, 255, 0.34) 50%,
-          rgba(255, 255, 255, 0.22) 100%
-        );
+        background: rgba(15, 28, 19, 0.22);
         pointer-events: none;
       }
 
+      /* Nombre centrado y superpuesto sobre la fotografía */
       .producer-card-title {
         position: relative;
         z-index: 1;
         margin: 0;
         color: var(--green-title);
         font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(1.2rem, 2.2vw, 1.85rem);
+        font-size: clamp(1.25rem, 2.2vw, 1.85rem);
         font-weight: 700;
         line-height: 1.12;
         text-align: center;
@@ -163,7 +159,7 @@
           1.5px -1.5px 0 #ffffff,
           -1.5px 1.5px 0 #ffffff,
           1.5px 1.5px 0 #ffffff,
-          0 3px 8px rgba(255, 255, 255, 0.95);
+          0 3px 10px rgba(255, 255, 255, 0.95);
       }
 
       .see-more-producers-btn {
@@ -298,17 +294,16 @@
       );
       const extraProducersNote = document.getElementById("extraProducersNote");
 
-      // Sin imágenes de fondo por ahora; listos para asignar cuando envíes las imágenes
       const seasonalProducers = [
         {
           id: "granjas-ramirez",
           name: "Granjas Ramirez",
-          bgImage: "",
+          bgImage: "./imagen1.jpg",
         },
         {
           id: "greenland-organic-store",
           name: "Greenland<br>Organic Store",
-          bgImage: "",
+          bgImage: "./imagen2.jpg",
         },
       ];
 
@@ -316,12 +311,12 @@
         {
           id: "huerta-del-valle",
           name: "Huerta del Valle",
-          bgImage: "",
+          bgImage: "./imagen1.jpg",
         },
         {
           id: "apiario-cochabamba",
           name: "Apiario<br>Cochabamba",
-          bgImage: "",
+          bgImage: "./imagen2.jpg",
         },
       ];
 
