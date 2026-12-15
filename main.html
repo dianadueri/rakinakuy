@@ -21,7 +21,13 @@
       padding: 0 32px;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
     }
 
     .logo {
@@ -48,21 +54,164 @@
       font-weight: bold;
       letter-spacing: 0.3px;
     }
+
+    /* Opciones de navegación */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: #a3c614;
+    }
+
+    /* Accesos derechos: carrito, perfil e idioma */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cart-btn {
+      background-color: #93b80c;
+      color: #214e34;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      opacity: 0.9;
+    }
+
+    .cart-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: #214e34;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .profile-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #93b80c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #e8e4d8;
+      text-decoration: none;
+    }
+
+    .profile-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: #214e34;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .lang-selector {
+      background-color: #93b80c;
+      color: #214e34;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+    }
+
+    .lang-selector svg {
+      width: 16px;
+      height: 16px;
+      stroke: #214e34;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
   </style>
 </head>
 <body>
 
   <header class="header">
-    <a href="#" class="logo">
-      <!-- Icono de casa/tienda con hoja -->
-      <svg class="logo-icon" viewBox="0 0 24 24">
-        <path d="M3 10.5L12 3l9 7.5" />
-        <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
-        <path d="M12 16c-2.5 0-4-1.8-4-4 2.5 0 4 1.8 4 4z" />
-        <path d="M12 16c2.5 0 4-1.8 4-4-2.5 0-4 1.8-4 4z" />
-      </svg>
-      <span class="logo-text">Rakinakuy</span>
-    </a>
+    <div class="header-left">
+      <a href="#" class="logo">
+        <!-- Icono de casa/tienda con hoja -->
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+          <path d="M12 16c-2.5 0-4-1.8-4-4 2.5 0 4 1.8 4 4z" />
+          <path d="M12 16c2.5 0 4-1.8 4-4-2.5 0 4 1.8-4 4z" />
+        </svg>
+        <span class="logo-text">Rakinakuy</span>
+      </a>
+
+      <!-- Opciones de navegación -->
+      <nav class="nav-menu">
+        <a href="#">Inicio</a>
+        <a href="#">Compra</a>
+        <a href="#">Mapa</a>
+        <a href="#">Recetas</a>
+        <a href="#">Temporadas</a>
+      </nav>
+    </div>
+
+    <!-- Carrito, perfil y selector de idioma -->
+    <div class="header-actions">
+      <a href="#" class="cart-btn" title="Carrito de compras">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+      </a>
+
+      <a href="#" class="profile-btn" title="Perfil de usuario">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      </a>
+
+      <button type="button" class="lang-selector" title="Cambiar idioma">
+        <svg viewBox="0 0 24 24">
+          <path d="m5 8 6 6" />
+          <path d="m4 14 6-6 2-3" />
+          <path d="M2 5h12" />
+          <path d="M7 2h1" />
+          <path d="m22 22-5-10-5 10" />
+          <path d="M14 18h6" />
+        </svg>
+        <span>Español</span>
+      </button>
+    </div>
   </header>
 
 </body>
