@@ -13,8 +13,16 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
+    main {
+      flex: 1;
+    }
+
+    /* Header */
     .header {
       background-color: #214e34;
       height: 60px;
@@ -55,7 +63,7 @@
       letter-spacing: 0.3px;
     }
 
-    /* Opciones de navegación */
+    /* Opciones de navegación del header */
     .nav-menu {
       display: flex;
       align-items: center;
@@ -156,6 +164,53 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
+    /* Footer */
+    .footer {
+      background-color: #214e34;
+      color: #ffffff;
+      padding: 36px 48px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 96px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .footer-tagline {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #e6ece8;
+      max-width: 160px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #a3c614;
+    }
   </style>
 </head>
 <body>
@@ -168,7 +223,7 @@
           <path d="M3 10.5L12 3l9 7.5" />
           <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
           <path d="M12 16c-2.5 0-4-1.8-4-4 2.5 0 4 1.8 4 4z" />
-          <path d="M12 16c2.5 0 4-1.8 4-4-2.5 0 4 1.8-4 4z" />
+          <path d="M12 16c2.5 0 4-1.8 4-4-2.5 0-4 1.8-4 4z" />
         </svg>
         <span class="logo-text">Rakinakuy</span>
       </a>
@@ -213,6 +268,32 @@
       </button>
     </div>
   </header>
+
+  <main></main>
+
+  <footer class="footer">
+    <!-- Logotipo y lema -->
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+          <path d="M12 16c-2.5 0-4-1.8-4-4 2.5 0 4 1.8 4 4z" />
+          <path d="M12 16c2.5 0 4-1.8 4-4-2.5 0-4 1.8-4 4z" />
+        </svg>
+        <span class="logo-text">Rakinakuy</span>
+      </a>
+      <p class="footer-tagline">Alimentos saludables hasta casa</p>
+    </div>
+
+    <!-- Enlaces de navegación -->
+    <nav class="footer-links">
+      <a href="#">Inicio</a>
+      <a href="#">Compra</a>
+      <a href="#">Mapa</a>
+      <a href="#">Recetas</a>
+    </nav>
+  </footer>
 
 </body>
 </html>
