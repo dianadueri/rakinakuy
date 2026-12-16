@@ -633,9 +633,7 @@
       .product-counter button,
       .product-buy,
       .seasonal-more {
-        transition:
-          background-color 0.2s ease,
-          box-shadow 0.2s ease;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
       }
       .product-counter button:not(:disabled):hover {
         background-color: #b4d52a;
@@ -665,6 +663,21 @@
           max-width: 360px;
         }
       }
+      /* R-53: Consistencia visual con Figma */
+      .seasonal-products { background: var(--white); margin: 0 auto; width: 90%; }
+      .seasonal-grid { max-width: 1120px; gap: 16px; }
+      .seasonal-card { padding: 24px 16px; border-radius: 24px; text-align: left; box-shadow: 0 3px 8px #0003; }
+      .seasonal-card h3 { font: bold 22px var(--body); }
+      .seasonal-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; background: #4d7057; border-radius: 10px; padding: 12px 8px; margin-top: 16px; }
+      .seasonal-card .product-producer, .seasonal-card .product-price { color: white; margin: 0; font-size: 13px; font-weight: bold; }
+      .seasonal-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+      .seasonal-controls .product-counter { gap: 5px; margin: 0; }
+      .seasonal-controls .product-counter button { background: #f5ce50; width: 26px; height: 38px; }
+      .seasonal-controls .product-counter button:not(:disabled):hover { background: #e8b92e; }
+      .seasonal-controls .product-counter output { text-align: center; color: #111; }
+      .seasonal-controls .product-buy { width: auto; flex: 1; min-width: 76px; }
+      .seasonal-more { width: min(380px, 100%); }
+      @media (max-width: 740px) { .seasonal-products { width: 100%; } }
     </style>
   </head>
   <body>
@@ -14334,8 +14347,11 @@
         <article class="seasonal-card">
           <img class="product-photo" src="imagenes/mango.jpg" alt="Mango" />
           <h3>Mango</h3>
+          <div class="seasonal-meta">
           <p class="product-producer">GRANJA RAMIREZ</p>
           <p class="product-price">4 Bs</p>
+          </div>
+          <div class="seasonal-controls">
           <div class="product-counter" role="group" aria-label="Cantidad">
             <button
               type="button"
@@ -14351,12 +14367,16 @@
             </button>
           </div>
           <button type="button" class="product-buy">Comprar</button>
+          </div>
         </article>
         <article class="seasonal-card">
           <img class="product-photo" src="imagenes/durazno.jpg" alt="Durazno" />
           <h3>Durazno</h3>
+          <div class="seasonal-meta">
           <p class="product-producer">GRANJA RAMIREZ</p>
           <p class="product-price">5 Bs</p>
+          </div>
+          <div class="seasonal-controls">
           <div class="product-counter" role="group" aria-label="Cantidad">
             <button
               type="button"
@@ -14372,12 +14392,16 @@
             </button>
           </div>
           <button type="button" class="product-buy">Comprar</button>
+          </div>
         </article>
         <article class="seasonal-card">
           <img class="product-photo" src="imagenes/uva.jpg" alt="Uva" />
           <h3>Uva</h3>
+          <div class="seasonal-meta">
           <p class="product-producer">GRANJA RAMIREZ</p>
           <p class="product-price">3 Bs</p>
+          </div>
+          <div class="seasonal-controls">
           <div class="product-counter" role="group" aria-label="Cantidad">
             <button
               type="button"
@@ -14393,12 +14417,16 @@
             </button>
           </div>
           <button type="button" class="product-buy">Comprar</button>
+          </div>
         </article>
         <article class="seasonal-card">
           <img class="product-photo" src="imagenes/lechuga.jpg" alt="Lechuga" />
           <h3>Lechuga</h3>
+          <div class="seasonal-meta">
           <p class="product-producer">GRANJA RAMIREZ</p>
           <p class="product-price">2 Bs</p>
+          </div>
+          <div class="seasonal-controls">
           <div class="product-counter" role="group" aria-label="Cantidad">
             <button
               type="button"
@@ -14414,6 +14442,7 @@
             </button>
           </div>
           <button type="button" class="product-buy">Comprar</button>
+          </div>
         </article>
       </div>
       <button type="button" class="seasonal-more" id="seasonal-more">
