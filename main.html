@@ -118,6 +118,11 @@
         transform: translateY(0) scale(0.99);
       }
 
+      .producer-card:focus-visible {
+        outline: 3px solid #477653;
+        outline-offset: 2px;
+      }
+
       .producer-card-surface {
         position: relative;
         width: 100%;
@@ -189,13 +194,64 @@
         transform: scale(0.98);
       }
 
-      .extra-producers-note {
+      .producers-status-msg {
         margin: 12px 0 0;
         font-size: 0.85rem;
         font-weight: 700;
         color: var(--green-title);
         text-align: center;
         min-height: 1.2em;
+      }
+
+      .producers-status-msg.unavailable {
+        color: #b42318;
+      }
+
+      /* Vista simulada del perfil del establecimiento */
+      .producer-profile-box[hidden] {
+        display: none;
+      }
+
+      .producer-profile-box {
+        width: 100%;
+        margin-top: 14px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background-color: #faf7ef;
+        border: 1.5px solid #c9d8c6;
+      }
+
+      .producer-profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .producer-profile-name {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.05rem;
+        color: var(--green-title);
+      }
+
+      .close-profile-btn {
+        border: none;
+        border-radius: 6px;
+        background-color: var(--green-btn);
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+
+      .producer-profile-detail {
+        margin: 4px 0 0;
+        font-size: 0.88rem;
+        line-height: 1.38;
+        color: var(--text-dark);
       }
 
       /* Tablet y pantallas medianas */
@@ -275,15 +331,32 @@
           type="button"
           class="see-more-producers-btn"
           id="seeMoreProducersBtn"
+          aria-expanded="false"
         >
           Ver más productores
         </button>
 
         <p
-          class="extra-producers-note"
-          id="extraProducersNote"
+          class="producers-status-msg"
+          id="producersStatusMsg"
           aria-live="polite"
         ></p>
+
+        <!-- Panel simulado de perfil cuando el establecimiento tiene perfil disponible -->
+        <div class="producer-profile-box" id="producerProfileBox" hidden>
+          <div class="producer-profile-header">
+            <h3 class="producer-profile-name" id="profileName"></h3>
+            <button
+              type="button"
+              class="close-profile-btn"
+              id="closeProfileBtn"
+            >
+              Cerrar
+            </button>
+          </div>
+          <p class="producer-profile-detail" id="profileZone"></p>
+          <p class="producer-profile-detail" id="profileProducts"></p>
+        </div>
       </aside>
     </div>
 
@@ -292,18 +365,30 @@
       const seeMoreProducersBtn = document.getElementById(
         "seeMoreProducersBtn",
       );
-      const extraProducersNote = document.getElementById("extraProducersNote");
+      const producersStatusMsg = document.getElementById("producersStatusMsg");
+      const producerProfileBox = document.getElementById("producerProfileBox");
+      const profileName = document.getElementById("profileName");
+      const profileZone = document.getElementById("profileZone");
+      const profileProducts = document.getElementById("profileProducts");
+      const closeProfileBtn = document.getElementById("closeProfileBtn");
 
       const seasonalProducers = [
         {
           id: "granjas-ramirez",
           name: "Granjas Ramirez",
           bgImage: "./imagen1.jpg",
+          profileAvailable: true,
+          zone: "Zona Valle Bajo — Cochabamba",
+          products: "Frutas de temporada: manzana, banana, durazno y cítricos.",
         },
         {
           id: "greenland-organic-store",
           name: "Greenland<br>Organic Store",
           bgImage: "./imagen2.jpg",
+          profileAvailable: true,
+          zone: "Feria orgánica — Cercado, Cochabamba",
+          products:
+            "Productos naturales, frutas frescas y vegetales de estación.",
         },
       ];
 
@@ -312,19 +397,29 @@
           id: "huerta-del-valle",
           name: "Huerta del Valle",
           bgImage: "./imagen1.jpg",
+          profileAvailable: true,
+          zone: "Quillacollo — Cochabamba",
+          products: "Cosechas de temporada y frutas locales.",
         },
         {
           id: "apiario-cochabamba",
           name: "Apiario<br>Cochabamba",
           bgImage: "./imagen2.jpg",
+          profileAvailable: false,
+          zone: "Cochabamba",
+          products: "Perfil en preparación.",
         },
       ];
 
       let showingExtraProducers = false;
 
+      function getAllProducers() {
+        return [...seasonalProducers, ...extraSeasonalProducers];
+      }
+
       function renderSeasonalProducers() {
         const listToRender = showingExtraProducers
-          ? [...seasonalProducers, ...extraSeasonalProducers]
+          ? getAllProducers()
           : seasonalProducers;
 
         producersStack.innerHTML = listToRender
@@ -332,9 +427,16 @@
             const styleAttr = producer.bgImage
               ? `style="background-image: url('${producer.bgImage}');"`
               : "";
+            const cleanName = producer.name.replace(/<br>/g, " ");
 
             return `
-            <article class="producer-card" data-producer-id="${producer.id}" tabindex="0" role="button" aria-label="${producer.name.replace(/<br>/g, " ")}">
+            <article
+              class="producer-card"
+              data-producer-id="${producer.id}"
+              tabindex="0"
+              role="button"
+              aria-label="Ver perfil de ${cleanName}"
+            >
               <div class="producer-card-surface" ${styleAttr}>
                 <h3 class="producer-card-title">${producer.name}</h3>
               </div>
@@ -344,30 +446,68 @@
           .join("");
       }
 
-      producersStack.addEventListener("click", (event) => {
-        const card = event.target.closest(".producer-card");
-        if (!card) return;
-
-        const allProducers = [...seasonalProducers, ...extraSeasonalProducers];
-        const producer = allProducers.find(
-          (p) => p.id === card.dataset.producerId,
+      function openProducerProfile(producerId) {
+        const producer = getAllProducers().find(
+          (item) => item.id === producerId,
         );
         if (!producer) return;
 
-        extraProducersNote.textContent = `Productor seleccionado: ${producer.name.replace(/<br>/g, " ")}`;
+        const cleanName = producer.name.replace(/<br>/g, " ");
+
+        if (!producer.profileAvailable) {
+          producerProfileBox.hidden = true;
+          producersStatusMsg.classList.add("unavailable");
+          producersStatusMsg.textContent = `El perfil de "${cleanName}" aún no está disponible.`;
+          return;
+        }
+
+        producersStatusMsg.classList.remove("unavailable");
+        producersStatusMsg.textContent = `Abriendo perfil de ${cleanName} (simulado).`;
+
+        profileName.textContent = cleanName;
+        profileZone.textContent = `Ubicación: ${producer.zone}`;
+        profileProducts.textContent = producer.products;
+        producerProfileBox.hidden = false;
+      }
+
+      producersStack.addEventListener("click", (event) => {
+        const card = event.target.closest(".producer-card");
+        if (!card) return;
+        openProducerProfile(card.dataset.producerId);
+      });
+
+      producersStack.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        const card = event.target.closest(".producer-card");
+        if (!card) return;
+        event.preventDefault();
+        openProducerProfile(card.dataset.producerId);
+      });
+
+      closeProfileBtn.addEventListener("click", () => {
+        producerProfileBox.hidden = true;
+        producersStatusMsg.classList.remove("unavailable");
+        producersStatusMsg.textContent = "";
       });
 
       seeMoreProducersBtn.addEventListener("click", () => {
         showingExtraProducers = !showingExtraProducers;
         renderSeasonalProducers();
 
+        seeMoreProducersBtn.setAttribute(
+          "aria-expanded",
+          String(showingExtraProducers),
+        );
+
         if (showingExtraProducers) {
           seeMoreProducersBtn.textContent = "Ver menos productores";
-          extraProducersNote.textContent =
-            "Mostrando productores adicionales de temporada.";
+          producersStatusMsg.classList.remove("unavailable");
+          producersStatusMsg.textContent =
+            "Mostrando todos los productores de temporada.";
         } else {
           seeMoreProducersBtn.textContent = "Ver más productores";
-          extraProducersNote.textContent = "";
+          producersStatusMsg.classList.remove("unavailable");
+          producersStatusMsg.textContent = "";
         }
       });
 
