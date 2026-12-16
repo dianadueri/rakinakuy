@@ -629,6 +629,23 @@
         width: fit-content;
         text-decoration: none;
       }
+      /* R-53: Efectos hover en los botones de temporada */
+      .product-counter button,
+      .product-buy,
+      .seasonal-more {
+        transition:
+          background-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .product-counter button:not(:disabled):hover {
+        background-color: #b4d52a;
+        box-shadow: var(--shadow);
+      }
+      .product-buy:hover,
+      .seasonal-more:hover {
+        background-color: #327044;
+        box-shadow: var(--shadow);
+      }
     </style>
   </head>
   <body>
