@@ -788,6 +788,99 @@
             color: #2F5D3A;
         }
 
+        /* ===== IDEAS PARA PREPARAR ===== */
+        .ideas-section {
+            width: 100%;
+            max-width: 1450px;
+            scroll-margin-top: 20px;
+        }
+
+        .ideas-card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding: 28px;
+            border-radius: 20px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .ideas-header {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .ideas-title {
+            margin: 0;
+            font-size: clamp(25px, 3.2vw, 36px);
+            color: #2F5D3A;
+        }
+
+        .ideas-subtitle {
+            margin: 0;
+            font-size: 16px;
+            color: #527A54;
+            line-height: 1.6;
+        }
+
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .idea-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 18px;
+            border: 1px solid #E5DEC8;
+            background-color: #FAF6EC;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(47, 93, 58, 0.14);
+        }
+
+        .idea-figure {
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+            background-color: #F3E8CC;
+        }
+
+        .idea-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .idea-card:hover .idea-img {
+            transform: scale(1.05);
+        }
+
+        .idea-body {
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .idea-name {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2F5D3A;
+        }
+
         /* ===== PRODUCTOS ===== */
         .products-section {
             width: 100%;
@@ -1159,7 +1252,8 @@
             }
 
             .establishment-card,
-            .season-card {
+            .season-card,
+            .ideas-card-container {
                 padding: 22px;
             }
 
@@ -1176,6 +1270,11 @@
             .season-calendar {
                 max-width: 280px;
                 margin: 0 auto;
+            }
+
+            .ideas-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
             }
         }
 
@@ -1308,13 +1407,15 @@
 
             .map-establishment,
             .establishment-card,
-            .season-card {
+            .season-card,
+            .ideas-card-container {
                 padding: 18px;
             }
 
             .establishment-info p,
             .establishment-offer-list,
-            .season-description p {
+            .season-description p,
+            .ideas-subtitle {
                 font-size: 14px;
             }
 
@@ -1325,6 +1426,18 @@
             .establishment-image,
             .season-image {
                 max-height: 280px;
+            }
+
+            .ideas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .idea-figure {
+                height: 185px;
+            }
+
+            .idea-name {
+                font-size: 16px;
             }
 
             .breadcrumbs {
@@ -1695,6 +1808,58 @@
                 </div>
 
             </article>
+        </section>
+
+        <!-- ===== IDEAS PARA PREPARAR ===== -->
+        <section class="ideas-section" id="ideas-preparar">
+
+            <div class="ideas-card-container">
+
+                <div class="ideas-header">
+                    <h2 class="ideas-title">Ideas para preparar</h2>
+                    <p class="ideas-subtitle">
+                        Algunas ideas para inspirarte con productos frescos y de temporada
+                    </p>
+                </div>
+
+                <div class="ideas-grid">
+
+                    <article class="idea-card">
+                        <div class="idea-figure">
+                            <img class="idea-img"
+                                 src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&h=350&fit=crop"
+                                 alt="Salteado de verduras frescas">
+                        </div>
+                        <div class="idea-body">
+                            <h3 class="idea-name">Salteado de verduras</h3>
+                        </div>
+                    </article>
+
+                    <article class="idea-card">
+                        <div class="idea-figure">
+                            <img class="idea-img"
+                                 src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=500&h=350&fit=crop"
+                                 alt="Tortilla de papa y huevo">
+                        </div>
+                        <div class="idea-body">
+                            <h3 class="idea-name">Tortilla de papa y huevo</h3>
+                        </div>
+                    </article>
+
+                    <article class="idea-card">
+                        <div class="idea-figure">
+                            <img class="idea-img"
+                                 src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&h=350&fit=crop"
+                                 alt="Bowl de quinua con vegetales">
+                        </div>
+                        <div class="idea-body">
+                            <h3 class="idea-name">Bowl de quinua</h3>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
         </section>
 
         <!-- ===== PRODUCTOS ===== -->
