@@ -646,6 +646,25 @@
         background-color: #327044;
         box-shadow: var(--shadow);
       }
+
+      /* R-53: Adaptación de productos a diferentes pantallas */
+      @media (max-width: 1000px) {
+        .seasonal-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px;
+        }
+      }
+      @media (max-width: 740px) {
+        .seasonal-grid {
+          gap: 14px;
+        }
+      }
+      @media (max-width: 480px) {
+        .seasonal-grid {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 360px;
+        }
+      }
     </style>
   </head>
   <body>
