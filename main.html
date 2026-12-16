@@ -578,12 +578,57 @@
       }
 
       /* R-53: Contadores y botones Comprar */
-      .product-counter { display:flex; align-items:center; justify-content:center; gap:12px; margin:14px 0; }
-      .product-counter button { width:34px; height:34px; border-radius:8px; background:var(--lime); color:var(--green); font-size:22px; font-weight:bold; }
-      .product-counter button:disabled { opacity:.45; cursor:not-allowed; }
-      .product-counter output { min-width:24px; font-size:20px; font-weight:bold; }
-      .product-buy { width:100%; max-width:180px; padding:10px; border-radius:10px; background:var(--green); color:white; font-weight:bold; }
-      .product-buy:hover { background:#327044; }
+      .product-counter {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 14px 0;
+      }
+      .product-counter button {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--lime);
+        color: var(--green);
+        font-size: 22px;
+        font-weight: bold;
+      }
+      .product-counter button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .product-counter output {
+        min-width: 24px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .product-buy {
+        width: 100%;
+        max-width: 180px;
+        padding: 10px;
+        border-radius: 10px;
+        background: var(--green);
+        color: white;
+        font-weight: bold;
+      }
+      .product-buy:hover {
+        background: #327044;
+      }
+
+      /* R-53: Botón Ver más productos */
+      .seasonal-more {
+        display: block;
+        margin: 28px auto 0;
+        padding: 12px 28px;
+        border-radius: 12px;
+        background: var(--green);
+        color: var(--white);
+        font-weight: bold;
+        text-align: center;
+        width: fit-content;
+        text-decoration: none;
+      }
     </style>
   </head>
   <body>
@@ -14256,9 +14301,18 @@
           <p class="product-producer">GRANJA RAMIREZ</p>
           <p class="product-price">4 Bs</p>
           <div class="product-counter" role="group" aria-label="Cantidad">
-            <button type="button" data-step="-1" aria-label="Disminuir cantidad" disabled>−</button>
+            <button
+              type="button"
+              data-step="-1"
+              aria-label="Disminuir cantidad"
+              disabled
+            >
+              −
+            </button>
             <output aria-live="polite">0</output>
-            <button type="button" data-step="1" aria-label="Aumentar cantidad">+</button>
+            <button type="button" data-step="1" aria-label="Aumentar cantidad">
+              +
+            </button>
           </div>
           <button type="button" class="product-buy">Comprar</button>
         </article>
@@ -14268,9 +14322,18 @@
           <p class="product-producer">GRANJA RAMIREZ</p>
           <p class="product-price">5 Bs</p>
           <div class="product-counter" role="group" aria-label="Cantidad">
-            <button type="button" data-step="-1" aria-label="Disminuir cantidad" disabled>−</button>
+            <button
+              type="button"
+              data-step="-1"
+              aria-label="Disminuir cantidad"
+              disabled
+            >
+              −
+            </button>
             <output aria-live="polite">0</output>
-            <button type="button" data-step="1" aria-label="Aumentar cantidad">+</button>
+            <button type="button" data-step="1" aria-label="Aumentar cantidad">
+              +
+            </button>
           </div>
           <button type="button" class="product-buy">Comprar</button>
         </article>
@@ -14280,9 +14343,18 @@
           <p class="product-producer">GRANJA RAMIREZ</p>
           <p class="product-price">3 Bs</p>
           <div class="product-counter" role="group" aria-label="Cantidad">
-            <button type="button" data-step="-1" aria-label="Disminuir cantidad" disabled>−</button>
+            <button
+              type="button"
+              data-step="-1"
+              aria-label="Disminuir cantidad"
+              disabled
+            >
+              −
+            </button>
             <output aria-live="polite">0</output>
-            <button type="button" data-step="1" aria-label="Aumentar cantidad">+</button>
+            <button type="button" data-step="1" aria-label="Aumentar cantidad">
+              +
+            </button>
           </div>
           <button type="button" class="product-buy">Comprar</button>
         </article>
@@ -14292,13 +14364,25 @@
           <p class="product-producer">GRANJA RAMIREZ</p>
           <p class="product-price">2 Bs</p>
           <div class="product-counter" role="group" aria-label="Cantidad">
-            <button type="button" data-step="-1" aria-label="Disminuir cantidad" disabled>−</button>
+            <button
+              type="button"
+              data-step="-1"
+              aria-label="Disminuir cantidad"
+              disabled
+            >
+              −
+            </button>
             <output aria-live="polite">0</output>
-            <button type="button" data-step="1" aria-label="Aumentar cantidad">+</button>
+            <button type="button" data-step="1" aria-label="Aumentar cantidad">
+              +
+            </button>
           </div>
           <button type="button" class="product-buy">Comprar</button>
         </article>
       </div>
+      <button type="button" class="seasonal-more" id="seasonal-more">
+        Ver más productos
+      </button>
     </section>
 
     <script>
@@ -14444,23 +14528,35 @@
       selectPlace(places[0].id);
 
       // R-53: Contadores independientes y confirmación de demostración.
-      document.querySelectorAll('.seasonal-card').forEach(card => {
-        const output = card.querySelector('output');
+      document.querySelectorAll(".seasonal-card").forEach((card) => {
+        const output = card.querySelector("output");
         const minus = card.querySelector('[data-step="-1"]');
         let quantity = 0;
-        card.querySelectorAll('[data-step]').forEach(button => {
-          button.addEventListener('click', () => {
+        card.querySelectorAll("[data-step]").forEach((button) => {
+          button.addEventListener("click", () => {
             quantity = Math.max(0, quantity + Number(button.dataset.step));
             output.textContent = quantity;
             minus.disabled = quantity === 0;
           });
         });
-        card.querySelector('.product-buy').addEventListener('click', () => {
-          if (!quantity) { alert('Selecciona al menos una unidad.'); return; }
-          const name = card.querySelector('h3').textContent;
-          const price = parseFloat(card.querySelector('.product-price').textContent);
-          alert(`Selección de compra: ${quantity} × ${name}. Total: ${quantity * price} Bs. (Demostración)`);
+        card.querySelector(".product-buy").addEventListener("click", () => {
+          if (!quantity) {
+            alert("Selecciona al menos una unidad.");
+            return;
+          }
+          const name = card.querySelector("h3").textContent;
+          const price = parseFloat(
+            card.querySelector(".product-price").textContent,
+          );
+          alert(
+            `Selección de compra: ${quantity} × ${name}. Total: ${quantity * price} Bs. (Demostración)`,
+          );
         });
+      });
+      document.getElementById("seasonal-more").addEventListener("click", () => {
+        alert(
+          "Por el momento, estos son los productos de temporada disponibles.",
+        );
       });
     </script>
   </body>
