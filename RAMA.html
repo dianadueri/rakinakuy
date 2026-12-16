@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -296,6 +297,72 @@
       background: #1b3a20;
     }
 
+    /* ===== Banner para explorar recetas ===== */
+    .explorar-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: min(100%, 1200px);
+      min-height: 238px;
+      margin: 38px auto 0;
+      padding: 42px 48px;
+      overflow: hidden;
+      border-radius: 20px;
+
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)),
+        url("panel.png");
+
+      background-position: center;
+      background-size: cover;
+      color: #fff;
+    }
+
+    .explorar-banner__contenido {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .explorar-banner__titulo {
+      margin: 0 0 18px;
+      color: #fff;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .explorar-banner__texto {
+      margin: 0 0 22px;
+      color: #fff;
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      line-height: 1.5;
+    }
+
+    .explorar-banner__boton {
+      display: inline-block;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 9px;
+      background: #2a5230;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .explorar-banner__boton:hover {
+      background: #3b6b42;
+      transform: translateY(-2px);
+    }
+
+    .explorar-banner__boton:focus-visible {
+      outline: 3px solid #b7d63f;
+      outline-offset: 3px;
+    }
+
+    /* ===== Responsive ===== */
     @media (max-width: 550px) {
       body {
         padding: 15px 10px;
@@ -332,6 +399,22 @@
         height: 120px;
         font-size: 15px;
       }
+
+      .explorar-banner {
+        min-height: 250px;
+        margin-top: 28px;
+        padding: 28px 22px;
+        border-radius: 16px;
+        background-position: center;
+      }
+
+      .explorar-banner__titulo {
+        margin-bottom: 14px;
+      }
+
+      .explorar-banner__texto {
+        margin-bottom: 18px;
+      }
     }
   </style>
 </head>
@@ -356,23 +439,18 @@
           <img class="comment-photo" src="images/Rectangle 32.png" alt="Fotografía de una ensalada con tomate">
 
           <div class="comment-actions">
-            <button class="action-button like-button"
-              onclick="toggleLike(this)">
+            <button class="action-button like-button" onclick="toggleLike(this)">
               ♡ <span class="like-count">12</span> Me gusta
             </button>
 
-            <button class="action-button"
-              onclick="toggleReply(this)">
+            <button class="action-button" onclick="toggleReply(this)">
               Responder (<span class="reply-count">2</span>)
             </button>
           </div>
 
           <div class="reply-form">
-            <input class="reply-input" type="text"
-              placeholder="Escribe una respuesta...">
-
-            <button class="send-button"
-              onclick="sendReply(this)">Enviar</button>
+            <input class="reply-input" type="text" placeholder="Escribe una respuesta...">
+            <button class="send-button" onclick="sendReply(this)">Enviar</button>
           </div>
 
           <div class="replies">
@@ -395,23 +473,18 @@
           <img class="comment-photo" src="images/Rectangle 32-1.png" alt="Fotografía de una preparación cremosa">
 
           <div class="comment-actions">
-            <button class="action-button like-button"
-              onclick="toggleLike(this)">
+            <button class="action-button like-button" onclick="toggleLike(this)">
               ♡ <span class="like-count">8</span> Me gusta
             </button>
 
-            <button class="action-button"
-              onclick="toggleReply(this)">
+            <button class="action-button" onclick="toggleReply(this)">
               Responder (<span class="reply-count">0</span>)
             </button>
           </div>
 
           <div class="reply-form">
-            <input class="reply-input" type="text"
-              placeholder="Escribe una respuesta...">
-
-            <button class="send-button"
-              onclick="sendReply(this)">Enviar</button>
+            <input class="reply-input" type="text" placeholder="Escribe una respuesta...">
+            <button class="send-button" onclick="sendReply(this)">Enviar</button>
           </div>
 
           <div class="replies"></div>
@@ -429,23 +502,18 @@
           </p>
 
           <div class="comment-actions">
-            <button class="action-button like-button"
-              onclick="toggleLike(this)">
+            <button class="action-button like-button" onclick="toggleLike(this)">
               ♡ <span class="like-count">5</span> Me gusta
             </button>
 
-            <button class="action-button"
-              onclick="toggleReply(this)">
+            <button class="action-button" onclick="toggleReply(this)">
               Responder (<span class="reply-count">1</span>)
             </button>
           </div>
 
           <div class="reply-form">
-            <input class="reply-input" type="text"
-              placeholder="Escribe una respuesta...">
-
-            <button class="send-button"
-              onclick="sendReply(this)">Enviar</button>
+            <input class="reply-input" type="text" placeholder="Escribe una respuesta...">
+            <button class="send-button" onclick="sendReply(this)">Enviar</button>
           </div>
 
           <div class="replies">
@@ -459,30 +527,23 @@
     <!-- NUEVO COMENTARIO -->
     <div class="new-comment">
       <div class="new-comment-input">
-        <textarea id="new-comment-text" class="new-comment-text"
-          placeholder="Ingresar comentario"></textarea>
+        <textarea id="new-comment-text" class="new-comment-text" placeholder="Ingresar comentario"></textarea>
 
         <div id="attach-preview" class="attach-preview">
           <img id="attach-preview-img" src="" alt="Imagen adjunta">
-          <button type="button" class="remove-attach"
-            onclick="removeAttachment()" aria-label="Quitar imagen">×</button>
+          <button type="button" class="remove-attach" onclick="removeAttachment()" aria-label="Quitar imagen">×</button>
         </div>
       </div>
 
       <div class="new-comment-buttons">
-        <!-- Enviar -->
-        <button type="button" class="icon-button" onclick="addComment()"
-          aria-label="Enviar comentario" title="Enviar">
+        <button type="button" class="icon-button" onclick="addComment()" aria-label="Enviar comentario" title="Enviar">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 4l18 8-18 8 3-8-3-8z"></path>
             <path d="M6 12h8"></path>
           </svg>
         </button>
 
-        <!-- Adjuntar -->
-        <button type="button" class="icon-button"
-          onclick="document.getElementById('attach-input').click()"
-          aria-label="Adjuntar imagen" title="Adjuntar imagen">
+        <button type="button" class="icon-button" onclick="document.getElementById('attach-input').click()" aria-label="Adjuntar imagen" title="Adjuntar imagen">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M16 7v9a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v9.5a1 1 0 0 1-2 0V7"></path>
           </svg>
@@ -506,6 +567,25 @@
     </a>
 
     <a href="#" class="recetas__boton">Ver más Recetas</a>
+  </section>
+
+  <!-- BANNER PARA EXPLORAR RECETAS -->
+  <section class="explorar-banner" aria-labelledby="explorar-banner-titulo">
+    <div class="explorar-banner__contenido">
+
+      <h2 class="explorar-banner__titulo" id="explorar-banner-titulo">
+        ¿No encuentras lo que buscas?
+      </h2>
+
+      <p class="explorar-banner__texto">
+        Explora todas las recetas de Rakinakuy y descubre nuevas formas de aprovechar los productos locales.
+      </p>
+
+      <a href="recetas.html" class="explorar-banner__boton">
+        Explorar recetas
+      </a>
+
+    </div>
   </section>
 
   <script>
@@ -639,7 +719,7 @@
 
       const textEl = article.querySelector(".comment-text");
       if (message) {
-        textEl.textContent = message; // textContent evita inyección de HTML
+        textEl.textContent = message;
       } else {
         textEl.remove();
       }
@@ -653,10 +733,10 @@
           .insertBefore(photo, article.querySelector(".comment-actions"));
       }
 
-      // Nuevo comentario al final de la lista (justo arriba del cuadro)
+      // Nuevo comentario al final de la lista
       document.getElementById("comments-list").appendChild(article);
 
-      // Limpiar formulario (sin revocar la URL, la imagen sigue en uso)
+      // Limpiar formulario
       newCommentText.value = "";
       attachedImageURL = null;
       attachInput.value = "";
