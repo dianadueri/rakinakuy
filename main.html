@@ -801,8 +801,9 @@
             gap: 24px;
             padding: 28px;
             border-radius: 20px;
-            background-color: white;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            background-color: #FAF6EC;
+            border: 1px solid #E5DEC8;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         }
 
         .ideas-header {
@@ -825,10 +826,52 @@
             line-height: 1.6;
         }
 
+        /* Selector de ingredientes (R. 58) */
+        .ingredient-selector {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background-color: #FFFFFF;
+            border: 1px solid #E5DEC8;
+        }
+
+        .ingredient-selector-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2F5D3A;
+            margin-right: 4px;
+        }
+
+        .ingredient-chip {
+            padding: 7px 14px;
+            border: 1px solid #A8C66C;
+            border-radius: 999px;
+            background-color: #F9F5EB;
+            color: #2F5D3A;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .ingredient-chip:hover {
+            background-color: #E3EBC8;
+        }
+
+        .ingredient-chip.active {
+            background-color: #2F5D3A;
+            color: #FFFFFF;
+            border-color: #2F5D3A;
+        }
+
         .ideas-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
+            gap: 24px;
+            align-items: stretch;
         }
 
         .idea-card {
@@ -837,8 +880,8 @@
             overflow: hidden;
             border-radius: 18px;
             border: 1px solid #E5DEC8;
-            background-color: #FAF6EC;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             transition: transform 0.25s, box-shadow 0.25s;
         }
 
@@ -867,16 +910,17 @@
         }
 
         .idea-body {
-            padding: 16px 18px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             gap: 10px;
+            flex: 1;
         }
 
         .idea-name {
             margin: 0;
-            font-size: 18px;
+            font-size: 19px;
             font-weight: bold;
             color: #2F5D3A;
         }
@@ -901,6 +945,68 @@
 
         .idea-ingredients li::marker {
             color: #2F5D3A;
+        }
+
+        .idea-meta {
+            width: 100%;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px dashed #D8CFAF;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+            font-size: 13px;
+            color: #2F5D3A;
+        }
+
+        .idea-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            background-color: #F3E8CC;
+            padding: 6px 11px;
+            border-radius: 999px;
+        }
+
+        .idea-meta-item svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            color: #2F5D3A;
+        }
+
+        .btn-idea-recipe {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 10px;
+            background-color: #A8C66C;
+            color: #2F5D3A;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn-idea-recipe:hover {
+            background-color: #2F5D3A;
+            color: #FFFFFF;
+        }
+
+        .ideas-empty {
+            grid-column: 1 / -1;
+            margin: 0;
+            padding: 24px;
+            text-align: center;
+            font-weight: bold;
+            color: #527A54;
+            background-color: #FFFFFF;
+            border-radius: 14px;
+            border: 1px dashed #A8C66C;
         }
 
         /* ===== PRODUCTOS ===== */
@@ -1459,11 +1565,20 @@
             }
 
             .idea-name {
-                font-size: 16px;
+                font-size: 17px;
             }
 
             .idea-ingredients {
                 font-size: 13px;
+            }
+
+            .idea-meta {
+                font-size: 12px;
+            }
+
+            .ingredient-chip {
+                font-size: 12px;
+                padding: 6px 11px;
             }
 
             .breadcrumbs {
@@ -1848,9 +1963,21 @@
                     </p>
                 </div>
 
-                <div class="ideas-grid">
+                <!-- SELECTOR DE INGREDIENTES (TAREA R. 58) -->
+                <div class="ingredient-selector" role="group" aria-label="Filtrar ideas por ingrediente">
+                    <span class="ingredient-selector-label">Buscar por ingrediente:</span>
+                    <button type="button" class="ingredient-chip active" data-ingredient="todos">Todos</button>
+                    <button type="button" class="ingredient-chip" data-ingredient="tomate">Tomate</button>
+                    <button type="button" class="ingredient-chip" data-ingredient="zanahoria">Zanahoria</button>
+                    <button type="button" class="ingredient-chip" data-ingredient="cebolla">Cebolla</button>
+                    <button type="button" class="ingredient-chip" data-ingredient="papa">Papa</button>
+                    <button type="button" class="ingredient-chip" data-ingredient="huevo">Huevo</button>
+                    <button type="button" class="ingredient-chip" data-ingredient="quinua">Quinua</button>
+                </div>
 
-                    <article class="idea-card">
+                <div class="ideas-grid" id="ideas-grid">
+
+                    <article class="idea-card" data-ingredients="tomate,zanahoria,cebolla">
                         <div class="idea-figure">
                             <img class="idea-img"
                                  src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&h=350&fit=crop"
@@ -1864,10 +1991,35 @@
                                 <li>Zanahoria</li>
                                 <li>Cebolla</li>
                             </ul>
+                            <div class="idea-meta">
+                                <span class="idea-meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    20–25 min
+                                </span>
+                                <span class="idea-meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 20v-6"/>
+                                        <path d="M6 20v-2"/>
+                                        <path d="M18 20V10"/>
+                                    </svg>
+                                    Fácil
+                                </span>
+                            </div>
+                            <button type="button" class="btn-idea-recipe"
+                                    data-receta="Salteado de verduras">
+                                Ver receta
+                            </button>
                         </div>
                     </article>
 
-                    <article class="idea-card">
+                    <article class="idea-card" data-ingredients="papa,huevo,cebolla">
                         <div class="idea-figure">
                             <img class="idea-img"
                                  src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=500&h=350&fit=crop"
@@ -1881,10 +2033,35 @@
                                 <li>Huevo</li>
                                 <li>Cebolla</li>
                             </ul>
+                            <div class="idea-meta">
+                                <span class="idea-meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    20–25 min
+                                </span>
+                                <span class="idea-meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 20v-6"/>
+                                        <path d="M6 20v-2"/>
+                                        <path d="M18 20V10"/>
+                                    </svg>
+                                    Fácil
+                                </span>
+                            </div>
+                            <button type="button" class="btn-idea-recipe"
+                                    data-receta="Tortilla de papa y huevo">
+                                Ver receta
+                            </button>
                         </div>
                     </article>
 
-                    <article class="idea-card">
+                    <article class="idea-card" data-ingredients="quinua,tomate,zanahoria">
                         <div class="idea-figure">
                             <img class="idea-img"
                                  src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&h=350&fit=crop"
@@ -1892,6 +2069,37 @@
                         </div>
                         <div class="idea-body">
                             <h3 class="idea-name">Bowl de quinua</h3>
+                            <p class="idea-ingredients-label">Ingredientes:</p>
+                            <ul class="idea-ingredients">
+                                <li>Quinua</li>
+                                <li>Tomate</li>
+                                <li>Zanahoria</li>
+                            </ul>
+                            <div class="idea-meta">
+                                <span class="idea-meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    20–25 min
+                                </span>
+                                <span class="idea-meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 20v-6"/>
+                                        <path d="M6 20v-2"/>
+                                        <path d="M18 20V10"/>
+                                    </svg>
+                                    Fácil
+                                </span>
+                            </div>
+                            <button type="button" class="btn-idea-recipe"
+                                    data-receta="Bowl de quinua">
+                                Ver receta
+                            </button>
                         </div>
                     </article>
 
@@ -2285,6 +2493,7 @@
 
         const galleryTitle = document.getElementById("gallery-title");
         const recipeButtons = document.querySelectorAll(".btn-recipe");
+        const ideaRecipeButtons = document.querySelectorAll(".btn-idea-recipe");
         const galleryMore = document.getElementById("gallery-more");
 
         /* ===== CREAR TARJETAS DE PRODUCTOS ===== */
@@ -2406,6 +2615,10 @@
             galleryTitle.textContent = t.tituloGaleria;
 
             recipeButtons.forEach(function (b) {
+                b.textContent = t.verReceta;
+            });
+
+            ideaRecipeButtons.forEach(function (b) {
                 b.textContent = t.verReceta;
             });
 
@@ -2541,6 +2754,51 @@
             lineas += "\n" + t.carritoTotal + ": " + total + " Bs";
 
             alert(lineas);
+        });
+
+        /* ===== SELECTOR DE INGREDIENTES (IDEAS PARA PREPARAR - R. 58) ===== */
+
+        const ingredientChips = document.querySelectorAll(".ingredient-chip");
+        const ideaCards = document.querySelectorAll(".idea-card");
+        const ideasGrid = document.getElementById("ideas-grid");
+
+        function filtrarIdeasPorIngrediente(ingrediente) {
+            const mensajePrevio = ideasGrid.querySelector(".ideas-empty");
+            if (mensajePrevio) {
+                mensajePrevio.remove();
+            }
+
+            let visibles = 0;
+
+            ideaCards.forEach(function (card) {
+                const lista = card.dataset.ingredients.split(",");
+                const coincide = ingrediente === "todos" || lista.includes(ingrediente);
+                card.style.display = coincide ? "flex" : "none";
+                if (coincide) visibles++;
+            });
+
+            if (visibles === 0) {
+                const mensaje = document.createElement("p");
+                mensaje.className = "ideas-empty";
+                mensaje.textContent = "No se encontraron ideas con ese ingrediente.";
+                ideasGrid.appendChild(mensaje);
+            }
+        }
+
+        ingredientChips.forEach(function (chip) {
+            chip.addEventListener("click", function () {
+                ingredientChips.forEach(function (c) {
+                    c.classList.remove("active");
+                });
+                chip.classList.add("active");
+                filtrarIdeasPorIngrediente(chip.dataset.ingredient);
+            });
+        });
+
+        ideaRecipeButtons.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                alert(textos().alertaReceta + " " + boton.dataset.receta + "\n\nPágina de la receta disponible próximamente.");
+            });
         });
 
         /* ===== ORDENAR Y FILTRAR PRODUCTOS ===== */
