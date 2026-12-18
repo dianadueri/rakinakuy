@@ -16,6 +16,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      background-color: #f4eedc;
     }
 
     main {
@@ -25,17 +26,20 @@
     /* Header */
     .header {
       background-color: #214e34;
-      height: 60px;
-      padding: 0 32px;
+      min-height: 64px;
+      padding: 12px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .header-left {
       display: flex;
       align-items: center;
       gap: 32px;
+      flex-wrap: wrap;
     }
 
     .logo {
@@ -44,6 +48,12 @@
       gap: 8px;
       text-decoration: none;
       color: #ffffff;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .logo:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
     }
 
     .logo-icon {
@@ -68,6 +78,7 @@
       display: flex;
       align-items: center;
       gap: 24px;
+      flex-wrap: wrap;
     }
 
     .nav-menu a {
@@ -77,11 +88,28 @@
       font-weight: 600;
       letter-spacing: 0.5px;
       text-transform: uppercase;
+      position: relative;
+      padding-bottom: 2px;
       transition: color 0.2s ease;
+    }
+
+    .nav-menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background-color: #a3c614;
+      transition: width 0.2s ease;
     }
 
     .nav-menu a:hover {
       color: #a3c614;
+    }
+
+    .nav-menu a:hover::after {
+      width: 100%;
     }
 
     /* Accesos derechos: carrito, perfil e idioma */
@@ -101,11 +129,12 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      transition: opacity 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .cart-btn:hover {
-      opacity: 0.9;
+      background-color: #a9d112;
+      transform: translateY(-2px);
     }
 
     .cart-btn svg {
@@ -129,6 +158,12 @@
       justify-content: center;
       background-color: #e8e4d8;
       text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .profile-btn:hover {
+      border-color: #ffffff;
+      transform: translateY(-2px);
     }
 
     .profile-btn svg {
@@ -153,6 +188,12 @@
       text-transform: uppercase;
       border: none;
       cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .lang-selector:hover {
+      background-color: #a9d112;
+      transform: translateY(-2px);
     }
 
     .lang-selector svg {
@@ -172,8 +213,9 @@
       padding: 36px 48px;
       display: flex;
       align-items: flex-start;
-      justify-content: flex-start;
-      gap: 96px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
     }
 
     .footer-brand {
@@ -188,7 +230,7 @@
       font-size: 13px;
       line-height: 1.4;
       color: #e6ece8;
-      max-width: 160px;
+      max-width: 165px;
     }
 
     .footer-links {
@@ -205,11 +247,106 @@
       font-weight: 600;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      transition: color 0.2s ease;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .footer-links a:hover {
       color: #a3c614;
+      transform: translateX(4px);
+    }
+
+    /* Redes sociales */
+    .footer-social {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-social-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #214e34;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-icon:hover {
+      background-color: #a3c614;
+      color: #214e34;
+      transform: translateY(-3px);
+    }
+
+    .social-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Responsive para tablets y celulares */
+    @media (max-width: 900px) {
+      .header {
+        padding: 14px 20px;
+        justify-content: center;
+      }
+
+      .header-left {
+        width: 100%;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .footer {
+        padding: 32px 24px;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-left {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-menu {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-brand,
+      .footer-links,
+      .footer-social {
+        align-items: center;
+      }
+
+      .footer-links a:hover {
+        transform: translateX(0);
+      }
     }
   </style>
 </head>
@@ -286,13 +423,47 @@
       <p class="footer-tagline">Alimentos saludables hasta casa</p>
     </div>
 
-    <!-- Enlaces de navegación -->
+    <!-- Enlaces principales -->
     <nav class="footer-links">
       <a href="#">Inicio</a>
       <a href="#">Compra</a>
       <a href="#">Mapa</a>
       <a href="#">Recetas</a>
     </nav>
+
+    <!-- Enlaces de información -->
+    <nav class="footer-links">
+      <a href="#">Quiénes somos</a>
+      <a href="#">Soy productor</a>
+      <a href="#">Preguntas frecuentes</a>
+    </nav>
+
+    <!-- Redes sociales -->
+    <div class="footer-social">
+      <span class="footer-social-title">Redes</span>
+      <div class="social-icons">
+        <!-- Facebook -->
+        <a href="#" class="social-icon" title="Facebook" aria-label="Facebook">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+          </svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="#" class="social-icon" title="Instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- TikTok -->
+        <a href="#" class="social-icon" title="TikTok" aria-label="TikTok">
+          <svg viewBox="0 0 24 24">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
   </footer>
 
 </body>
